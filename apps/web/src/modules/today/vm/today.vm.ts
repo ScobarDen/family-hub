@@ -246,7 +246,7 @@ function reatomBlocks(dependencies: TodayDependencies, data: Loaded, completion:
   const tiles = computed((): Tile[] => {
     const loaded = data.data();
 
-    return loaded === undefined ? [] : tilesOf(loaded.tiles, dependencies.today());
+    return loaded === undefined ? [] : tilesOf(loaded.tiles);
   }, "today.tiles");
 
   return {
