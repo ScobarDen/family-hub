@@ -3,7 +3,29 @@ import { reatomComponent } from "@reatom/react";
 import { sectionColors, sectionIcons } from "@/modules/sections";
 import { cn, RoundPicture, tileGridClass } from "@/modules/ui";
 
+import type { Tile } from "../today.lib.ts";
 import type { TodayModel } from "../vm/today.vm.ts";
+
+function TileValue({ value, valueLabel, isAlert }: Pick<Tile, "value" | "valueLabel" | "isAlert">) {
+  if (value === null) {
+    return null;
+  }
+
+  return (
+    <>
+      {valueLabel !== undefined && <span className="sr-only">{valueLabel}</span>}
+      <span
+        aria-hidden={value === undefined || valueLabel !== undefined}
+        className={cn(
+          "text-value leading-none font-semibold",
+          isAlert ? "text-destructive-text" : value === undefined && "text-muted-foreground",
+        )}
+      >
+        {value ?? "—"}
+      </span>
+    </>
+  );
+}
 
 // The section's colour sits on its icon only, over the neutral card of either theme. The tile is
 // square and holds no note (that goes to «Разделы»); an Overdue Task turns its number red.
@@ -30,18 +52,7 @@ export const Tiles = reatomComponent(
               <span className="w-full text-footnote font-medium break-words hyphens-auto">
                 {title}
               </span>
-              {valueLabel !== undefined && <span className="sr-only">{valueLabel}</span>}
-              <span
-                aria-hidden={value === undefined || valueLabel !== undefined}
-                className={cn(
-                  "text-value leading-none font-semibold",
-                  isAlert
-                    ? "text-destructive-text"
-                    : value === undefined && "text-muted-foreground",
-                )}
-              >
-                {value ?? "—"}
-              </span>
+              <TileValue value={value} valueLabel={valueLabel} isAlert={isAlert} />
             </span>
           </button>
         );

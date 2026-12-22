@@ -91,32 +91,6 @@ export function formatAge(birthDate: string, onDate: string): string {
   return age.months > 0 ? countOf(age.months, months) : "меньше месяца";
 }
 
-const shortYears = { one: "г", few: "г", many: "л", other: "г" } as const;
-const shortMonths = { other: "м" } as const;
-
-function yearsAndMonths(
-  { birthDate, onDate }: { birthDate: string; onDate: string },
-  units: { years: CountForms; months: CountForms },
-): string[] {
-  const age = Temporal.PlainDate.from(birthDate).until(onDate, { largestUnit: "years" });
-
-  return [
-    age.years > 0 ? countOf(age.years, units.years) : undefined,
-    age.years === 0 || age.months > 0 ? countOf(age.months, units.months) : undefined,
-  ].filter((part) => part !== undefined);
-}
-
-// «1 г 1 м» fits one line of a small tile; formatFullAge says the same for a screen reader.
-export function formatShortAge(birthDate: string, onDate: string): string {
-  return yearsAndMonths({ birthDate, onDate }, { years: shortYears, months: shortMonths })
-    .map((part) => part.replace(" ", "\u00A0"))
-    .join(" ");
-}
-
-export function formatFullAge(birthDate: string, onDate: string): string {
-  return yearsAndMonths({ birthDate, onDate }, { years, months }).join(" ");
-}
-
 export type PickerType = "date" | "time" | "datetime-local";
 
 const notChosen: Record<PickerType, string> = {

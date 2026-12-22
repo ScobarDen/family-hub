@@ -5,10 +5,8 @@ import {
   formatDate,
   formatDay,
   formatDayTime,
-  formatFullAge,
   formatNearDate,
   formatPickedValue,
-  formatShortAge,
   formatTimeZone,
 } from "./format-date.lib.ts";
 
@@ -49,21 +47,6 @@ test.each([
   ["2026-10-01", "меньше месяца"],
 ])("tells the age of someone born on %s", (birthDate, age) => {
   expect(formatAge(birthDate, "2026-10-11")).toBe(age);
-});
-
-test.each([
-  ["2025-09-11", "1\u00A0г 1\u00A0м"],
-  ["2023-08-01", "3\u00A0г 2\u00A0м"],
-  ["2014-09-01", "12\u00A0л 1\u00A0м"],
-  ["2016-10-11", "10\u00A0л"],
-  ["2026-05-11", "5\u00A0м"],
-  ["2026-10-01", "0\u00A0м"],
-])("tells the age in years and months on a tile for someone born on %s", (birthDate, age) => {
-  expect(formatShortAge(birthDate, "2026-10-11")).toBe(age);
-});
-
-test("says the tile's age in full words", () => {
-  expect(formatFullAge("2025-09-11", "2026-10-11")).toBe("1 год 1 месяц");
 });
 
 test("counts a year only once the birthday has come", () => {
