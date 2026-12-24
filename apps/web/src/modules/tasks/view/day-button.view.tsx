@@ -18,10 +18,11 @@ export function DayButton({ cell, isSelected, onSelect }: DayButtonProps) {
     >
       <span
         className={cn(
-          "flex size-9 items-center justify-center rounded-pill text-subhead transition-colors",
+          "flex size-day items-center justify-center rounded-pill text-subhead transition-colors",
           !cell.isInMonth && "text-muted-foreground",
-          cell.isToday && "font-semibold text-primary-text ring-control ring-primary ring-inset",
-          isSelected ? "bg-primary text-primary-foreground ring-0" : "group-active:bg-muted",
+          cell.isToday && "font-semibold text-primary-text shadow-day-today",
+          isSelected ? "bg-day-selected text-day-selected-foreground" : "group-active:bg-muted",
+          isSelected && cell.isToday && "shadow-day-today-selected",
         )}
       >
         {cell.day}
@@ -29,8 +30,8 @@ export function DayButton({ cell, isSelected, onSelect }: DayButtonProps) {
       <span
         aria-hidden
         className={cn(
-          "mt-0.5 size-1 rounded-pill",
-          cell.hasItems ? "bg-muted-foreground" : "bg-transparent",
+          "mt-0.5 size-day-dot rounded-pill",
+          cell.hasItems ? "bg-day-dot" : "bg-transparent",
         )}
       />
     </button>
