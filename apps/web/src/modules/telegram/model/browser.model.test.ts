@@ -48,6 +48,7 @@ function fakeBrowser({
   const alerts: string[] = [];
   const popListeners = new Set<Listener>();
   const history = { entries: 0 };
+  const themeColors = [{ content: "#efeff3" }, { content: "#0e1621" }];
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Node has no window to build one from
   const window: BrowserWindow = {
     location: { search },
@@ -85,6 +86,10 @@ function fakeBrowser({
       return null;
     },
     localStorage,
+    document: { documentElement: {}, querySelectorAll: () => themeColors },
+    getComputedStyle: () => ({
+      getPropertyValue: () => (media.matches ? " #0e1621" : " #efeff3"),
+    }),
     history: {
       pushState: () => {
         history.entries += 1;
@@ -113,6 +118,7 @@ function fakeBrowser({
     copied,
     alerts,
     history,
+    themeColors: () => themeColors.map(({ content }) => content),
     // What the system's back gesture does.
     async goBack() {
       window.history.back();
@@ -176,6 +182,26 @@ describe("the Installed App's stand-in for Telegram", () => {
       expect(classes.has("dark")).toBe(true);
     });
     following.unsubscribe();
+  });
+
+  test("gives the system bar the header's colour", () => {
+    const browser = fakeBrowser();
+    const { telegram } = telegramIn(browser);
+
+    telegram.setHeaderColor("#ff6bb0");
+
+    expect(browser.themeColors()).toEqual(["#ff6bb0", "#ff6bb0"]);
+  });
+
+  test("gives the system bar back the page's colour of the theme now on", () => {
+    const browser = fakeBrowser();
+    const { telegram } = telegramIn(browser);
+
+    telegram.setHeaderColor("#ff6bb0");
+    browser.turnDark();
+    telegram.setHeaderColor(undefined);
+
+    expect(browser.themeColors()).toEqual(["#0e1621", "#0e1621"]);
   });
 
   test("reads a deep link from the URL in place of start_param", () => {

@@ -9,6 +9,11 @@ export { NotificationsSetting } from "./view/notifications-setting.view.tsx";
 export { PushSetting } from "./view/push.view.tsx";
 export { ReminderChannelSetting } from "./view/reminder-channel.view.tsx";
 export { TimeZone } from "./view/time-zone.view.tsx";
+export {
+  reatomAppearance,
+  type AppearanceDocument,
+  type AppearanceModel,
+} from "./vm/appearance.vm.ts";
 export { reatomDevices, type DevicesModel } from "./vm/devices.vm.ts";
 export { reatomDigest, type DigestModel } from "./vm/digest.vm.ts";
 export { reatomHomeScreen, type HomeScreenModel } from "./vm/home-screen.vm.ts";

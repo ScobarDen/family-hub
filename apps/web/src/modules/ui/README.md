@@ -44,6 +44,8 @@ A section's colour comes by name. `data-section` (a `NavigationTab`) on an eleme
 
 The shell sets it once for the whole screen, from `navigation.section()`, so `ScreenTitle` and a module's inner screens need nothing.
 
+The bar above the app takes a hex value, not a variable, so `neoBrutalismColors` in `modules/sections/sections.config.ts` repeats Neo-brutalism's `--primary` (Today), `--section-*`, `--card` («Разделы», the Profile) and `--background` (a screen with no section). Change a value in both places.
+
 ## Sheets and forms
 
 - `Sheet` / `SheetContent` / `SheetTitle` — the one way to show a sheet. On a wide window (1024px and up) a Base UI dialog centred over an overlay, which holds focus inside while open and returns it to the opener on close. Below that a Base UI drawer: a bottom sheet with a swipe handle below the Telegram header and above the bottom safe area, sliding only under `prefers-reduced-motion: no-preference` and fading otherwise, keeping the focused field above the on-screen keyboard through Base UI's `VirtualKeyboardProvider`. A swipe down, the overlay and Escape all reach the model's `onClose`, which for a form is its module's `back`: one with unsaved input asks «Отменить изменения?» first, as «Отмена» and Telegram Back do.

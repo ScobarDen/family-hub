@@ -26,7 +26,13 @@ function fakeSockets() {
 
       return socket;
     },
-    latest: () => sockets.at(-1),
+    // Another Member's write reaches this app through the socket as moved versions.
+    otherMemberChanged: (versions: LiveMessage["versions"]) => {
+      sockets.at(-1)?.receive({ versions, writer: otherClientId });
+    },
+    connect: (versions: LiveMessage["versions"] = {}) => {
+      sockets.at(-1)?.connect(versions);
+    },
   };
 }
 
@@ -46,18 +52,17 @@ function telegramAnswering(popups: Popups, startParameter: string | undefined) {
     initData: "query_id=AAH&hash=abc",
     deviceStorage: fakeDeviceStorage().deviceStorage,
   });
-  const webApp = { ...launched.webApp, initDataUnsafe: { start_param: startParameter } };
+  const { webApp, headerColors, turnTheme } = launched;
 
-  if (popups === "unanswered") {
-    return reatomTelegram(webApp);
+  webApp.initDataUnsafe = { start_param: startParameter };
+
+  if (popups === "confirmed") {
+    webApp.showPopup = (params, callback) => {
+      callback?.(params.buttons.find(({ id }) => id === confirmButton)?.id ?? null);
+    };
   }
 
-  return reatomTelegram({
-    ...webApp,
-    showPopup: (params, callback) => {
-      callback?.(params.buttons.find(({ id }) => id === confirmButton)?.id ?? null);
-    },
-  });
+  return { telegram: reatomTelegram(webApp), headerColors, turnTheme };
 }
 
 const fixedDependencies = {
@@ -92,23 +97,33 @@ function readShownScreen(home: Home): void {
   });
 }
 
+type Launch = {
+  popups?: Popups;
+  startParameter?: string;
+  isWide?: boolean;
+  // What `data-appearance` on <html> says.
+  appearance?: string;
+};
+
+function pageWearing(appearance: string | undefined): AppDependencies["document"] {
+  return { documentElement: { dataset: appearance === undefined ? {} : { appearance } } };
+}
+
 // The whole app over a fake Worker and a fake socket, as a Member in Telegram sees it.
 export function startApp(
   routes: Routes,
-  {
-    popups = "unanswered",
-    startParameter,
-    isWide = false,
-  }: { popups?: Popups; startParameter?: string; isWide?: boolean } = {},
+  { popups = "unanswered", startParameter, isWide = false, appearance }: Launch = {},
 ) {
   const wide = atom(isWide, "fakeIsWide");
   const worker = fakeWorker(routes);
   const sockets = fakeSockets();
+  const { telegram, headerColors, turnTheme } = telegramAnswering(popups, startParameter);
   const app = reatomApp({
     ...fixedDependencies,
-    telegram: telegramAnswering(popups, startParameter),
+    telegram,
     fetch: worker.fetch,
     page: new FakePage(),
+    document: pageWearing(appearance),
     storage: memoryStorage(),
     liveClientId: crypto.randomUUID(),
     openSocket: sockets.open,
@@ -121,16 +136,14 @@ export function startApp(
 
   return {
     app,
-    // Another Member's write reaches this app through the socket as moved versions.
-    otherMemberChanged: (versions: LiveMessage["versions"]) => {
-      sockets.latest()?.receive({ versions, writer: otherClientId });
-    },
-    connect: (versions: LiveMessage["versions"] = {}) => {
-      sockets.latest()?.connect(versions);
-    },
+    otherMemberChanged: sockets.otherMemberChanged,
+    connect: sockets.connect,
     setWide: (isWideNow: boolean) => {
       wide.set(isWideNow);
     },
+    // Every colour Telegram's header was given, in order.
+    headerColors,
+    turnTheme,
     countOf: (request: string) => worker.requests.filter((sent) => sent === request).length,
   };
 }
