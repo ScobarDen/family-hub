@@ -28,6 +28,7 @@ A View names the role; `global/styles.css` holds the value on `:root`, with the 
 - The calendar's day: `size-day`, `shadow-day-today`, `bg-day-selected` with `text-day-selected-foreground`, `shadow-day-today-selected` for both at once, `size-day-dot` and `bg-day-dot` under a day with Tasks.
 - Spacing that differs: `gap-(--switch-gap)` between the chips of one switch, `gap-(--row-actions-gap)` between a row's icon buttons, `max-w-(--marks-width)` with `--marks-wrap` for a Task's marks, which take a second line past that width.
 - `press-effect` is `press` without its transition, for an element that lists its own. `press-flat` marks what has no shadow to sink into (a row, a tab, a ghost button), so `--press-shift` skips it. `[--press-scale:none]` marks what does not shrink.
+- `--nav-active-weight` is the weight of the sidebar's open item, `--nav-focus-room` the space its scrolling list leaves for a focus ring drawn outside an item.
 - `--fact-gap` spaces the figures of a Pet's summary, `--progress-height` is a Goal's bar, `--chart-line-width` and `--chart-label-drop` (the dates' distance from the axis) belong to a chart.
 - A person's or a Pet's small avatar stays `rounded-full`. The photo viewer keeps its own black look: `data-appearance="telegram"` on it puts Telegram's values back, so a new token needs no reset there.
 - A new token name goes into `cn` in `ui.lib.ts` too, or an override in `className` stops winning.
