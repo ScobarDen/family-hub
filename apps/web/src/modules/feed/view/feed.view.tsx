@@ -78,7 +78,7 @@ const FeedRowItem = reatomComponent(({ row, model }: RowProps) => {
         photos={row.photos}
         more={row.morePhotos}
         className="flex gap-1 pr-4 pb-2 pl-14"
-        thumbClassName="size-16 rounded-md"
+        thumbClassName="size-16 rounded-detail"
         onOpen={(photoId) => {
           model.viewer.open(row.photos, photoId);
         }}

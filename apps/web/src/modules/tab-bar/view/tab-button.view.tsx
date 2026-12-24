@@ -15,7 +15,7 @@ export function TabButton({ tab, onOpen }: TabButtonProps) {
     <button
       type="button"
       aria-current={tab.isActive ? "page" : undefined}
-      className="group press flex min-w-0 flex-1 flex-col items-center gap-0.5 py-1.5 text-muted-foreground aria-[current=page]:text-primary-text"
+      className="group press press-flat flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-pill py-1.5 text-muted-foreground aria-[current=page]:text-primary-text"
       onClick={() => {
         onOpen(tab.id);
       }}

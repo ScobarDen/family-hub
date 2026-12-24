@@ -9,7 +9,7 @@ import { cn, FilePick, Sheet, SheetContent, SheetTitle } from "@/modules/ui";
 import type { QuickAddModel } from "../quick-add.vm.ts";
 
 const tileClass =
-  "flex min-h-24 flex-col items-start justify-between gap-3 rounded-2xl bg-card p-4 text-left text-body font-medium shadow-sm ring-1 ring-border active:bg-accent";
+  "press-effect flex min-h-24 flex-col items-start justify-between gap-3 rounded-card border-frame bg-card p-4 text-left text-body font-medium shadow-tile [--press-scale:none] active:bg-accent";
 
 function tileOf(module: AppModule, title: string): ReactNode {
   const Icon = sectionIcons[module];

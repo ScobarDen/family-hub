@@ -21,7 +21,7 @@ export function TaskAlbum({ album, onOpen }: TaskAlbumProps) {
       <PhotoThumbs
         photos={album.photos}
         className="flex gap-1 overflow-x-auto px-4 pt-3 pb-2"
-        thumbClassName="size-20 rounded-md"
+        thumbClassName="size-20 rounded-detail"
         label="Открыть альбом"
         onOpen={open}
       />

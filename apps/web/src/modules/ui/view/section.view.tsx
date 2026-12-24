@@ -21,7 +21,7 @@ export function Section({ title, aside, footer, children }: SectionProps) {
           )}
         </div>
       )}
-      <div className="flex flex-col overflow-hidden rounded-2xl bg-card text-card-foreground">
+      <div className="flex flex-col overflow-hidden rounded-card border-frame shadow-card bg-card text-card-foreground">
         {children}
       </div>
       {footer !== undefined && (

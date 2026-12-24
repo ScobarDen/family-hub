@@ -22,13 +22,13 @@ function albumsOf({ model, albums }: AlbumListProps) {
               subtitle={album.subtitle}
               after={
                 album.cover === undefined ? (
-                  <span className="flex size-12 items-center justify-center rounded-lg bg-muted">
+                  <span className="flex size-12 items-center justify-center rounded-photo bg-muted">
                     <Images className="size-5 text-muted-foreground" />
                   </span>
                 ) : (
                   <FallbackImage
                     src={album.cover}
-                    className="size-12 rounded-lg object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+                    className="size-12 rounded-photo object-cover photo-edge"
                   />
                 )
               }

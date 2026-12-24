@@ -17,7 +17,7 @@ function TileValue({ value, valueLabel, isAlert }: Pick<Tile, "value" | "valueLa
       <span
         aria-hidden={value === undefined || valueLabel !== undefined}
         className={cn(
-          "text-value leading-none font-semibold",
+          "font-display text-value leading-none",
           isAlert ? "text-destructive-text" : value === undefined && "text-muted-foreground",
         )}
       >
@@ -42,7 +42,7 @@ export const Tiles = reatomComponent(
           <button
             key={module}
             type="button"
-            className="flex aspect-square min-w-0 flex-col items-start gap-1 rounded-2xl bg-card p-3 text-left text-card-foreground active:bg-muted press"
+            className="flex aspect-square min-w-0 flex-col items-start gap-1 rounded-card border-frame shadow-card bg-card p-3 text-left text-card-foreground active:bg-muted press"
             onClick={() => {
               model.openTile(module);
             }}

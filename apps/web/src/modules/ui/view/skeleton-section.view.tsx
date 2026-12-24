@@ -7,7 +7,7 @@ export function SkeletonSection({ title, rows }: { title?: string; rows: number 
     <Section {...(title === undefined ? {} : { title })}>
       {Array.from({ length: rows }, (_, index) => (
         <div key={index} className={sectionRowClass}>
-          <Skeleton className="size-7 shrink-0 rounded-full" />
+          <Skeleton className="size-7 shrink-0 rounded-pill" />
           <span
             data-slot="item-body"
             className="flex min-h-12 flex-1 flex-col justify-center gap-0.5 border-border py-2.5 pr-4"

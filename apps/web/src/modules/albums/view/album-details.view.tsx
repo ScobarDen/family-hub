@@ -37,7 +37,10 @@ function summaryOf({ album }: DetailsProps, hint: string | undefined) {
 function actionOf(model: AlbumsScreenModel, hint: string | undefined) {
   if (hint === undefined) {
     return (
-      <FilePick className={cn(buttonVariants(), primaryActionClass)} onPick={model.upload}>
+      <FilePick
+        className={cn(buttonVariants(), primaryActionClass, "[--press-scale:none]")}
+        onPick={model.upload}
+      >
         <ImagePlus aria-hidden />
         Добавить фото
       </FilePick>

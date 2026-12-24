@@ -29,8 +29,8 @@ const DigestTime = reatomComponent(
 // What the bot will send, so the switch shows its result rather than a promise.
 const DigestPreview = reatomComponent(
   ({ model }: DigestProps) => (
-    <div className="border-t border-border px-4 pt-3 pb-4 pl-14">
-      <div className="flex max-w-72 flex-col gap-1 rounded-2xl rounded-bl-md bg-secondary px-3.5 py-2.5 text-subhead">
+    <div className="border-t-divider border-border px-4 pt-3 pb-4 pl-14">
+      <div className="flex max-w-72 flex-col gap-1 rounded-card rounded-bl-detail border-frame bg-secondary px-3.5 py-2.5 text-subhead">
         <span className="font-medium">Сводка на сегодня</span>
         <span>Просрочено: что не успели раньше</span>
         <span>Сегодня: дела и дни рождения</span>

@@ -26,6 +26,10 @@ _Avoid_: PWA, desktop app, standalone
 A browser or Installed App in which a Member signed in with their Telegram account; it stays signed in until the Member revokes it or leaves it unused for 90 days.
 _Avoid_: Session, client, browser
 
+**Appearance**:
+How the app looks on one Device or in Telegram, as the Member chose there: Telegram, which wears the colours of their Telegram, or Neo-brutalism; light or dark is not part of it. «Оформление» in the app.
+_Avoid_: Theme, skin, style
+
 **Family Owner**:
 The one Member of a Family who may delete it, remove Members and hand the role to another Member.
 _Avoid_: Admin, creator, head

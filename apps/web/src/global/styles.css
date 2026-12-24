@@ -2,9 +2,6 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-/* data-platform comes from common/telegram: the tab bar floats as a solid pill on Android and as glass on iOS. */
-@custom-variant ios (&:is([data-platform="ios"] *));
-@custom-variant android (&:is([data-platform="android"] *));
 
 /* telegram-web-app.js keeps the --tg-* variables in sync with themeParams; fallbacks cover older clients and a plain browser. */
 :root {
@@ -61,6 +58,51 @@
   --badge-teal: oklch(0.6 0.118 184.704);
   --badge-pink: oklch(0.592 0.249 0.584);
   --badge-gray: oklch(0.446 0.03 256.802);
+  --body-font: -apple-system, system-ui, "Roboto", "Segoe UI", sans-serif;
+  --display-font: var(--body-font);
+  --display-tracking: -0.025em;
+  --title-size: 1.625rem;
+  --title-weight: 600;
+  --value-size: 1.25rem;
+  --value-weight: 600;
+  --figure-size: 1.75rem;
+  --figure-weight: 400;
+  --control-radius: var(--radius);
+  --card-radius: 1rem;
+  --hero-radius: 2rem;
+  --sheet-radius: 1rem;
+  --photo-radius: 0.75rem;
+  --detail-radius: 0.625rem;
+  --badge-radius: 0.75rem;
+  --pill-radius: calc(infinity * 1px);
+  --bar-radius: calc(infinity * 1px);
+  --nav-item-radius: 0.75rem;
+  --nav-action-radius: 1rem;
+  --frame-width: 0px;
+  --control-border-width: 1px;
+  --divider-width: 1px;
+  --bar-border-width: 0px;
+  /* Unseen until forced colours paint it, so a filled control keeps an edge there. */
+  --edge: transparent;
+  --photo-edge-width: 1px;
+  --photo-edge: rgb(0 0 0 / 0.1);
+  --card-shadow: 0 0 #0000;
+  --control-shadow: 0 0 #0000;
+  --chip-shadow: 0 0 #0000;
+  --tile-shadow:
+    0 0 0 1px var(--border), 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --action-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --bar-shadow:
+    0 0 0 1px var(--border), 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --toast-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --dialog-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --knob-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --glass-background: color-mix(in oklab, var(--card) 70%, transparent);
+  --glass-filter: blur(24px) saturate(150%);
+  --nav-active: color-mix(in oklab, var(--primary) 10%, transparent);
+  --bar-bottom: max(0.75rem, calc(var(--safe-area-bottom) - 0.5rem));
+  --press-scale: 0.96;
+  --press-shift: none;
   /* Outside Telegram the Installed App takes the system's own insets. */
   --safe-area-top: calc(
     var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) +
@@ -72,9 +114,22 @@
   );
 }
 
+/* data-platform comes from modules/telegram; without it (the install page) the iOS values above stand. */
+[data-platform="android"] {
+  --badge-radius: calc(infinity * 1px);
+  --nav-item-radius: calc(infinity * 1px);
+  --nav-action-radius: calc(infinity * 1px);
+  --bar-border-width: 1px;
+  --glass-background: var(--card);
+  --glass-filter: none;
+  --nav-active: color-mix(in oklab, var(--primary) 15%, transparent);
+  --bar-bottom: calc(var(--safe-area-bottom) + 0.75rem);
+}
+
 /* Telegram sets its theme inline on <html>, which wins; this colours the Installed App's dark scheme. */
 .dark {
   color-scheme: dark;
+  --photo-edge: rgb(255 255 255 / 0.1);
   --section-feed: oklch(0.78 0.11 250);
   --section-tasks: oklch(0.78 0.13 150);
   --section-pet: oklch(0.78 0.13 55);
@@ -118,6 +173,32 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-control: var(--control-radius);
+  --radius-card: var(--card-radius);
+  --radius-hero: var(--hero-radius);
+  --radius-sheet: var(--sheet-radius);
+  --radius-photo: var(--photo-radius);
+  --radius-detail: var(--detail-radius);
+  --radius-badge: var(--badge-radius);
+  --radius-pill: var(--pill-radius);
+  --radius-bar: var(--bar-radius);
+  --radius-nav-item: var(--nav-item-radius);
+  --radius-nav-action: var(--nav-action-radius);
+  --border-width-frame: var(--frame-width);
+  --border-width-control: var(--control-border-width);
+  --border-width-divider: var(--divider-width);
+  --border-width-bar: var(--bar-border-width);
+  --ring-width-control: var(--control-border-width);
+  --ring-width-halo: 3px;
+  --shadow-card: var(--card-shadow);
+  --shadow-control: var(--control-shadow);
+  --shadow-chip: var(--chip-shadow);
+  --shadow-tile: var(--tile-shadow);
+  --shadow-action: var(--action-shadow);
+  --shadow-bar: var(--bar-shadow);
+  --shadow-toast: var(--toast-shadow);
+  --shadow-dialog: var(--dialog-shadow);
+  --shadow-knob: var(--knob-shadow);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -136,6 +217,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-edge: var(--edge);
+  --color-nav-active: var(--nav-active);
   --color-link: var(--link);
   --color-destructive-text: var(--destructive-text);
   --color-link-text: var(--link-text);
@@ -160,7 +243,9 @@
   --color-badge-gray: var(--badge-gray);
   --spacing-safe-top: var(--safe-area-top);
   --spacing-safe-bottom: var(--safe-area-bottom);
-  --font-sans: -apple-system, system-ui, "Roboto", "Segoe UI", sans-serif;
+  --font-sans: var(--body-font);
+  --font-display: var(--display-font);
+  --tracking-display: var(--display-tracking);
   --text-tab-label: 0.625rem;
   --text-tab-label--line-height: 1.25;
   --text-footnote: 0.8125rem;
@@ -169,12 +254,15 @@
   --text-subhead--line-height: 1.5;
   --text-headline: 1.0625rem;
   --text-headline--line-height: 1.3;
-  --text-value: 1.25rem;
+  --text-value: var(--value-size);
   --text-value--line-height: 1.25;
-  --text-title: 1.625rem;
+  --text-value--font-weight: var(--value-weight);
+  --text-title: var(--title-size);
   --text-title--line-height: 1.25;
-  --text-figure: 1.75rem;
+  --text-title--font-weight: var(--title-weight);
+  --text-figure: var(--figure-size);
   --text-figure--line-height: 1;
+  --text-figure--font-weight: var(--figure-weight);
   --animate-shimmer: shimmer 1.5s linear infinite;
   --animate-fade-in: fade-in 150ms ease-out both;
   --animate-rise-in: rise-in 300ms ease-out both;
@@ -204,16 +292,41 @@
   }
 }
 
+@utility glass {
+  background-color: var(--glass-background);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+
+@utility photo-edge {
+  outline: var(--photo-edge-width) solid var(--photo-edge);
+  outline-offset: calc(var(--photo-edge-width) * -1);
+}
+
 @utility press {
-  transition-property: scale;
+  @apply press-effect;
+  transition-property: scale, translate, box-shadow;
   transition-duration: 150ms;
   transition-timing-function: ease-out;
+}
 
+/* The pressed state alone, for an element that lists its own transitions. An Appearance that sets
+   --press-shadow swaps the element's shadow for it; unset, the shadow stays. */
+@utility press-effect {
   @media (prefers-reduced-motion: no-preference) {
     &:active:not(:disabled, [aria-disabled="true"]) {
-      scale: 0.96;
+      scale: var(--press-scale);
+      translate: var(--press-shift);
+      box-shadow:
+        var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+        var(--tw-ring-shadow), var(--press-shadow, var(--tw-shadow));
     }
   }
+}
+
+/* A row or a tab casts no shadow of its own, so it has nothing to sink into. */
+@utility press-flat {
+  --press-shift: none;
 }
 
 @theme {

@@ -2,6 +2,30 @@
 
 The shared components: shadcn on Base UI, plus the app's own pieces every module builds its screens from. The drawer and dialog parts stay internal; modules reach them only through `Sheet`.
 
+## Shape tokens
+
+A View names the role; `global/styles.css` holds the value on `:root`, with the differences in `[data-platform="android"]` and `.dark`, and maps it to a utility in `@theme inline`. An Appearance overrides the `:root` variable. Its block goes after the Android and dark ones, which weigh the same.
+
+| Utility                                                                                      | For                                                                                                               |
+| -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `rounded-card`, `rounded-hero`, `rounded-sheet`                                              | a section, tile or bar of text; the Pet's large card; a sheet or dialog                                           |
+| `rounded-control`, `rounded-pill`                                                            | a button or field; a chip, switch, progress bar, day or round button                                              |
+| `rounded-photo`, `rounded-detail`                                                            | a cover or attachment; a small thumb, a skeleton line, a bubble's tail                                            |
+| `rounded-badge`, `rounded-bar`, `rounded-nav-item`, `rounded-nav-action`                     | a coloured icon; the tab bar; the sidebar's items and its «Добавить»                                              |
+| `border-frame`                                                                               | the outline of a surface that has none today (0px)                                                                |
+| `border-control`, `border-t-divider`, `border-bar`, `ring-control`                           | a button or field; a line between rows; the tab bar; a ring as thick as a control's border                        |
+| `border-edge`                                                                                | the colour of a filled control's border, transparent today                                                        |
+| `shadow-card`, `-control`, `-chip`, `-tile`, `-action`, `-bar`, `-toast`, `-dialog`, `-knob` | the element of that name; `tile` is quick add's, `action` the «Добавить» buttons                                  |
+| `glass`                                                                                      | the background and blur of the tab bar and the sidebar                                                            |
+| `photo-edge`                                                                                 | the hairline inside a photo                                                                                       |
+| `font-display` with `text-title`, `text-value` or `text-figure`                              | screen titles and figures; the size token carries the weight, `tracking-display` the spacing                      |
+| `bg-nav-active`                                                                              | the open sidebar item                                                                                             |
+| `press`                                                                                      | the pressed state: `--press-scale`, `--press-shift` and, when set, `--press-shadow` in place of the element's own |
+
+- `press-effect` is `press` without its transition, for an element that lists its own. `press-flat` marks what has no shadow to sink into (a row, a tab, a ghost button), so `--press-shift` skips it. `[--press-scale:none]` marks what does not shrink.
+- A person's or a Pet's small avatar stays `rounded-full`, and the photo viewer keeps its own black look.
+- A new token name goes into `cn` in `ui.lib.ts` too, or an override in `className` stops winning.
+
 ## Sheets and forms
 
 - `Sheet` / `SheetContent` / `SheetTitle` — the one way to show a sheet. On a wide window (1024px and up) a Base UI dialog centred over an overlay, which holds focus inside while open and returns it to the opener on close. Below that a Base UI drawer: a bottom sheet with a swipe handle below the Telegram header and above the bottom safe area, sliding only under `prefers-reduced-motion: no-preference` and fading otherwise, keeping the focused field above the on-screen keyboard through Base UI's `VirtualKeyboardProvider`. A swipe down, the overlay and Escape all reach the model's `onClose`, which for a form is its module's `back`: one with unsaved input asks «Отменить изменения?» first, as «Отмена» and Telegram Back do.

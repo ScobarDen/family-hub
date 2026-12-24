@@ -8,7 +8,7 @@ export function QuickAddButton({ model }: { model: QuickAddModel }) {
       type="button"
       aria-label="Добавить"
       aria-haspopup="dialog"
-      className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md select-none"
+      className="press flex size-12 items-center justify-center rounded-pill border-frame bg-primary text-primary-foreground shadow-action select-none [--press-scale:none]"
       onClick={model.open}
     >
       <Plus className="size-6" aria-hidden />

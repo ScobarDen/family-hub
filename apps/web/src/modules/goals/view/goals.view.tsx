@@ -20,7 +20,7 @@ export type GoalsProps = { model: GoalsScreenModel };
 
 const summary = (
   <div className="flex flex-col gap-0.5 px-5 pb-4">
-    <span className="flex h-lh items-center text-figure">
+    <span className="flex h-lh items-center font-display text-figure">
       <Skeleton className="h-5 w-28" />
     </span>
     <span className="flex h-lh items-center text-subhead">

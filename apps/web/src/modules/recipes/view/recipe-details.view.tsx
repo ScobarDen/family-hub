@@ -67,7 +67,7 @@ export const RecipeDetails = reatomComponent((props: DetailsProps) => {
         summary={
           <PhotoThumbs
             className="flex gap-1 overflow-x-auto px-4 pb-3"
-            thumbClassName="size-28 rounded-lg"
+            thumbClassName="size-28 rounded-photo"
             resolution="medium"
             photos={recipe.photos}
             onOpen={(photoId) => {

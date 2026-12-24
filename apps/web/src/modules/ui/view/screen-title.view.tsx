@@ -10,7 +10,7 @@ export function ScreenTitle({ title, subtitle }: ScreenTitleProps) {
           heading is no control, so a browser that rings programmatic focus draws nothing. */}
       <h1
         tabIndex={-1}
-        className="text-title font-semibold tracking-tight break-words outline-none"
+        className="font-display text-title tracking-display break-words outline-none"
       >
         {title}
       </h1>

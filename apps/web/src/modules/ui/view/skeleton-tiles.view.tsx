@@ -6,7 +6,7 @@ export function SkeletonTiles({ count }: { count: number }) {
   return (
     <div className={tileGridClass}>
       {Array.from({ length: count }, (_, index) => (
-        <Skeleton key={index} className="aspect-square rounded-2xl" />
+        <Skeleton key={index} className="aspect-square rounded-card" />
       ))}
     </div>
   );

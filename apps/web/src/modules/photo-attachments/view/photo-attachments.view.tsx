@@ -17,11 +17,11 @@ function Tile({
   onRemove: () => void;
 }) {
   return (
-    <div className="relative size-20 overflow-hidden rounded-lg bg-muted">
+    <div className="relative size-20 overflow-hidden rounded-photo bg-muted">
       {item.status === "ready" && (
         <FallbackImage
           src={item.photo.urls.thumb}
-          className="size-full rounded-[inherit] object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+          className="size-full rounded-[inherit] object-cover photo-edge"
         />
       )}
       {item.status === "uploading" && (
@@ -36,7 +36,7 @@ function Tile({
         type="button"
         size="icon-sm"
         variant="secondary"
-        className="absolute top-1 right-1 size-6 rounded-full"
+        className="absolute top-1 right-1 size-6 rounded-pill"
         aria-label={label}
         onClick={onRemove}
       >
@@ -62,7 +62,7 @@ export const PhotoAttachments = reatomComponent(
         ))}
         {model.canAdd() && (
           <FilePick
-            className="flex size-20 items-center justify-center rounded-lg border border-dashed text-muted-foreground"
+            className="flex size-20 items-center justify-center rounded-photo border-control border-dashed text-muted-foreground"
             onPick={model.add}
           >
             <ImagePlus aria-hidden />

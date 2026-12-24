@@ -33,7 +33,7 @@ export function CheckButton({
       aria-label={label}
       disabled={disabled}
       className={cn(
-        "press -m-2 grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground active:bg-muted disabled:opacity-50",
+        "press press-flat -m-2 grid size-11 shrink-0 place-items-center rounded-pill text-muted-foreground active:bg-muted disabled:opacity-50",
         isChecked && "text-primary",
         isAlert && "text-destructive",
       )}

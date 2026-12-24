@@ -31,7 +31,7 @@ type SectionItemProps = {
 };
 
 export const sectionRowClass =
-  "flex min-h-12 w-full items-center gap-3 pl-4 text-left [&+&>[data-slot=item-body]]:border-t";
+  "flex min-h-12 w-full items-center gap-3 pl-4 text-left [&+&>[data-slot=item-body]]:border-t-divider";
 
 function collapseClass(isCollapsed: boolean | undefined): string | undefined {
   if (isCollapsed === undefined) {
@@ -107,7 +107,7 @@ function withControl(props: SectionItemProps, control: ReactNode): ReactNode {
         <button
           type="button"
           data-slot="item-body"
-          className="flex min-w-0 flex-1 self-stretch border-border text-left focus-visible:-outline-offset-2 active:bg-muted press"
+          className="flex min-w-0 flex-1 self-stretch border-border text-left focus-visible:-outline-offset-2 active:bg-muted press press-flat"
           onClick={onClick}
         >
           {bodyOf(props, false)}
@@ -142,7 +142,7 @@ function plainRowOf(props: SectionItemProps): ReactNode {
       type="button"
       className={cn(
         sectionRowClass,
-        "focus-visible:-outline-offset-2 active:bg-muted aria-disabled:opacity-50 press",
+        "focus-visible:-outline-offset-2 active:bg-muted aria-disabled:opacity-50 press press-flat",
       )}
       aria-disabled={disabled || undefined}
       aria-expanded={isExpanded}

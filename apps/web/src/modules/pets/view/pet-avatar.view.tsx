@@ -8,7 +8,8 @@ import type { PetsScreenModel } from "../vm/pets.vm.ts";
 
 type PetAvatarProps = { card: PetCard; model: PetsScreenModel };
 
-const overlayButton = "flex size-9 items-center justify-center rounded-full bg-background/80";
+const overlayButton =
+  "flex size-9 items-center justify-center rounded-pill border-frame bg-background/80";
 
 const AvatarImage = reatomComponent(({ src, card, model }: PetAvatarProps & { src: string }) => {
   const change = model.avatarChange();
@@ -19,7 +20,7 @@ const AvatarImage = reatomComponent(({ src, card, model }: PetAvatarProps & { sr
       <FallbackImage
         src={src}
         alt={card.name}
-        className="aspect-square w-full rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+        className="aspect-square w-full rounded-card object-cover photo-edge"
       />
       {change !== undefined && (
         <div className="absolute top-2 right-2 flex gap-2 [&_svg]:size-4">
@@ -58,7 +59,7 @@ const AvatarPlaceholder = reatomComponent(({ model }: Pick<PetAvatarProps, "mode
 
   if (model.isAvatarSaving()) {
     return (
-      <div className="flex aspect-square w-full items-center justify-center rounded-xl border border-dashed text-muted-foreground">
+      <div className="flex aspect-square w-full items-center justify-center rounded-card border-control border-dashed text-muted-foreground">
         <LoaderCircle className="animate-spin" aria-label="Загружаем" />
       </div>
     );
@@ -66,7 +67,7 @@ const AvatarPlaceholder = reatomComponent(({ model }: Pick<PetAvatarProps, "mode
 
   return (
     <FilePick
-      className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed text-muted-foreground"
+      className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-card border-control border-dashed text-muted-foreground"
       onPick={model.uploadAvatar}
     >
       <ImagePlus aria-hidden />
