@@ -12,6 +12,7 @@ import {
   isTabBarScreen,
   reatomRoutes,
   reatomScreen,
+  sectionOf,
   type Screen,
 } from "./screen.route.ts";
 import { reatomStack } from "./tab-stack.route.ts";
@@ -31,6 +32,7 @@ type NavigationDependencies = {
 
 function reatomShown(screen: () => Screen) {
   return {
+    section: computed(() => sectionOf(screen()), "navigation.section"),
     shownModule: computed(() => {
       const current = screen();
 

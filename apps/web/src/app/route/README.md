@@ -4,7 +4,7 @@ Which screen is on top, which tab or sidebar item is active and where Back leads
 
 ## Files
 
-- `screen.route.ts`: `Place` and `Screen`, the routes, URL → `Screen`, `goTo`, and the pure relations between screens (`rootOf`, `placeScreen`, `isTabRoot`).
+- `screen.route.ts`: `Place` and `Screen`, the routes, URL → `Screen`, `goTo`, and the pure relations between screens (`rootOf`, `placeScreen`, `isTabRoot`, `sectionOf`). `navigation.section()` is the section the shown screen belongs to, inner screens included; its header wears that section's colour, whichever tab is active.
 - `tab-stack.route.ts`: the tab stack. `reatomTabs` holds `tab` and `trail`; `activeTab` falls back to `wideTabOf` or `narrowTabOf` (the reload rule). `settle` sets a tab with its trail, `switchTo` is a tab switch, `push` / `pop` / `launch` / `landOnToday` are the other moves.
 - `opening.route.ts`: `reatomOpening` — `open`, `openModule`, `openPet`, `openProfile`, `openTabBarMenu`, with the wide and narrow rules for where a record lands.
 - `back.route.ts`: Back steps through a module's `NestedBack` first, then pops the stack; `isVisible` drives Telegram's Back button.

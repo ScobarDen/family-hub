@@ -27,13 +27,3 @@ export const sectionIcons: Record<AppModule, LucideIcon> = {
   albums: Images,
   recipes: CookingPot,
 };
-
-// Whole class names, so Tailwind finds them in the source.
-export const sectionColors: Record<AppModule, string> = {
-  feed: "text-section-feed",
-  tasks: "text-section-tasks",
-  pet: "text-section-pet",
-  goals: "text-section-goals",
-  albums: "text-section-albums",
-  recipes: "text-section-recipes",
-};

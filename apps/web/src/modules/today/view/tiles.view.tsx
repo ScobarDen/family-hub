@@ -1,6 +1,6 @@
 import { reatomComponent } from "@reatom/react";
 
-import { sectionColors, sectionIcons } from "@/modules/sections";
+import { sectionIcons } from "@/modules/sections";
 import { cn, RoundPicture, tileGridClass } from "@/modules/ui";
 
 import type { Tile } from "../today.lib.ts";
@@ -18,7 +18,7 @@ function TileValue({ value, valueLabel, isAlert }: Pick<Tile, "value" | "valueLa
         aria-hidden={value === undefined || valueLabel !== undefined}
         className={cn(
           "font-display text-value leading-none",
-          isAlert ? "text-destructive-text" : value === undefined && "text-muted-foreground",
+          isAlert ? "alert-figure" : value === undefined && "text-section-muted",
         )}
       >
         {value ?? "—"}
@@ -27,22 +27,20 @@ function TileValue({ value, valueLabel, isAlert }: Pick<Tile, "value" | "valueLa
   );
 }
 
-// The section's colour sits on its icon only, over the neutral card of either theme. The tile is
-// square and holds no note (that goes to «Разделы»); an Overdue Task turns its number red.
+// The tile is square and holds no note (that goes to «Разделы»); an Overdue Task marks its number.
 export const Tiles = reatomComponent(
   ({ model }: { model: TodayModel }) => (
     <section aria-label="Разделы" className={tileGridClass}>
       {model.tiles().map(({ module, title, value, valueLabel, isAlert, picture }) => {
         const Icon = sectionIcons[module];
-        const icon = (
-          <Icon className={cn("size-5", sectionColors[module])} strokeWidth={1.75} aria-hidden />
-        );
+        const icon = <Icon className="size-5 text-section-icon" strokeWidth={1.75} aria-hidden />;
 
         return (
           <button
             key={module}
             type="button"
-            className="flex aspect-square min-w-0 flex-col items-start gap-1 rounded-card border-frame shadow-card bg-card p-3 text-left text-card-foreground active:bg-muted press"
+            data-section={module}
+            className="flex aspect-square min-w-0 flex-col items-start gap-1 rounded-card border-frame shadow-card bg-section-fill p-[calc(0.75rem-var(--frame-width))] text-left text-section-foreground active:bg-section-pressed press"
             onClick={() => {
               model.openTile(module);
             }}

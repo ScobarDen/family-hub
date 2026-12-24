@@ -469,6 +469,36 @@ function startSliding({ isWide = false }: { isWide?: boolean } = {}) {
   };
 }
 
+describe("the section of the shown screen", () => {
+  test("is the module's own on its inner screens, whichever tab it was opened from", () => {
+    const navigation = startNavigation();
+
+    navigation.openTab("sections");
+    navigation.openPet("pet-1");
+
+    expect(navigation.activeTab()).toBe("sections");
+    expect(navigation.section()).toBe("pet");
+  });
+
+  test("is Today on the hub and «Разделы» on the tab bar setup", () => {
+    const navigation = startNavigation();
+
+    expect(navigation.section()).toBe("today");
+
+    navigation.openTabBarMenu();
+
+    expect(navigation.section()).toBe("sections");
+  });
+
+  test("is the Profile on the Profile", () => {
+    const navigation = startNavigation();
+
+    navigation.openProfile();
+
+    expect(navigation.section()).toBe("profile");
+  });
+});
+
 describe("screen transitions", () => {
   test("slide a pushed screen forward and Back the other way", () => {
     const { navigation, slides } = startSliding();

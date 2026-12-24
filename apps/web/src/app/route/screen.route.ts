@@ -117,6 +117,15 @@ export function isTabRoot(screen: Screen, tab: NavigationTab): boolean {
   return isSameScreen(screen, rootOf(tab));
 }
 
+// A module's inner screens belong to it, whichever tab they were opened from.
+export function sectionOf(screen: Screen): NavigationTab {
+  if (screen.kind === "module") {
+    return screen.module;
+  }
+
+  return screen.kind === "tab-bar-menu" ? "sections" : screen.kind;
+}
+
 // «Разделы» and the tab bar setup exist only beside a tab bar; a wide window shows Today instead.
 export function isTabBarScreen(screen: Screen): screen is { kind: "sections" | "tab-bar-menu" } {
   return screen.kind === "sections" || screen.kind === "tab-bar-menu";

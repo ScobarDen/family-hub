@@ -31,7 +31,7 @@ type SectionItemProps = {
 };
 
 export const sectionRowClass =
-  "flex min-h-12 w-full items-center gap-3 pl-4 text-left [&+&>[data-slot=item-body]]:border-t-divider";
+  "flex min-h-12 w-full items-center gap-3 pl-4 text-left [&+&]:border-t-row [&+&>[data-slot=item-body]]:border-t-row-inset";
 
 function collapseClass(isCollapsed: boolean | undefined): string | undefined {
   if (isCollapsed === undefined) {
@@ -41,7 +41,7 @@ function collapseClass(isCollapsed: boolean | undefined): string | undefined {
   return cn(
     "max-h-60 overflow-hidden transition-[max-height,min-height,opacity] duration-300 ease-out",
     isCollapsed &&
-      "max-h-0 min-h-0 opacity-0 delay-200 motion-reduce:[transition:opacity_150ms_ease-out_200ms,max-height_0s_350ms,min-height_0s_350ms]",
+      "max-h-0 min-h-0 border-t-0! opacity-0 delay-200 motion-reduce:[transition:opacity_150ms_ease-out_200ms,max-height_0s_350ms,min-height_0s_350ms]",
   );
 }
 

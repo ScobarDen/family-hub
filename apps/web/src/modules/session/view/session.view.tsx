@@ -20,7 +20,7 @@ function SigningIn() {
   return (
     <main
       aria-busy
-      className="flex min-h-svh flex-col gap-4 bg-secondary px-4 pt-safe-top pb-safe-bottom"
+      className="flex min-h-svh flex-col gap-4 bg-page px-4 pt-safe-top pb-safe-bottom"
     >
       <h1 className="sr-only">Входим</h1>
       <Skeleton className="mt-6 h-8 w-40" />

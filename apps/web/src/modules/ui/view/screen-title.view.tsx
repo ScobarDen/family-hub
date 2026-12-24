@@ -5,7 +5,7 @@ type ScreenTitleProps = {
 
 export function ScreenTitle({ title, subtitle }: ScreenTitleProps) {
   return (
-    <header className="flex flex-col gap-1 px-5 pt-6 pb-5">
+    <header className="header-bleed mb-(--header-gap) flex flex-col gap-1 bg-header px-5 pt-[calc(var(--safe-area-top)+1.5rem)] pb-5 text-header-foreground">
       {/* The app moves focus here on each new screen, so a screen reader hears where it is; the
           heading is no control, so a browser that rings programmatic focus draws nothing. */}
       <h1
@@ -14,7 +14,7 @@ export function ScreenTitle({ title, subtitle }: ScreenTitleProps) {
       >
         {title}
       </h1>
-      {subtitle !== undefined && <p className="text-subhead text-muted-foreground">{subtitle}</p>}
+      {subtitle !== undefined && <p className="text-subhead text-header-muted">{subtitle}</p>}
     </header>
   );
 }

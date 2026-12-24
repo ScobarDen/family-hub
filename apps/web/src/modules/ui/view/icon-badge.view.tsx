@@ -21,7 +21,7 @@ export function IconBadge({ icon: Icon, tone }: IconBadgeProps) {
   return (
     <span
       className={cn(
-        "flex size-7 shrink-0 items-center justify-center rounded-badge border-frame text-white",
+        "flex size-7 shrink-0 items-center justify-center rounded-badge border-frame text-badge-foreground",
         tones[tone],
       )}
     >

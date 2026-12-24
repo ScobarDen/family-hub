@@ -4,7 +4,7 @@ import { useEffect, useRef, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { extendTailwindMerge } from "tailwind-merge";
 
-const frameWidths = ["frame", "control", "divider", "bar"];
+const frameWidths = ["frame", "control", "divider", "row", "row-inset", "bar"];
 
 // Without the names of `global/styles.css` tailwind-merge takes `text-footnote` or `border-control`
 // for a colour, drops `text-foreground` beside it, and lets both `rounded-control` and `rounded-pill` through.
@@ -26,7 +26,18 @@ const twMerge = extendTailwindMerge<"photo-edge">({
         "nav-item",
         "nav-action",
       ],
-      shadow: ["card", "control", "chip", "tile", "action", "bar", "toast", "dialog", "knob"],
+      shadow: [
+        "card",
+        "control",
+        "chip",
+        "tile",
+        "action",
+        "bar",
+        "toast",
+        "dialog",
+        "knob",
+        "nav-active",
+      ],
     },
     classGroups: {
       "border-w": [{ border: frameWidths }],

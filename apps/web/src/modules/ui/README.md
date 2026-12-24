@@ -4,7 +4,7 @@ The shared components: shadcn on Base UI, plus the app's own pieces every module
 
 ## Shape tokens
 
-A View names the role; `global/styles.css` holds the value on `:root`, with the differences in `[data-platform="android"]` and `.dark`, and maps it to a utility in `@theme inline`. An Appearance overrides the `:root` variable. Its block goes after the Android and dark ones, which weigh the same.
+A View names the role; `global/styles.css` holds the value on `:root`, with the differences in `[data-platform="android"]` and `.dark`, and maps it to a utility in `@theme inline`. An Appearance overrides the `:root` variable in its own block, `[data-appearance="neo-brutalism"]`, which goes after the Android and dark ones, as they weigh the same.
 
 | Utility                                                                                      | For                                                                                                               |
 | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -19,12 +19,29 @@ A View names the role; `global/styles.css` holds the value on `:root`, with the 
 | `glass`                                                                                      | the background and blur of the tab bar and the sidebar                                                            |
 | `photo-edge`                                                                                 | the hairline inside a photo                                                                                       |
 | `font-display` with `text-title`, `text-value` or `text-figure`                              | screen titles and figures; the size token carries the weight, `tracking-display` the spacing                      |
-| `bg-nav-active`                                                                              | the open sidebar item                                                                                             |
 | `press`                                                                                      | the pressed state: `--press-scale`, `--press-shift` and, when set, `--press-shadow` in place of the element's own |
 
+- `border-t-row` and `border-t-row-inset` are the two lines between a section's rows, across the card and starting after the icon; an Appearance shows one of them.
+- `link` is an action written as text («Вся лента»), `alert-figure` a number that needs attention (Overdue on a tile).
+- `check-round` and `check-square` are the two outlines of the `CheckButton`, of which an Appearance shows one; `check-fill` and `check-tick` paint the ticked one.
 - `press-effect` is `press` without its transition, for an element that lists its own. `press-flat` marks what has no shadow to sink into (a row, a tab, a ghost button), so `--press-shift` skips it. `[--press-scale:none]` marks what does not shrink.
-- A person's or a Pet's small avatar stays `rounded-full`, and the photo viewer keeps its own black look.
+- A person's or a Pet's small avatar stays `rounded-full`. The photo viewer keeps its own black look: `data-appearance="telegram"` on it puts Telegram's values back, so a new token needs no reset there.
 - A new token name goes into `cn` in `ui.lib.ts` too, or an override in `className` stops winning.
+
+## Colour tokens
+
+Beyond shadcn's: `bg-page` (behind the cards; `bg-background` is a sheet), `bg-field`, `bg-chip`, `bg-switch`, `bg-checked`, `text-check`, `bg-danger` (the destructive button), `text-badge-foreground` (the icon on a `bg-badge-*`), `text-person-foreground`, `--chart-line`, `--skeleton`. `bg-foreground` with focusable things on it sets `[--ring:var(--ring-inverse)]`.
+
+A section's colour comes by name. `data-section` (a `NavigationTab`) on an element sets the tokens under it, and the nearest one wins:
+
+| Utility                                                                                   | For                                        |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `bg-header`, `text-header-foreground`, `text-header-muted`                                | the screen's header                        |
+| `bg-section-fill`, `text-section-foreground`, `text-section-muted`, `bg-section-pressed`  | a tile that stands for a section           |
+| `bg-section-badge`, `text-section-icon`                                                   | a section's icon: `SectionBadge` in a row  |
+| `bg-nav-active`, `bg-tab-active`, `text-nav-active-foreground`, `text-nav-active-icon`, … | the open item of the sidebar or of the bar |
+
+The shell sets it once for the whole screen, from `navigation.section()`, so `ScreenTitle` and a module's inner screens need nothing.
 
 ## Sheets and forms
 
@@ -47,7 +64,7 @@ A View names the role; `global/styles.css` holds the value on `:root`, with the 
 
 - `slideScreens` — the transition the navigation runs for a push, a tab switch and Back (not for Back that only closes a drawer, which slides down over a screen that stays), and for a module opening a record from its own list: the new screen renders at once and slides in from the right, from the left on Back, and the old one is gone at once. A switch between sidebar items on a wide window comes as `fade` and plays as a short fade (150ms), while a record opened inside the item and Back still slide. `prefers-reduced-motion` skips both.
 - `SectionLayout` — the summary, one primary button and tabs that Pets, Goals, Recipes and Albums share.
-- `CheckButton` — the one circle that completes a Task Occurrence or a Subtask wherever it is listed.
+- `CheckButton` — the one checkbox that completes a Task Occurrence or a Subtask wherever it is listed.
 - `FallbackImage` — every signed photo; it keeps its box with a placeholder when an expired link fails.
 - `ModalDialog` — the full-screen photo viewer as a native `<dialog>` opened with `showModal()` from the model's open state, so the page behind is inert, Escape reaches the model's close and focus returns to the opener.
 

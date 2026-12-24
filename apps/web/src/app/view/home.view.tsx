@@ -141,6 +141,7 @@ function screenOf(props: HomeProps): ReactNode {
     <>
       <div
         data-screen
+        data-section={props.navigation.section()}
         className={cn(
           "mx-auto max-w-lg lg:max-w-3xl",
           props.navigation.screen().kind === "today" && "xl:max-w-5xl",
@@ -189,7 +190,7 @@ export const Home = reatomComponent((props: HomeProps) => {
   return (
     <main
       className={cn(
-        "min-h-svh overflow-x-clip bg-secondary pt-safe-top pb-safe-bottom",
+        "min-h-svh overflow-x-clip bg-page pb-safe-bottom",
         props.isWide() ? wideShell : narrowShell,
       )}
     >

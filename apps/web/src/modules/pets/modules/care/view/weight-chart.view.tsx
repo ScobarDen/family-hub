@@ -4,7 +4,7 @@ import { ChartContainer, type ChartConfig } from "@/modules/ui";
 
 import type { WeightPoint } from "../care.lib.ts";
 
-const config: ChartConfig = { kg: { label: "Вес", color: "var(--primary)" } };
+const config: ChartConfig = { kg: { label: "Вес", color: "var(--chart-line)" } };
 
 // The axis steps by half a kilogram, so its ticks are round and the line never touches the edge.
 const tickStep = 0.5;
