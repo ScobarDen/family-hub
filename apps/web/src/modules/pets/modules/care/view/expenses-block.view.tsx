@@ -22,7 +22,7 @@ export const ExpensesBlock = reatomComponent(({ model }: { model: CareModel }) =
         </button>
       }
     >
-      <div className="flex items-end justify-between gap-3 px-4 pt-4 pb-3">
+      <div className="flex flex-wrap items-end justify-between gap-3 px-4 pt-4 pb-3">
         <span className="font-display text-figure tracking-display">{month.total}</span>
         {!model.isReadOnly() && (
           <Button
