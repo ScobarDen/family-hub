@@ -85,7 +85,7 @@
   /* Unseen until forced colours paint it, so a filled control keeps an edge there. */
   --edge: transparent;
   --photo-edge-width: 1px;
-  --photo-edge: rgb(0 0 0 / 0.1);
+  --photo-edge: color-mix(in oklab, var(--color-black) 10%, transparent);
   --card-shadow: 0 0 #0000;
   --control-shadow: 0 0 #0000;
   --chip-shadow: 0 0 #0000;
@@ -129,7 +129,7 @@
 /* Telegram sets its theme inline on <html>, which wins; this colours the Installed App's dark scheme. */
 .dark {
   color-scheme: dark;
-  --photo-edge: rgb(255 255 255 / 0.1);
+  --photo-edge: color-mix(in oklab, var(--color-white) 10%, transparent);
   --section-feed: oklch(0.78 0.11 250);
   --section-tasks: oklch(0.78 0.13 150);
   --section-pet: oklch(0.78 0.13 55);

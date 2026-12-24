@@ -1,15 +1,14 @@
 import { reatomComponent } from "@reatom/react";
 import { ImagePlus, LoaderCircle, RefreshCw, Trash2 } from "lucide-react";
 
-import { FallbackImage, Button, FilePick } from "@/modules/ui";
+import { FallbackImage, Button, FilePick, cn } from "@/modules/ui";
 
 import type { PetCard } from "../pets.lib.ts";
 import type { PetsScreenModel } from "../vm/pets.vm.ts";
 
 type PetAvatarProps = { card: PetCard; model: PetsScreenModel };
 
-const overlayButton =
-  "flex size-9 items-center justify-center rounded-pill border-frame bg-background/80";
+const overlayButton = "flex size-9 items-center justify-center rounded-pill bg-background/80";
 
 const AvatarImage = reatomComponent(({ src, card, model }: PetAvatarProps & { src: string }) => {
   const change = model.avatarChange();
@@ -25,12 +24,12 @@ const AvatarImage = reatomComponent(({ src, card, model }: PetAvatarProps & { sr
       {change !== undefined && (
         <div className="absolute top-2 right-2 flex gap-2 [&_svg]:size-4">
           {isSaving && (
-            <span className={overlayButton}>
+            <span className={cn(overlayButton, "border-frame")}>
               <LoaderCircle className="animate-spin" aria-label="Сохраняем" />
             </span>
           )}
           {!isSaving && change.canUpload && (
-            <FilePick className={overlayButton} onPick={model.uploadAvatar}>
+            <FilePick className={cn(overlayButton, "border-frame")} onPick={model.uploadAvatar}>
               <RefreshCw aria-hidden />
               <span className="sr-only">Заменить фото</span>
             </FilePick>
