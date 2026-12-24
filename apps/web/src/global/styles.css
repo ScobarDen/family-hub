@@ -157,6 +157,7 @@
   --row-actions-gap: 0.75rem;
   /* How wide a Task's marks may run beside its title before they take a second line. */
   --marks-width: none;
+  --marks-wrap: nowrap;
   --section-badge-size: 1.75rem;
   --bar-bottom: max(0.75rem, calc(var(--safe-area-bottom) - 0.5rem));
   --press-scale: 0.96;
@@ -408,6 +409,7 @@
   --switch-gap: 0.5rem;
   --row-actions-gap: 0px;
   --marks-width: max(4.75rem, calc(100vw - 26rem));
+  --marks-wrap: wrap;
   --section-badge-size: 2.125rem;
   --press-scale: none;
   --press-shift: 4px 4px;

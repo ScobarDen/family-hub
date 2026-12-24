@@ -6,7 +6,7 @@ import type { TaskRow } from "../task-rows.lib.ts";
 
 export function TaskMarks({ row }: { row: TaskRow }) {
   return (
-    <span className="flex max-w-(--marks-width) shrink-0 flex-wrap items-center justify-end gap-1.5 text-muted-foreground">
+    <span className="flex max-w-(--marks-width) shrink-0 [flex-wrap:var(--marks-wrap)] items-center justify-end gap-1.5 text-muted-foreground">
       {row.isRecurring && <Repeat role="img" aria-label="Повторяется" className="size-4" />}
       {row.hasReminder && <BellRing role="img" aria-label="С напоминанием" className="size-4" />}
       {row.petPicture !== undefined && (
@@ -16,7 +16,7 @@ export function TaskMarks({ row }: { row: TaskRow }) {
         <span
           role="img"
           aria-label={row.assigneesLabel}
-          className="flex flex-wrap justify-end pl-2"
+          className="flex [flex-wrap:var(--marks-wrap)] justify-end pl-2"
         >
           {row.assignees.map((person) => (
             <PersonAvatar
