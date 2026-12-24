@@ -46,6 +46,8 @@ const twMerge = extendTailwindMerge<"photo-edge">({
         "dialog",
         "knob",
         "nav-active",
+        "day-today",
+        "day-today-selected",
       ],
     },
     classGroups: {

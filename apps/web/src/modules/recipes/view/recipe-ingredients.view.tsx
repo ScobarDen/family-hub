@@ -15,7 +15,7 @@ export const RecipeIngredients = reatomComponent(
           // Two lines of a recipe may read the same, so the position is the identity.
           // oxlint-disable-next-line react/no-array-index-key
           key={index}
-          leading={<CheckIcon isChecked={checked.includes(index)} />}
+          leading={<CheckIcon isTicked={checked.includes(index)} />}
           title={ingredient}
           isPressed={checked.includes(index)}
           onClick={() => {
