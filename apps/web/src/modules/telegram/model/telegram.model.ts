@@ -1,4 +1,4 @@
-import { action, atom, effect, reatomBoolean, noop, withConnectHook, wrap } from "@reatom/core";
+import { action, atom, effect, noop, withConnectHook, wrap } from "@reatom/core";
 
 import type { Haptics } from "../telegram.lib.ts";
 import type {
@@ -10,6 +10,7 @@ import type {
   TelegramButton,
   TelegramWebApp,
 } from "../telegram.types.ts";
+import { closingConfirmationVersion, headerColorVersion, reatomWindow } from "./window.model.ts";
 
 type WebAppEvent = Parameters<TelegramWebApp["onEvent"]>[0];
 const writeAccessVersion = "6.9";
@@ -19,16 +20,15 @@ const settingsButtonVersion = "7.0";
 const hapticsVersion = "6.1";
 const deviceStorageVersion = "9.0";
 const homeScreenVersion = "8.0";
-const fullscreenVersion = "8.0";
-const closingConfirmationVersion = "6.2";
 const readyAfterMs = 300;
 
 // What the Installed App's browser stands in for: Back through the system's back gesture, closing
-// confirmation and storage; haptics share Back's version and do nothing there.
+// confirmation, storage and the header's colour; haptics share Back's version and do nothing there.
 export const browserStandInVersions: ReadonlySet<string> = new Set([
   backButtonVersion,
   closingConfirmationVersion,
   deviceStorageVersion,
+  headerColorVersion,
 ]);
 const sameHapticGapMs = 80;
 
@@ -174,43 +174,6 @@ function reatomHomeScreen(webApp: TelegramWebApp) {
   };
 }
 
-function reatomWindow(webApp: TelegramWebApp) {
-  const hasFullscreen = webApp.isVersionAtLeast(fullscreenVersion);
-  const hasClosingConfirmation = webApp.isVersionAtLeast(closingConfirmationVersion);
-  const isClosingConfirmationEnabled = reatomBoolean(
-    false,
-    "telegram.isClosingConfirmationEnabled",
-  );
-
-  return {
-    requestFullscreen: action(() => {
-      if (hasFullscreen) {
-        webApp.requestFullscreen();
-      }
-    }, "telegram.requestFullscreen"),
-    exitFullscreen: action(() => {
-      if (hasFullscreen) {
-        webApp.exitFullscreen();
-      }
-    }, "telegram.exitFullscreen"),
-    isClosingConfirmationEnabled: () => isClosingConfirmationEnabled(),
-    enableClosingConfirmation: action(() => {
-      isClosingConfirmationEnabled.setTrue();
-
-      if (hasClosingConfirmation) {
-        webApp.enableClosingConfirmation();
-      }
-    }, "telegram.enableClosingConfirmation"),
-    disableClosingConfirmation: action(() => {
-      isClosingConfirmationEnabled.setFalse();
-
-      if (hasClosingConfirmation) {
-        webApp.disableClosingConfirmation();
-      }
-    }, "telegram.disableClosingConfirmation"),
-  };
-}
-
 function reatomInteractions(webApp: TelegramWebApp) {
   return {
     ...reatomDialogs(webApp),
@@ -309,6 +272,7 @@ export function reatomTelegram(webApp: TelegramWebApp) {
     ...reatomButtons(webApp),
     launch: reatomLaunch(webApp),
     ...reatomInteractions(webApp),
+    colorScheme: () => colorScheme(),
     // Colours themselves arrive as --tg-theme-* variables; only Tailwind's dark: variant needs the class.
     followColorScheme: (element: HTMLElement) =>
       effect(() => {

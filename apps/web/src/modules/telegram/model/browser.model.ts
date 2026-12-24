@@ -9,6 +9,7 @@ import type {
   TelegramButton,
   TelegramWebApp,
 } from "../telegram.types.ts";
+import { systemBarOf, type SystemBarWindow } from "./system-bar.model.ts";
 import { browserStandInVersions } from "./telegram.model.ts";
 
 // The URL parameter a Push or a link opens a record with, in place of `start_param`.
@@ -23,20 +24,21 @@ const keptAcrossLayouts = new Set(["family-hub:device", layoutKey]);
 const darkScheme = "(prefers-color-scheme: dark)";
 const telegramShare = "https://t.me/share/url";
 
-export type BrowserWindow = Pick<
-  Window,
-  "alert" | "confirm" | "open" | "localStorage" | "addEventListener" | "removeEventListener"
-> & {
-  history: Pick<History, "pushState" | "back">;
-  location: Pick<Location, "search">;
-  matchMedia: (
-    query: string,
-  ) => Pick<MediaQueryList, "matches" | "addEventListener" | "removeEventListener">;
-  navigator: Pick<Navigator, "userAgent"> & {
-    share?: (data: ShareData) => Promise<void>;
-    clipboard?: Pick<Clipboard, "writeText">;
+export type BrowserWindow = SystemBarWindow &
+  Pick<
+    Window,
+    "alert" | "confirm" | "open" | "localStorage" | "addEventListener" | "removeEventListener"
+  > & {
+    history: Pick<History, "pushState" | "back">;
+    location: Pick<Location, "search">;
+    matchMedia: (
+      query: string,
+    ) => Pick<MediaQueryList, "matches" | "addEventListener" | "removeEventListener">;
+    navigator: Pick<Navigator, "userAgent"> & {
+      share?: (data: ShareData) => Promise<void>;
+      clipboard?: Pick<Clipboard, "writeText">;
+    };
   };
-};
 
 const hiddenButton: TelegramButton = { show: noop, hide: noop, onClick: noop, offClick: noop };
 
@@ -199,28 +201,6 @@ function reatomBrowserBack(window: BrowserWindow) {
   return { button, goBack: () => entry.hasEntry && window.history.back() };
 }
 
-function syncThemeColor(document: Document): void {
-  const color = getComputedStyle(document.documentElement)
-    .getPropertyValue("--tg-theme-secondary-bg-color")
-    .trim();
-
-  for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-    meta.content = color;
-  }
-}
-
-// Outside Telegram the page colours itself from the Installed App's palette (see styles.css), and
-// the system bar above it takes the page's own colour, which the screens start on.
-export function followInstalledApp(document: Document): void {
-  const root = document.documentElement;
-
-  root.dataset.shell = "installed";
-  new MutationObserver(() => {
-    syncThemeColor(document);
-  }).observe(root, { attributes: true, attributeFilter: ["class", "data-platform"] });
-  syncThemeColor(document);
-}
-
 function openLinkOf(window: BrowserWindow) {
   return (link: string) => {
     const target = new URL(link);
@@ -318,6 +298,7 @@ export function reatomBrowserWebApp(window: BrowserWindow) {
   }
 
   const theme = themeOf(window);
+  const systemBar = systemBarOf(window);
   const openLink = openLinkOf(window);
   const startParameter = new URLSearchParams(window.location.search).get(deepLinkParameter);
   const webApp: TelegramWebApp = {
@@ -329,6 +310,8 @@ export function reatomBrowserWebApp(window: BrowserWindow) {
     get colorScheme() {
       return theme.colorScheme;
     },
+    themeParams: {},
+    setHeaderColor: systemBar.setHeaderColor,
     isVersionAtLeast: (version) => browserStandInVersions.has(version),
     openTelegramLink: openLink,
     openLink,
@@ -338,5 +321,5 @@ export function reatomBrowserWebApp(window: BrowserWindow) {
     offEvent: theme.offEvent,
   };
 
-  return { webApp };
+  return { webApp, followInstalledApp: systemBar.followInstalledApp };
 }

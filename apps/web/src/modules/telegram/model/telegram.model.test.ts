@@ -142,3 +142,51 @@ describe("home screen, full screen and closing confirmation", () => {
     expect(calls).toEqual([]);
   });
 });
+
+describe("the header's colour", () => {
+  test("reaches Telegram from 6.9 on", () => {
+    const { webApp, headerColors } = fakeWebApp({ version: "6.9" });
+
+    reatomTelegram(webApp).setHeaderColor("#ff6bb0");
+
+    expect(headerColors).toEqual(["#ff6bb0"]);
+  });
+
+  test("stays Telegram's own on a client older than 6.9", () => {
+    const { webApp, headerColors } = fakeWebApp({ version: "6.8" });
+    const telegram = reatomTelegram(webApp);
+
+    telegram.setHeaderColor("#ff6bb0");
+    telegram.setHeaderColor(undefined);
+
+    expect(headerColors).toEqual([]);
+  });
+
+  test("goes back to the theme's background, which then follows the theme", () => {
+    const { webApp, headerColors } = fakeWebApp();
+    const telegram = reatomTelegram(webApp);
+
+    telegram.setHeaderColor("#ff6bb0");
+    telegram.setHeaderColor(undefined);
+
+    expect(headerColors).toEqual(["#ff6bb0", "bg_color"]);
+  });
+
+  test("goes back to the colour set for the bot in BotFather", () => {
+    const { webApp, headerColors } = fakeWebApp({ headerColor: "#123456" });
+    const telegram = reatomTelegram(webApp);
+
+    telegram.setHeaderColor("#ff6bb0");
+    telegram.setHeaderColor(undefined);
+
+    expect(headerColors).toEqual(["#ff6bb0", "#123456"]);
+  });
+
+  test("is left alone while nobody has changed it", () => {
+    const { webApp, headerColors } = fakeWebApp();
+
+    reatomTelegram(webApp).setHeaderColor(undefined);
+
+    expect(headerColors).toEqual([]);
+  });
+});

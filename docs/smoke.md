@@ -90,6 +90,18 @@ In Telegram Desktop and in the Installed App in Chrome, resizing the window to 1
 - [ ] A click on a sidebar item fades the screen (about 150 ms) instead of sliding it; a record opened inside the item and Back still slide. A record opened from Today fades into its module. With reduced motion on, neither the fade nor the slide plays.
 - [ ] With a Task's card open, then a Savings Goal's form with unsaved input, resize across 1024px both ways: the card and the form stay open with their input, a form switches between the bottom sheet and the dialog, the highlighted tab or item matches the screen, and Back closes the form before leaving the screen.
 
+### Bar above the app
+
+On live iOS and Android, in Telegram and in the Installed App, in the light and the dark theme. Until the Profile offers the choice, build with `data-appearance="neo-brutalism"` on `<html>` in `apps/web/index.html`.
+
+- [ ] In Neo-brutalism the bar above the app has the colour of the screen's header on Today, all six sections, «Разделы» and the Profile, with no strip of another colour; it changes together with the screen and stays on a Pet's card and on an open form.
+- [ ] Telegram's own buttons («Закрыть» or Back, «…») and the title, or the system's clock and battery, read clearly on every one of those colours. In the Installed App on iOS in dark the clock stays white over the header: check it on «Рецепты» and «Дела» first.
+- [ ] Switching light and dark while «Разделы» or the Profile is open recolours the bar with the header.
+- [ ] Over the photo viewer the bar is black, or see-through where Telegram goes full screen, and the clock reads; closing the viewer brings the section's colour back.
+- [ ] Before sign-in (the stranger screen, an Invite) the bar has the page's colour.
+- [ ] In the Telegram look the bar is as before the choice existed, in both themes; after a return from Neo-brutalism too.
+- [ ] A Telegram client older than Bot API 6.9 keeps its own bar and the app works.
+
 ### Type scale
 
 On iOS and Android at 320px and 375px wide, in the light and the dark theme.

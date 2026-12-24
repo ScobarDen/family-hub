@@ -5,6 +5,7 @@ import type { BrowserPlatform } from "@/modules/browser-platform";
 import type { Slide } from "@/modules/changes";
 import { reatomDeviceCache } from "@/modules/device-cache";
 import { type LivePage, type LiveSocket, reatomLiveUpdates } from "@/modules/live-updates";
+import type { AppearanceDocument } from "@/modules/member-settings";
 import { createSessionApi } from "@/modules/session";
 import type { Telegram } from "@/modules/telegram";
 
@@ -15,6 +16,7 @@ export type AppDependencies = {
   apiUrl: string;
   fetch: Parameters<typeof createHttpClient>[0]["fetch"];
   page: LivePage;
+  document: AppearanceDocument;
   storage: Parameters<typeof createSessionApi>[1];
   liveClientId: string;
   openSocket: (client: HttpClient) => LiveSocket | undefined;

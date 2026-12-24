@@ -11,6 +11,7 @@ import {
   recipe,
   recipeList,
   recipeTagList,
+  sessionResponse,
   task,
   taskList,
   today,
@@ -46,6 +47,7 @@ export const workerFailure = Response.json(
 // The app reads an answer it cannot parse as a failed load, so a fake answer of the wrong shape
 // would only leave a test waiting; each answer is checked against what the app parses it with.
 const answerSchemas: Array<[RegExp, z.ZodType]> = [
+  [/^POST \/api\/session$/, sessionResponse],
   [/^GET \/api\/today$/, today],
   [/^GET \/api\/tasks$/, taskList],
   [/^(GET|PUT) \/api\/tasks\/[^/]+$|^POST \/api\/tasks\/[^/]+\/(complete|reopen)$/, task],
@@ -77,6 +79,7 @@ function bodyOf(init: RequestInit | undefined): unknown {
 }
 
 export function fakeWorker(routes: Routes) {
+  const answers: Routes = { "POST /api/session": () => signedIn, ...routes };
   const requests: string[] = [];
   const problems: string[] = [];
 
@@ -91,11 +94,7 @@ export function fakeWorker(routes: Routes) {
 
     requests.push(request);
 
-    if (request === "POST /api/session") {
-      return Response.json(signedIn);
-    }
-
-    const route = routes[request];
+    const route = answers[request];
 
     if (route === undefined) {
       return Response.json({ code: "NOT_FOUND", message: request }, { status: 404 });
