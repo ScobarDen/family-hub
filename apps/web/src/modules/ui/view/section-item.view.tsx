@@ -14,6 +14,7 @@ type SectionItemProps = {
   isAlert?: boolean;
   // A row that destroys something reads red as a whole, not only its icon.
   isDestructive?: boolean;
+  isDone?: boolean;
   leading?: ReactNode;
   // A photo in place of the icon, such as a Pet Avatar; the icon comes back if it fails to load.
   picture?: string;
@@ -72,7 +73,7 @@ function leadingOf({
 }
 
 function bodyOf(
-  { title, subtitle, after, isDestructive = false }: SectionItemProps,
+  { title, subtitle, after, isDestructive = false, isDone = false }: SectionItemProps,
   isSlot = true,
 ): ReactNode {
   return (
@@ -81,7 +82,13 @@ function bodyOf(
       className="flex min-h-12 flex-1 items-center gap-3 border-border py-2.5 pr-4"
     >
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className={cn("leading-snug break-words", isDestructive && "text-destructive-text")}>
+        <span
+          className={cn(
+            "leading-snug break-words",
+            isDestructive && "text-destructive-text",
+            isDone && "title-done",
+          )}
+        >
           {title}
         </span>
         {subtitle !== undefined && (

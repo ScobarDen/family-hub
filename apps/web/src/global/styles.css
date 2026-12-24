@@ -53,6 +53,15 @@
   --check-round: inline;
   --check-square: none;
   --check-stroke: 1.75px;
+  --done-foreground: currentColor;
+  --done-line: none;
+  --day-size: 2.25rem;
+  --day-selected: var(--primary);
+  --day-selected-foreground: var(--primary-foreground);
+  --day-today-shadow: inset 0 0 0 1px var(--primary);
+  --day-today-selected-shadow: 0 0 #0000;
+  --day-dot: var(--muted-foreground);
+  --day-dot-size: 0.25rem;
   --skeleton: var(--muted);
   --skeleton-shine: color-mix(in oklch, var(--muted) 40%, var(--card));
   --chart-line: var(--primary);
@@ -150,6 +159,11 @@
   --tab-active: transparent;
   --header-gap: 0px;
   --tile-gap: 0.5rem;
+  --switch-gap: 0.25rem;
+  --row-actions-gap: 0.75rem;
+  /* How wide a Task's marks may run beside its title before they take a second line. */
+  --marks-width: none;
+  --marks-wrap: nowrap;
   --fact-gap: 0.5rem;
   --progress-height: 0.5rem;
   --section-badge-size: 1.75rem;
@@ -318,6 +332,15 @@
   --check-round: none;
   --check-square: inline;
   --check-stroke: 2.5px;
+  --done-foreground: var(--muted-foreground);
+  --done-line: line-through;
+  --day-size: 2rem;
+  --day-selected: var(--foreground);
+  --day-selected-foreground: var(--background);
+  --day-today-shadow: inset 0 0 0 2.5px var(--foreground);
+  --day-today-selected-shadow: inset 0 0 0 2px var(--foreground), inset 0 0 0 4px var(--card);
+  --day-dot: var(--foreground);
+  --day-dot-size: 0.375rem;
   --skeleton: #cbc7e4;
   --skeleton-shine: #e9e7f8;
   --chart-line: var(--foreground);
@@ -397,6 +420,10 @@
   --glass-filter: none;
   --header-gap: 1.25rem;
   --tile-gap: clamp(0.5rem, 3vw, 0.75rem);
+  --switch-gap: 0.5rem;
+  --row-actions-gap: 0px;
+  --marks-width: max(4.75rem, calc(100vw - 26rem));
+  --marks-wrap: wrap;
   --fact-gap: 1rem;
   --progress-height: 1.25rem;
   --section-badge-size: 2.125rem;
@@ -492,6 +519,8 @@
   --shadow-dialog: var(--dialog-shadow);
   --shadow-knob: var(--knob-shadow);
   --shadow-nav-active: var(--nav-active-shadow);
+  --shadow-day-today: var(--day-today-shadow);
+  --shadow-day-today-selected: var(--day-today-selected-shadow);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -534,6 +563,9 @@
   --color-checked: var(--checked);
   --color-check: var(--check);
   --color-check-ticked: var(--check-ticked);
+  --color-day-selected: var(--day-selected);
+  --color-day-selected-foreground: var(--day-selected-foreground);
+  --color-day-dot: var(--day-dot);
   --color-destructive-text: var(--destructive-text);
   --color-primary-text: var(--primary-text);
   --color-person-foreground: var(--person-foreground);
@@ -557,6 +589,8 @@
   --color-badge-pink: var(--badge-pink);
   --color-badge-gray: var(--badge-gray);
   --spacing-section-badge: var(--section-badge-size);
+  --spacing-day: var(--day-size);
+  --spacing-day-dot: var(--day-dot-size);
   --spacing-safe-top: var(--safe-area-top);
   --spacing-safe-bottom: var(--safe-area-bottom);
   --font-sans: var(--body-font);
@@ -658,6 +692,12 @@
   stroke-width: var(--check-stroke);
 }
 
+@utility title-done {
+  color: var(--done-foreground);
+  text-decoration-line: var(--done-line);
+  text-decoration-thickness: 0.125rem;
+}
+
 @utility press {
   @apply press-effect;
   transition-property: scale, translate, box-shadow;
@@ -708,7 +748,10 @@
     @apply border-border outline-ring;
   }
 
-  [data-appearance="neo-brutalism"] :focus-visible:not([data-appearance="telegram"] *) {
+  [data-appearance="neo-brutalism"]
+    :is(:focus-visible, label:has(> input[type="file"]:focus-visible)):not(
+      [data-appearance="telegram"] *
+    ) {
     outline-style: solid;
     outline-width: 3px;
     outline-offset: 2px;
