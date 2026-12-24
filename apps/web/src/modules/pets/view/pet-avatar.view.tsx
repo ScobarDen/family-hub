@@ -8,7 +8,8 @@ import type { PetsScreenModel } from "../vm/pets.vm.ts";
 
 type PetAvatarProps = { card: PetCard; model: PetsScreenModel };
 
-const overlayButton = "flex size-9 items-center justify-center rounded-pill bg-background/80";
+const overlayButton = "flex size-9 items-center justify-center rounded-pill bg-photo-control";
+const overlayPick = cn(overlayButton, "border-frame shadow-control press [--press-scale:none]");
 
 const AvatarImage = reatomComponent(({ src, card, model }: PetAvatarProps & { src: string }) => {
   const change = model.avatarChange();
@@ -29,7 +30,7 @@ const AvatarImage = reatomComponent(({ src, card, model }: PetAvatarProps & { sr
             </span>
           )}
           {!isSaving && change.canUpload && (
-            <FilePick className={cn(overlayButton, "border-frame")} onPick={model.uploadAvatar}>
+            <FilePick className={overlayPick} onPick={model.uploadAvatar}>
               <RefreshCw aria-hidden />
               <span className="sr-only">Заменить фото</span>
             </FilePick>
@@ -58,7 +59,7 @@ const AvatarPlaceholder = reatomComponent(({ model }: Pick<PetAvatarProps, "mode
 
   if (model.isAvatarSaving()) {
     return (
-      <div className="flex aspect-square w-full items-center justify-center rounded-card border-control border-dashed text-muted-foreground">
+      <div className="flex aspect-square w-full items-center justify-center rounded-card border-control border-dashed border-input text-muted-foreground">
         <LoaderCircle className="animate-spin" aria-label="Загружаем" />
       </div>
     );
@@ -66,7 +67,7 @@ const AvatarPlaceholder = reatomComponent(({ model }: Pick<PetAvatarProps, "mode
 
   return (
     <FilePick
-      className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-card border-control border-dashed text-muted-foreground"
+      className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-card border-control border-dashed border-input text-muted-foreground"
       onPick={model.uploadAvatar}
     >
       <ImagePlus aria-hidden />
