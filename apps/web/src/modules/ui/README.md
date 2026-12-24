@@ -28,12 +28,13 @@ A View names the role; `global/styles.css` holds the value on `:root`, with the 
 - The calendar's day: `size-day`, `shadow-day-today`, `bg-day-selected` with `text-day-selected-foreground`, `shadow-day-today-selected` for both at once, `size-day-dot` and `bg-day-dot` under a day with Tasks.
 - Spacing that differs: `gap-(--switch-gap)` between the chips of one switch, `gap-(--row-actions-gap)` between a row's icon buttons, `max-w-(--marks-width)` with `--marks-wrap` for a Task's marks, which take a second line past that width.
 - `press-effect` is `press` without its transition, for an element that lists its own. `press-flat` marks what has no shadow to sink into (a row, a tab, a ghost button), so `--press-shift` skips it. `[--press-scale:none]` marks what does not shrink.
+- `--fact-gap` spaces the figures of a Pet's summary, `--progress-height` is a Goal's bar, `--chart-line-width` and `--chart-label-drop` (the dates' distance from the axis) belong to a chart.
 - A person's or a Pet's small avatar stays `rounded-full`. The photo viewer keeps its own black look: `data-appearance="telegram"` on it puts Telegram's values back, so a new token needs no reset there.
 - A new token name goes into `cn` in `ui.lib.ts` too, or an override in `className` stops winning.
 
 ## Colour tokens
 
-Beyond shadcn's: `bg-page` (behind the cards; `bg-background` is a sheet), `bg-field`, `bg-chip`, `bg-switch`, `bg-checked`, `text-check`, `bg-danger` (the destructive button), `text-badge-foreground` (the icon on a `bg-badge-*`), `text-person-foreground`, `--chart-line`, `--skeleton`. `bg-foreground` with focusable things on it sets `[--ring:var(--ring-inverse)]`.
+Beyond shadcn's: `bg-page` (behind the cards; `bg-background` is a sheet), `bg-field`, `bg-chip`, `bg-switch`, `bg-checked`, `text-check`, `bg-danger` (the destructive button), `text-badge-foreground` (the icon on a `bg-badge-*`), `text-person-foreground`, `bg-photo-control` (a button over a photo), `--chart-line`, `--chart-grid`, `--chart-label`, `--skeleton`. `bg-foreground` with focusable things on it sets `[--ring:var(--ring-inverse)]`.
 
 A section's colour comes by name. `data-section` (a `NavigationTab`) on an element sets the tokens under it, and the nearest one wins:
 

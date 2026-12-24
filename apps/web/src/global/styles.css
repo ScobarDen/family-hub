@@ -65,6 +65,10 @@
   --skeleton: var(--muted);
   --skeleton-shine: color-mix(in oklch, var(--muted) 40%, var(--card));
   --chart-line: var(--primary);
+  --chart-line-width: 2px;
+  --chart-grid: color-mix(in oklab, var(--border) 50%, transparent);
+  --chart-label: #666666;
+  --chart-label-drop: 0px;
   --ring: var(--primary);
   /* The ring on a bar filled with the text's colour. */
   --ring-inverse: var(--ring);
@@ -131,6 +135,7 @@
   --edge: transparent;
   --photo-edge-width: 1px;
   --photo-edge: color-mix(in oklab, var(--color-black) 10%, transparent);
+  --photo-control: color-mix(in oklab, var(--background) 80%, transparent);
   --card-shadow: 0 0 #0000;
   --control-shadow: 0 0 #0000;
   --chip-shadow: 0 0 #0000;
@@ -158,6 +163,8 @@
   /* How wide a Task's marks may run beside its title before they take a second line. */
   --marks-width: none;
   --marks-wrap: nowrap;
+  --fact-gap: 0.5rem;
+  --progress-height: 0.5rem;
   --section-badge-size: 1.75rem;
   --bar-bottom: max(0.75rem, calc(var(--safe-area-bottom) - 0.5rem));
   --press-scale: 0.96;
@@ -336,6 +343,10 @@
   --skeleton: #cbc7e4;
   --skeleton-shine: #e9e7f8;
   --chart-line: var(--foreground);
+  --chart-line-width: 3px;
+  --chart-grid: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+  --chart-label: var(--muted-foreground);
+  --chart-label-drop: 0.25rem;
   --ring: #1f4bff;
   --ring-inverse: #ffffff;
   --link: var(--foreground);
@@ -362,7 +373,8 @@
   --badge-green: #5fd98a;
   --badge-orange: #ff9f4a;
   --badge-red: #ff5a4f;
-  --badge-violet: #b79bff;
+  /* Deeper than the Goals section's own violet, which red-green colour blindness merges with the blue. */
+  --badge-violet: #a874ff;
   --badge-teal: #35d0d6;
   --badge-pink: #ff6bb0;
   --badge-gray: #c9c5d6;
@@ -392,6 +404,7 @@
   --edge: #000000;
   --photo-edge-width: 2.5px;
   --photo-edge: #000000;
+  --photo-control: var(--card);
   --card-shadow: var(--hard-shadow);
   --control-shadow: var(--hard-shadow);
   --chip-shadow: 3px 3px 0 0 #000000;
@@ -410,6 +423,8 @@
   --row-actions-gap: 0px;
   --marks-width: max(4.75rem, calc(100vw - 26rem));
   --marks-wrap: wrap;
+  --fact-gap: 1rem;
+  --progress-height: 1.25rem;
   --section-badge-size: 2.125rem;
   --press-scale: none;
   --press-shift: 4px 4px;
@@ -532,6 +547,8 @@
   --color-header: var(--header);
   --color-header-foreground: var(--header-foreground);
   --color-header-muted: var(--header-muted);
+  --color-photo-control: var(--photo-control);
+  --color-chart-grid: var(--chart-grid);
   --color-invalid: var(--invalid);
   --color-danger: var(--danger);
   --color-danger-hover: var(--danger-hover);
