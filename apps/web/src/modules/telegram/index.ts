@@ -1,4 +1,4 @@
-export { followInstalledApp, reatomBrowserWebApp } from "./model/browser.model.ts";
+export { reatomBrowserWebApp } from "./model/browser.model.ts";
 export {
   didSucceedOrAlert,
   isConfirmed,

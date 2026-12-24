@@ -1,5 +1,6 @@
 import { reatomFamily } from "@/modules/family";
 import {
+  reatomAppearance,
   reatomDevices,
   reatomDigest,
   reatomHomeScreen,
@@ -34,6 +35,7 @@ export function reatomSettings(
   const { telegram } = dependencies;
 
   return {
+    appearance: reatomAppearance(dependencies.document),
     notifications: reatomNotifications({
       canMessage: () => session.member()?.settings.canMessage,
       telegram,

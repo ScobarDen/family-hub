@@ -46,6 +46,10 @@ export type TelegramWebApp = {
   initDataUnsafe: { start_param?: string };
   platform: string;
   colorScheme: ColorScheme;
+  themeParams: { bg_color?: string };
+  headerColor?: string;
+  // `#RRGGBB`, or the name of a theme colour, which the header then follows.
+  setHeaderColor(color: string): void;
   ready(): void;
   expand(): void;
   showAlert(message: string, callback?: () => void): void;

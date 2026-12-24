@@ -5,7 +5,7 @@ import { createRoot } from "react-dom/client";
 import { deviceTimeZone } from "@/common/format-date.lib.ts";
 import { reatomBrowserPlatform } from "@/modules/browser-platform";
 import { openLiveSocket } from "@/modules/live-updates";
-import { followInstalledApp, reatomBrowserWebApp, reatomTelegram } from "@/modules/telegram";
+import { reatomBrowserWebApp, reatomTelegram } from "@/modules/telegram";
 import { slideScreens } from "@/modules/ui";
 
 import { App } from "./view/app.view.tsx";
@@ -29,6 +29,7 @@ const app = reatomApp({
   apiUrl,
   fetch: async (input, init) => fetch(input, init),
   page: document,
+  document,
   storage: window.localStorage,
   liveClientId: crypto.randomUUID(),
   openSocket: openLiveSocket,
@@ -48,9 +49,7 @@ const app = reatomApp({
 telegram.followColorScheme(document.documentElement);
 telegram.followPlatform(document.documentElement);
 
-if (browser) {
-  followInstalledApp(document);
-}
+browser?.followInstalledApp();
 
 app.launch();
 
