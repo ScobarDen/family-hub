@@ -13,7 +13,7 @@ export function InviteOpening() {
         <Skeleton className="mt-1 h-4 w-full" />
         <Skeleton className="h-4 w-2/3" />
       </div>
-      <Skeleton className="h-11 w-full max-w-xs rounded-control" />
+      <Skeleton className="h-11 w-full max-w-xs rounded-control border-frame shadow-control" />
     </main>
   );
 }

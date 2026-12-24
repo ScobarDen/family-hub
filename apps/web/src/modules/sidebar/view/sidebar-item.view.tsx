@@ -20,7 +20,7 @@ export function SidebarItem({ item, onOpen }: SidebarItemProps) {
       type="button"
       data-section={item.id}
       aria-current={item.isActive ? "page" : undefined}
-      className="group press press-flat flex w-full min-w-0 items-center gap-3 rounded-nav-item px-3 py-2 text-left text-subhead font-medium text-foreground hover:bg-accent aria-[current=page]:bg-nav-active aria-[current=page]:text-nav-active-foreground aria-[current=page]:shadow-nav-active"
+      className="group press press-flat flex w-full min-w-0 items-center gap-3 rounded-nav-item px-3 py-2 text-left text-subhead font-medium text-foreground hover:bg-accent aria-[current=page]:bg-nav-active aria-[current=page]:text-nav-active-foreground aria-[current=page]:shadow-nav-active aria-[current=page]:font-(weight:--nav-active-weight)"
       onClick={() => {
         onOpen(item.id);
       }}
