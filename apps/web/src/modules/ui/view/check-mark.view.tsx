@@ -1,6 +1,6 @@
 import { cn } from "../ui.lib.ts";
 
-type CheckMarkProps = { isTicked: boolean; isShown: boolean };
+type CheckMarkProps = { isTicked: boolean; isShown?: boolean; className?: string };
 
 function iconClass(isShown: boolean): string {
   return cn(
@@ -11,7 +11,7 @@ function iconClass(isShown: boolean): string {
 
 // Lucide's Circle and CircleCheck with a square beside the circle: an Appearance shows one of the two.
 // A rounded rect alone would do both, but it is antialiased differently and needs CSS `rx`.
-export function CheckMark({ isTicked, isShown }: CheckMarkProps) {
+export function CheckMark({ isTicked, isShown = true, className }: CheckMarkProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -20,7 +20,7 @@ export function CheckMark({ isTicked, isShown }: CheckMarkProps) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
-      className={iconClass(isShown)}
+      className={cn(iconClass(isShown), className)}
     >
       <circle cx="12" cy="12" r="10" className={cn("check-round", isTicked && "check-fill")} />
       <rect

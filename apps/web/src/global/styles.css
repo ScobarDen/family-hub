@@ -122,6 +122,13 @@
   --edge: transparent;
   --photo-edge-width: 1px;
   --photo-edge: color-mix(in oklab, var(--color-black) 10%, transparent);
+  --photo-scrim: color-mix(in oklab, var(--color-black) 50%, transparent);
+  --photo-action: var(--secondary);
+  --photo-action-foreground: var(--secondary-foreground);
+  --photo-ring: var(--ring);
+  --photo-note-size: 0.75rem;
+  --photo-note-leading: calc(1 / 0.75);
+  --photo-note-align: center;
   --card-shadow: 0 0 #0000;
   --control-shadow: 0 0 #0000;
   --chip-shadow: 0 0 #0000;
@@ -369,6 +376,16 @@
   --edge: #000000;
   --photo-edge-width: 2.5px;
   --photo-edge: #000000;
+  --photo-scrim: color-mix(in oklab, var(--color-black) 75%, transparent);
+  /* The same in both schemes, as a picture lies under them; the ring keeps 3:1 on white, on black and
+     on the page around a tile. */
+  --photo-action: #ffffff;
+  --photo-action-foreground: #000000;
+  --photo-ring: #4d74ff;
+  /* Four lines have to fit under the button in the tile's corner. */
+  --photo-note-size: 0.625rem;
+  --photo-note-leading: 1.15;
+  --photo-note-align: end;
   --card-shadow: var(--hard-shadow);
   --control-shadow: var(--hard-shadow);
   --chip-shadow: 3px 3px 0 0 #000000;
@@ -515,6 +532,7 @@
   --color-checked: var(--checked);
   --color-check: var(--check);
   --color-check-ticked: var(--check-ticked);
+  --color-photo-scrim: var(--photo-scrim);
   --color-destructive-text: var(--destructive-text);
   --color-primary-text: var(--primary-text);
   --color-person-foreground: var(--person-foreground);
@@ -545,6 +563,8 @@
   --tracking-display: var(--display-tracking);
   --text-tab-label: 0.625rem;
   --text-tab-label--line-height: 1.25;
+  --text-photo-note: var(--photo-note-size);
+  --text-photo-note--line-height: var(--photo-note-leading);
   --text-footnote: 0.8125rem;
   --text-footnote--line-height: 1.5;
   --text-subhead: 0.9375rem;

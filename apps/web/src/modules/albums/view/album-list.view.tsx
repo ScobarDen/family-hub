@@ -22,7 +22,7 @@ function albumsOf({ model, albums }: AlbumListProps) {
               subtitle={album.subtitle}
               after={
                 album.cover === undefined ? (
-                  <span className="flex size-12 items-center justify-center rounded-photo bg-muted">
+                  <span className="flex size-12 items-center justify-center rounded-photo border-frame bg-muted">
                     <Images className="size-5 text-muted-foreground" />
                   </span>
                 ) : (

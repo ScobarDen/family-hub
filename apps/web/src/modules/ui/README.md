@@ -18,19 +18,20 @@ A View names the role; `global/styles.css` holds the value on `:root`, with the 
 | `shadow-card`, `-control`, `-chip`, `-tile`, `-action`, `-bar`, `-toast`, `-dialog`, `-knob` | the element of that name; `tile` is quick add's, `action` the «Добавить» buttons                                  |
 | `glass`                                                                                      | the background and blur of the tab bar and the sidebar                                                            |
 | `photo-edge`                                                                                 | the hairline inside a photo                                                                                       |
+| `text-photo-note`                                                                            | why a photo did not upload, inside its own tile                                                                   |
 | `font-display` with `text-title`, `text-value` or `text-figure`                              | screen titles and figures; the size token carries the weight, `tracking-display` the spacing                      |
 | `press`                                                                                      | the pressed state: `--press-scale`, `--press-shift` and, when set, `--press-shadow` in place of the element's own |
 
 - `border-t-row` and `border-t-row-inset` are the two lines between a section's rows, across the card and starting after the icon; an Appearance shows one of them.
 - `link` is an action written as text («Вся лента»), `alert-figure` a number that needs attention (Overdue on a tile).
-- `check-round` and `check-square` are the two outlines of the `CheckButton`, of which an Appearance shows one; `check-fill` and `check-tick` paint the ticked one.
+- `check-round` and `check-square` are the two outlines of the `CheckButton`, of which an Appearance shows one; `check-fill` and `check-tick` paint the ticked one. `CheckIcon` is the same mark in an icon's place, for a row that is itself the toggle.
 - `press-effect` is `press` without its transition, for an element that lists its own. `press-flat` marks what has no shadow to sink into (a row, a tab, a ghost button), so `--press-shift` skips it. `[--press-scale:none]` marks what does not shrink.
 - A person's or a Pet's small avatar stays `rounded-full`. The photo viewer keeps its own black look: `data-appearance="telegram"` on it puts Telegram's values back, so a new token needs no reset there.
 - A new token name goes into `cn` in `ui.lib.ts` too, or an override in `className` stops winning.
 
 ## Colour tokens
 
-Beyond shadcn's: `bg-page` (behind the cards; `bg-background` is a sheet), `bg-field`, `bg-chip`, `bg-switch`, `bg-checked`, `text-check`, `bg-danger` (the destructive button), `text-badge-foreground` (the icon on a `bg-badge-*`), `text-person-foreground`, `--chart-line`, `--skeleton`. `bg-foreground` with focusable things on it sets `[--ring:var(--ring-inverse)]`.
+Beyond shadcn's: `bg-page` (behind the cards; `bg-background` is a sheet), `bg-field`, `bg-chip`, `bg-switch`, `bg-checked`, `text-check`, `bg-danger` (the destructive button), `text-badge-foreground` (the icon on a `bg-badge-*`), `text-person-foreground`, `--chart-line`, `--skeleton`. `bg-photo-scrim` lies under text on a photo; a button on a photo sets `[--secondary:var(--photo-action)]`, `[--secondary-foreground:var(--photo-action-foreground)]` and `[--ring:var(--photo-ring)]`, which hold on any picture. `bg-foreground` with focusable things on it sets `[--ring:var(--ring-inverse)]`.
 
 A section's colour comes by name. `data-section` (a `NavigationTab`) on an element sets the tokens under it, and the nearest one wins:
 

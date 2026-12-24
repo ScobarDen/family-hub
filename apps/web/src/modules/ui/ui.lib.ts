@@ -11,7 +11,16 @@ const frameWidths = ["frame", "control", "divider", "row", "row-inset", "bar"];
 const twMerge = extendTailwindMerge<"photo-edge">({
   extend: {
     theme: {
-      text: ["tab-label", "footnote", "subhead", "headline", "value", "title", "figure"],
+      text: [
+        "tab-label",
+        "photo-note",
+        "footnote",
+        "subhead",
+        "headline",
+        "value",
+        "title",
+        "figure",
+      ],
       tracking: ["display"],
       radius: [
         "control",
