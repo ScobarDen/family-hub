@@ -1,6 +1,20 @@
 {
   "version": 2,
   "skills": {
+    "better-interface": {
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourceType": "github",
+      "skillPath": "skills/better-interface/SKILL.md",
+      "computedHash": "42c3d2c444d69a03e6dda656da59e52c6cfafebbf322037b01dd56046e6adf24"
+    },
+    "better-layout": {
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourceType": "github",
+      "skillPath": "skills/better-layout/SKILL.md",
+      "computedHash": "1c413249d35f92934698279de5de3759ed1a5ec9b8c02f96a972fb0ecb83a95f"
+    },
     "cloudflare": {
       "source": "cloudflare/skills",
       "sourceType": "github",
@@ -14,6 +28,13 @@
       "skillPath": "skills/workflow/code-craft/SKILL.md",
       "computedHash": "d6c2dd4bf8db6851a4cd1a69ed65421d8b5e8b9fc626671f21114f53750bf114",
       "commit": "5154e2037829bb1cd7b5e093e65b7344018ce3d7"
+    },
+    "design-flow": {
+      "source": "ScobarDen/scobar-skills",
+      "commit": "33e84ec7f3d58cb5f345a5476739ad13313712cf",
+      "sourceType": "github",
+      "skillPath": "skills/design/design-flow/SKILL.md",
+      "computedHash": "1a8998e4458a07d0907e71bf3784eb701dcfdc6bcbc4d9ffae5442caa2e6ce4c"
     },
     "documentation": {
       "source": "siberiacancode/agent-skills",
@@ -142,6 +163,13 @@
       "skillPath": "skills/shadcn/SKILL.md",
       "computedHash": "388962d16c7a4f13aaeee0d8f128e50a87df8553d42ef7988c39c0e1c74a40e8",
       "commit": "055aa6b7837b1808456a24beb4c97a677864aa82"
+    },
+    "state-machine": {
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourceType": "github",
+      "skillPath": "skills/state-machine/SKILL.md",
+      "computedHash": "36cc762e0b394918deb6785ece94a416996194f1c51df785ccea978fd6321625"
     },
     "test-craft": {
       "source": "ScobarDen/scobar-skills",
