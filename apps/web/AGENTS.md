@@ -25,7 +25,7 @@ Read the README before using or changing:
 - `form` — create/edit forms, unsaved-changes confirmation, `NestedBack`: `src/modules/form/README.md`.
 - `browser-platform`, `photo-viewer`, `photo-attachments`, `sidebar`, `tab-bar` and every feature module: the `README.md` in its folder.
 
-Modules too small for a README: `photo` (Exif date and shrinking before upload, signed photo links), `sections` (each section's title and icon, `SectionBadge`, the «Разделы» order the sidebar follows too, and `NavigationTab`), `visibility` (the «Для всей семьи» / «Только я» choices of a record's form).
+Modules too small for a README: `photo` (Exif date and shrinking before upload, signed photo links), `sections` (each section's title and icon, `neoBrutalismColors` for the bar above the app, `SectionBadge`, the «Разделы» order the sidebar follows too, and `NavigationTab`), `visibility` (the «Для всей семьи» / «Только я» choices of a record's form).
 
 ## Rules
 
