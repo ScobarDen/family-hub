@@ -57,7 +57,6 @@ const twMerge = extendTailwindMerge<"photo-edge">({
       "border-w-r": [{ "border-r": frameWidths }],
       "border-w-b": [{ "border-b": frameWidths }],
       "border-w-l": [{ "border-l": frameWidths }],
-      "ring-w": [{ ring: ["control", "halo"] }],
       "photo-edge": ["photo-edge"],
     },
     conflictingClassGroups: {

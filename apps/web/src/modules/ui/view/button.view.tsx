@@ -5,7 +5,7 @@ import { LoaderCircle } from "lucide-react";
 import { cn } from "../ui.lib.ts";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center press-effect rounded-control border-control border-edge bg-clip-padding shadow-control text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,scale,translate] duration-150 ease-out select-none focus-visible:outline-2 focus-visible:outline-offset-2 aria-[haspopup]:[--press-scale:none] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-invalid aria-invalid:ring-halo aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center press-effect rounded-control border-control border-edge bg-clip-padding shadow-control text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,scale,translate] duration-150 ease-out select-none focus-visible:outline-2 focus-visible:outline-offset-2 aria-[haspopup]:[--press-scale:none] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-invalid aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

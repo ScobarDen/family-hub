@@ -379,14 +379,14 @@
   --section-albums: #35d0d6;
   --section-recipes: #ffd43b;
   --badge-foreground: #000000;
-  --badge-blue: #7db2ff;
-  --badge-green: #5fd98a;
-  --badge-orange: #ff9f4a;
-  --badge-red: #ff5a4f;
+  --badge-blue: var(--section-feed);
+  --badge-green: var(--section-tasks);
+  --badge-orange: var(--section-pet);
+  --badge-red: var(--danger);
   /* Deeper than the Goals section's own violet, which red-green colour blindness merges with the blue. */
   --badge-violet: #a874ff;
-  --badge-teal: #35d0d6;
-  --badge-pink: #ff6bb0;
+  --badge-teal: var(--section-albums);
+  --badge-pink: var(--primary);
   --badge-gray: #c9c5d6;
   --body-font: "Golos Text", system-ui, "Roboto", "Segoe UI", sans-serif;
   --display-font: "Dela Gothic One", var(--body-font);
@@ -532,8 +532,6 @@
   --border-width-row: var(--row-width);
   --border-width-row-inset: var(--row-inset-width);
   --border-width-bar: var(--bar-border-width);
-  --ring-width-control: var(--control-border-width);
-  --ring-width-halo: 3px;
   --shadow-card: var(--card-shadow);
   --shadow-control: var(--control-shadow);
   --shadow-chip: var(--chip-shadow);
