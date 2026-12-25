@@ -22,6 +22,7 @@ A View names the role; `global/styles.css` holds the value on `:root`, with the 
 | `font-display` with `text-title`, `text-value` or `text-figure`                              | screen titles and figures; the size token carries the weight, `tracking-display` the spacing                      |
 | `press`                                                                                      | the pressed state: `--press-scale`, `--press-shift` and, when set, `--press-shadow` in place of the element's own |
 
+- `font-sheet-title` is the weight of a sheet's or dialog's title beside its `text-headline` size.
 - `border-t-row` and `border-t-row-inset` are the two lines between a section's rows, across the card and starting after the icon; an Appearance shows one of them.
 - `link` is an action written as text («Вся лента»), `alert-figure` a number that needs attention (Overdue on a tile).
 - `check-round` and `check-square` are the two outlines of the `CheckButton`, of which an Appearance shows one; `check-fill` and `check-tick` paint the ticked one.
@@ -31,7 +32,7 @@ A View names the role; `global/styles.css` holds the value on `:root`, with the 
 - `press-effect` is `press` without its transition, for an element that lists its own. `press-flat` marks what has no shadow to sink into (a row, a tab, a ghost button), so `--press-shift` skips it. `[--press-scale:none]` marks what does not shrink.
 - `--nav-active-weight` is the weight of the sidebar's open item, `--nav-focus-room` the space its scrolling list leaves for a focus ring drawn outside an item.
 - `--fact-gap` spaces the figures of a Pet's summary, `--progress-height` is a Goal's bar, `--chart-line-width` and `--chart-label-drop` (the dates' distance from the axis) belong to a chart.
-- A person's or a Pet's small avatar stays `rounded-full`. The photo viewer keeps its own black look: `data-appearance="telegram"` on it puts Telegram's values back, so a new token needs no reset there.
+- A person's or a Pet's small avatar stays `rounded-full`. The photo viewer keeps its own black look: `data-appearance="telegram"` on it puts Telegram's values back, so a new token needs no reset there. Any `data-appearance` inside the page starts from Telegram's values and adds its own, whatever the page wears; the previews of «Оформление» stand on that.
 - A new token name goes into `cn` in `ui.lib.ts` too, or an override in `className` stops winning.
 
 ## Colour tokens
@@ -49,7 +50,7 @@ A section's colour comes by name. `data-section` (a `NavigationTab`) on an eleme
 
 The shell sets it once for the whole screen, from `navigation.section()`, so `ScreenTitle` and a module's inner screens need nothing.
 
-The bar above the app takes a hex value, not a variable, so `neoBrutalismColors` in `modules/sections/sections.config.ts` repeats Neo-brutalism's `--primary` (Today), `--section-*`, `--card` («Разделы», the Profile) and `--background` (a screen with no section). Change a value in both places.
+The bar above the app takes a hex value, not a variable, so `neoBrutalismColors` in `modules/sections/sections.config.ts` repeats Neo-brutalism's `--primary` (Today), `--section-*`, `--card` («Разделы», the Profile) and `--background` (a screen with no section). The head script of `apps/web/index.html` repeats `--background` once more, for the first paint outside Telegram. Change a value in every place.
 
 ## Sheets and forms
 
@@ -59,6 +60,8 @@ The bar above the app takes a hex value, not a variable, so `neoBrutalismColors`
 - `FormShell` — the shared form shell; it holds Telegram's closing confirmation while the form has unsaved changes (`confirmClosingWhileDirty` from `form`).
 - `Button`'s `isPending` — on every form submit: a spinner over the transparent label, which stays the accessible name; the button is blocked but still focusable and `aria-busy`.
 - `PickerField` / `PickerInput` — every date and time field: the native picker under an icon and Russian text, «×» on optional ones.
+
+- `RadioGroup` with `RadioCard` — a choice between looks: each option is one radio of a preview, a label and a mark, with arrow keys from Base UI. A short text choice stays a `ChipGroup`.
 
 ## Feedback and loading
 

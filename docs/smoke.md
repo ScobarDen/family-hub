@@ -90,12 +90,25 @@ In Telegram Desktop and in the Installed App in Chrome, resizing the window to 1
 - [ ] A click on a sidebar item fades the screen (about 150 ms) instead of sliding it; a record opened inside the item and Back still slide. A record opened from Today fades into its module. With reduced motion on, neither the fade nor the slide plays.
 - [ ] With a Task's card open, then a Savings Goal's form with unsaved input, resize across 1024px both ways: the card and the form stay open with their input, a form switches between the bottom sheet and the dialog, the highlighted tab or item matches the screen, and Back closes the form before leaving the screen.
 
+### Appearance
+
+On live iOS and Android, in Telegram and in the Installed App.
+
+- [ ] The Profile shows «Оформление» with «Как в Telegram» and «Необрутализм», each with a preview in its own look, light or dark as the app is now. A tap changes the whole app at once, and a tap on the other option brings it back.
+- [ ] VoiceOver and TalkBack read a group «Оформление» of two options with the current one checked, and nothing from the previews. With a keyboard Tab reaches the checked option, the arrows switch, and the ring goes around the whole option.
+- [ ] A launch in Neo-brutalism shows no frame of the other look, in light and in dark, in Telegram and in the Installed App, also with the device's own light or dark mode opposite to Telegram's and with the network throttled to Slow 3G. A launch in the Telegram look is as before.
+- [ ] A choice made in Telegram leaves the Installed App as it was, and the other way round; another Member of the Family sees no change.
+- [ ] «Выйти» in the Installed App keeps Neo-brutalism on the sign-in screen and after signing in again.
+- [ ] In a browser that blocks site data the app opens in the Telegram look.
+- [ ] In Neo-brutalism every screen at 390px and 1440px wide, in light and in dark, wears it whole: Today, the Feed, Tasks with the calendar, Pets, Goals, Albums, Recipes, «Разделы», the Profile, their forms, sheets, dialogs and skeletons, an Invite and the stranger screen.
+- [ ] In the Installed App in Neo-brutalism, pulling a screen past its top or bottom shows the page's colour, also right after a switch of the Appearance or of light and dark.
+
 ### Bar above the app
 
-On live iOS and Android, in Telegram and in the Installed App, in the light and the dark theme. Until the Profile offers the choice, build with `data-appearance="neo-brutalism"` on `<html>` in `apps/web/index.html`.
+On live iOS and Android, in Telegram and in the Installed App, in the light and the dark theme. Choose Neo-brutalism in the Profile, «Оформление».
 
 - [ ] In Neo-brutalism the bar above the app has the colour of the screen's header on Today, all six sections, «Разделы» and the Profile, with no strip of another colour; it changes together with the screen and stays on a Pet's card and on an open form.
-- [ ] Telegram's own buttons («Закрыть» or Back, «…») and the title, or the system's clock and battery, read clearly on every one of those colours. In the Installed App on iOS in dark the clock stays white over the header: check it on «Рецепты» and «Дела» first.
+- [ ] Telegram's own buttons («Закрыть» or Back, «…») and the title, or the system's clock and battery, read clearly on every one of those colours. In the Installed App on iOS in dark the clock stays white over the bright header (`black-translucent`, set at launch): check it on «Рецепты» and «Дела» first. If it does not read, try the `default` style in Neo-brutalism on the device: whether iOS then paints the bar with `theme-color` and picks a dark clock is not documented, and an icon already added may keep the old style until it is added again.
 - [ ] Switching light and dark while «Разделы» or the Profile is open recolours the bar with the header.
 - [ ] Over the photo viewer the bar is black, or see-through where Telegram goes full screen, and the clock reads; closing the viewer brings the section's colour back.
 - [ ] Before sign-in (the stranger screen, an Invite) the bar has the page's colour.

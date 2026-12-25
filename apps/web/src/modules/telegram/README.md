@@ -16,7 +16,8 @@ The only way to Telegram: the Mini App wrapper behind the `TelegramWebApp` inter
 - haptics as no-ops;
 - `?open=` in place of `start_param`;
 - Web Share or copy for `t.me/share` links (`shareOrCopy` from `browser-platform`);
-- `localStorage` for DeviceStorage.
+- `localStorage` for DeviceStorage (`browser-storage.model.ts`): the cache lives under `family-hub:cache:`, and the one-time cleanup of older keys keeps the Device and the Appearance. Where the browser blocks storage every call answers with an error and the app opens without a cache;
+- the page's background, which the head script of `index.html` paints before the styles arrive and `followInstalledApp()` then ties to `--page`.
 
 Telegram-only features report themselves unsupported, and their entries hide.
 
