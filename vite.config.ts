@@ -183,7 +183,6 @@ const oversizedFiles: Record<string, number> = {
   "apps/web/src/modules/tasks/vm/task-form.vm.ts": 275,
   "apps/web/src/modules/tasks/vm/tasks.fixtures.ts": 319,
   "apps/web/src/modules/tasks/vm/tasks.vm.ts": 337,
-  "apps/web/src/modules/telegram/model/browser.model.ts": 272,
   "apps/web/src/modules/telegram/model/telegram.model.ts": 277,
   "apps/web/src/modules/today/vm/today.vm.test.ts": 513,
   "apps/web/src/modules/today/vm/today.vm.ts": 289,

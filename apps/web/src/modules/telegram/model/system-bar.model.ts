@@ -26,6 +26,8 @@ export function systemBarOf(window: SystemBarWindow) {
     },
     followInstalledApp: () => {
       root.dataset.shell = "installed";
+      // The head script of index.html filled it in with one colour; from here it follows the look.
+      root.style.background = "var(--page)";
       new MutationObserver(sync).observe(root, {
         attributes: true,
         attributeFilter: ["class", "data-platform"],

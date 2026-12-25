@@ -101,30 +101,35 @@ type Launch = {
   popups?: Popups;
   startParameter?: string;
   isWide?: boolean;
-  // What `data-appearance` on <html> says.
-  appearance?: string;
+  // What the device kept from the launches before this one.
+  storage?: AppDependencies["storage"];
 };
 
-function pageWearing(appearance: string | undefined): AppDependencies["document"] {
-  return { documentElement: { dataset: appearance === undefined ? {} : { appearance } } };
+export function storageWearing(appearance: string): ReturnType<typeof memoryStorage> {
+  const storage = memoryStorage();
+
+  storage.setItem("family-hub:appearance", appearance);
+
+  return storage;
 }
 
 // The whole app over a fake Worker and a fake socket, as a Member in Telegram sees it.
 export function startApp(
   routes: Routes,
-  { popups = "unanswered", startParameter, isWide = false, appearance }: Launch = {},
+  { popups = "unanswered", startParameter, isWide = false, storage = memoryStorage() }: Launch = {},
 ) {
   const wide = atom(isWide, "fakeIsWide");
   const worker = fakeWorker(routes);
   const sockets = fakeSockets();
   const { telegram, headerColors, turnTheme } = telegramAnswering(popups, startParameter);
+  const page: AppDependencies["document"] = { documentElement: { dataset: {} } };
   const app = reatomApp({
     ...fixedDependencies,
     telegram,
     fetch: worker.fetch,
     page: new FakePage(),
-    document: pageWearing(appearance),
-    storage: memoryStorage(),
+    document: page,
+    storage,
     liveClientId: crypto.randomUUID(),
     openSocket: sockets.open,
     isWide: wide,
@@ -144,6 +149,8 @@ export function startApp(
     // Every colour Telegram's header was given, in order.
     headerColors,
     turnTheme,
+    wornAppearance: () => page.documentElement.dataset["appearance"],
+    requestCount: () => worker.requests.length,
     countOf: (request: string) => worker.requests.filter((sent) => sent === request).length,
   };
 }

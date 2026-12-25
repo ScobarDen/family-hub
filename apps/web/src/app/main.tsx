@@ -3,6 +3,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { deviceTimeZone } from "@/common/format-date.lib.ts";
+import { localStorageOf } from "@/common/local-storage.lib.ts";
 import { reatomBrowserPlatform } from "@/modules/browser-platform";
 import { openLiveSocket } from "@/modules/live-updates";
 import { reatomBrowserWebApp, reatomTelegram } from "@/modules/telegram";
@@ -30,7 +31,7 @@ const app = reatomApp({
   fetch: async (input, init) => fetch(input, init),
   page: document,
   document,
-  storage: window.localStorage,
+  storage: localStorageOf(window),
   liveClientId: crypto.randomUUID(),
   openSocket: openLiveSocket,
   wait: async (ms) =>

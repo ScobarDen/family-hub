@@ -13,6 +13,7 @@ const twMerge = extendTailwindMerge<"photo-edge">({
     theme: {
       text: ["tab-label", "footnote", "subhead", "headline", "value", "title", "figure"],
       tracking: ["display"],
+      "font-weight": ["sheet-title"],
       radius: [
         "control",
         "card",

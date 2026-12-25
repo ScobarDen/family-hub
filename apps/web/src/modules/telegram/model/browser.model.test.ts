@@ -286,12 +286,13 @@ describe("the Installed App's stand-in for Telegram", () => {
     expect(localStorage.getItem("family-hub:cache:today")).toBeNull();
   });
 
-  test("drops the cache copies kept before the cache had its own prefix, once, and keeps the Device", () => {
+  test("drops the cache copies kept before the cache had its own prefix, once, and keeps the Device and the Appearance", () => {
     const localStorage = memoryStorage();
 
     localStorage.setItem("family-hub:today", "{}");
     localStorage.setItem("family-hub:device-cache.owner", "member-1");
     localStorage.setItem("family-hub:device", "device-1");
+    localStorage.setItem("family-hub:appearance", "neo-brutalism");
     reatomBrowserWebApp(fakeBrowser({ localStorage }).window);
     localStorage.setItem("family-hub:later", "kept");
     reatomBrowserWebApp(fakeBrowser({ localStorage }).window);
@@ -299,7 +300,25 @@ describe("the Installed App's stand-in for Telegram", () => {
     expect(localStorage.getItem("family-hub:today")).toBeNull();
     expect(localStorage.getItem("family-hub:device-cache.owner")).toBeNull();
     expect(localStorage.getItem("family-hub:device")).toBe("device-1");
+    expect(localStorage.getItem("family-hub:appearance")).toBe("neo-brutalism");
     expect(localStorage.getItem("family-hub:later")).toBe("kept");
+  });
+
+  test("opens, and answers its storage with an error, where the browser refuses localStorage", async () => {
+    const { window } = fakeBrowser();
+
+    Object.defineProperty(window, "localStorage", {
+      get: () => {
+        throw new DOMException("The operation is insecure.", "SecurityError");
+      },
+    });
+
+    const { webApp } = reatomBrowserWebApp(window);
+    const error = await new Promise((resolve) => {
+      webApp.DeviceStorage.getItem("today", resolve);
+    });
+
+    expect(error).toContain("SecurityError");
   });
 
   test("opens other links in a new tab", () => {

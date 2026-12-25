@@ -1,6 +1,7 @@
 import { Family, FamilyExit, type FamilyModel } from "@/modules/family";
 import { Invites, type InvitesModel } from "@/modules/invites";
 import {
+  AppearanceSetting,
   AppSetting,
   Devices,
   DigestSetting,
@@ -8,6 +9,7 @@ import {
   PushSetting,
   ReminderChannelSetting,
   TimeZone,
+  type AppearanceModel,
   type DevicesModel,
   type DigestModel,
   type HomeScreenModel,
@@ -25,6 +27,7 @@ type ProfilePageProps = {
   familyName: string;
   notifications: NotificationsModel;
   timeZone: TimeZoneModel;
+  appearance: AppearanceModel;
   digest: DigestModel;
   homeScreen: HomeScreenModel;
   installEntry: InstallEntryModel;
@@ -49,6 +52,7 @@ export function ProfilePage({ memberName, familyName, ...models }: ProfilePagePr
       <Section title="Время">
         <TimeZone model={models.timeZone} />
       </Section>
+      <AppearanceSetting model={models.appearance} />
       <AppSetting installEntry={models.installEntry} homeScreen={models.homeScreen} />
       <Devices model={models.devices} />
       <Section title="Семья">

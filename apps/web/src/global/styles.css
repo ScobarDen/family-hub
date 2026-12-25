@@ -5,9 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /* telegram-web-app.js keeps the --tg-* variables in sync with themeParams; fallbacks cover older clients and a plain browser.
-   data-appearance="telegram" puts these values back on a part of the page that wears them in every Appearance. */
+   A part of the page with a data-appearance of its own starts from them again, whatever the page wears. */
 :root,
-[data-appearance="telegram"] {
+[data-appearance] {
   color-scheme: light;
   --radius: 0.75rem;
   --background: var(--tg-theme-bg-color, #ffffff);
@@ -109,6 +109,7 @@
   --display-tracking: -0.025em;
   --title-size: 1.625rem;
   --title-weight: 600;
+  --sheet-title-weight: 400;
   --value-size: 1.25rem;
   --value-weight: 600;
   --figure-size: 1.75rem;
@@ -385,6 +386,7 @@
   --display-tracking: 0em;
   --title-size: clamp(1.625rem, 8.7vw, 2.125rem);
   --title-weight: 400;
+  --sheet-title-weight: 800;
   --value-size: clamp(1.125rem, calc(10vw - 0.875rem), 1.5625rem);
   --value-weight: 400;
   --card-radius: 0px;
@@ -434,7 +436,8 @@
   --press-shadow: 0 0 #0000;
 }
 
-.dark[data-appearance="neo-brutalism"] {
+.dark[data-appearance="neo-brutalism"],
+.dark [data-appearance="neo-brutalism"] {
   --background: #2e2a3d;
   --foreground: #ffffff;
   --card: #413c55;
@@ -451,7 +454,7 @@
   --toast-shadow: var(--hard-shadow);
 }
 
-[data-appearance="neo-brutalism"] [data-section] {
+[data-appearance="neo-brutalism"] [data-section]:not([data-appearance="telegram"] *) {
   --header: var(--section);
   --header-bleed: linear-gradient(to top, var(--border) var(--frame-width), var(--header) 0) fill
     0 / 0 / 0 100vw;
@@ -472,7 +475,8 @@
   --nav-active-weight: 700;
 }
 
-[data-appearance="neo-brutalism"] :is([data-section="sections"], [data-section="profile"]) {
+[data-appearance="neo-brutalism"]
+  :is([data-section="sections"], [data-section="profile"]):not([data-appearance="telegram"] *) {
   --header-foreground: var(--foreground);
   --header-muted: var(--muted-foreground);
   --section-badge: #ffffff;
@@ -480,7 +484,9 @@
 
 /* The primary action is pink too, so a tab with no section's colour is inverted instead. */
 [data-appearance="neo-brutalism"]
-  :is([data-section="today"], [data-section="sections"], [data-section="profile"]) {
+  :is([data-section="today"], [data-section="sections"], [data-section="profile"]):not(
+    [data-appearance="telegram"] *
+  ) {
   --nav-active: var(--foreground);
   --tab-active: var(--foreground);
   --nav-active-foreground: var(--background);
@@ -606,6 +612,7 @@
   --text-subhead--line-height: 1.5;
   --text-headline: 1.0625rem;
   --text-headline--line-height: 1.3;
+  --font-weight-sheet-title: var(--sheet-title-weight);
   --text-value: var(--value-size);
   --text-value--line-height: 1.25;
   --text-value--font-weight: var(--value-weight);

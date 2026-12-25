@@ -22,6 +22,8 @@ export { ModalDialog } from "./view/modal-dialog.view.tsx";
 export { Notice } from "./view/notice.view.tsx";
 export { PersonAvatar, type AvatarMember } from "./view/person-avatar.view.tsx";
 export { PrimaryButton, primaryActionClass } from "./view/primary-button.view.tsx";
+export { RadioCard } from "./view/radio-card.view.tsx";
+export { RadioGroup } from "./view/radio-group.view.tsx";
 export { Revealed } from "./view/revealed.view.tsx";
 export { RoundPicture } from "./view/round-picture.view.tsx";
 export { ScreenTitle } from "./view/screen-title.view.tsx";

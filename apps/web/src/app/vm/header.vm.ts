@@ -6,7 +6,7 @@ import type { Telegram } from "@/modules/telegram";
 
 type HeaderDependencies = {
   telegram: Pick<Telegram, "colorScheme" | "isFullscreenAsked" | "setHeaderColor">;
-  appearance: AppearanceModel;
+  appearance: Pick<AppearanceModel, "current">;
   // undefined before sign-in, where no screen has a section's header.
   section: () => NavigationTab | undefined;
 };
@@ -14,7 +14,7 @@ type HeaderDependencies = {
 const photoViewerColor = "#000000";
 
 function colorOf({ telegram, appearance, section }: HeaderDependencies): string | undefined {
-  if (appearance() === "telegram") {
+  if (appearance.current() === "telegram") {
     return undefined;
   }
 

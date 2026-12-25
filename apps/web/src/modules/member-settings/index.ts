@@ -1,5 +1,6 @@
 export { createMemberSettingsApi } from "./member-settings.api.ts";
 export { AppSetting } from "./view/app-setting.view.tsx";
+export { AppearanceSetting } from "./view/appearance.view.tsx";
 export { Devices } from "./view/devices.view.tsx";
 export { DigestSetting } from "./view/digest.view.tsx";
 export { HomeScreenSetting } from "./view/home-screen-setting.view.tsx";

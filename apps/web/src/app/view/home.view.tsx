@@ -10,6 +10,7 @@ import { Goals, type GoalsScreenModel } from "@/modules/goals";
 import type { InvitesModel } from "@/modules/invites";
 import {
   NotificationsBanner,
+  type AppearanceModel,
   type DevicesModel,
   type DigestModel,
   type HomeScreenModel,
@@ -54,6 +55,7 @@ export type HomeProps = {
   sections: SectionsModel;
   notifications: NotificationsModel;
   timeZone: TimeZoneModel;
+  appearance: AppearanceModel;
   digest: DigestModel;
   homeScreen: HomeScreenModel;
   installEntry: InstallEntryModel;

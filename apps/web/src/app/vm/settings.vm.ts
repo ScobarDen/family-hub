@@ -35,7 +35,7 @@ export function reatomSettings(
   const { telegram } = dependencies;
 
   return {
-    appearance: reatomAppearance(dependencies.document),
+    appearance: reatomAppearance(dependencies),
     notifications: reatomNotifications({
       canMessage: () => session.member()?.settings.canMessage,
       telegram,

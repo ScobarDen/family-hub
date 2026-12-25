@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/tes
 
 import type { Pet, Photo } from "@family-hub/contract";
 
-import { startApp } from "../app.fixtures.ts";
+import { startApp, storageWearing } from "../app.fixtures.ts";
 
 const buick: Pet = {
   id: "pet-1",
@@ -26,7 +26,9 @@ const parkPhoto: Photo = {
   canDelete: false,
 };
 
-const inNeoBrutalism = { appearance: "neo-brutalism" };
+function inNeoBrutalism() {
+  return { storage: storageWearing("neo-brutalism") };
+}
 
 beforeEach(() => {
   context.reset();
@@ -44,7 +46,7 @@ async function settle(): Promise<void> {
 
 describe("Telegram's header in Neo-brutalism", () => {
   test("wears the colour of the section on screen", async () => {
-    const { app, headerColors } = startApp({}, inNeoBrutalism);
+    const { app, headerColors } = startApp({}, inNeoBrutalism());
 
     await settle();
     expect(headerColors.at(-1)).toBe("#ff6bb0");
@@ -59,7 +61,7 @@ describe("Telegram's header in Neo-brutalism", () => {
   });
 
   test("keeps the section's colour on its inner screens", async () => {
-    const { app, headerColors } = startApp({ "GET /api/pets": () => [buick] }, inNeoBrutalism);
+    const { app, headerColors } = startApp({ "GET /api/pets": () => [buick] }, inNeoBrutalism());
 
     app.home.navigation.openPet("pet-1");
     await settle();
@@ -72,7 +74,7 @@ describe("Telegram's header in Neo-brutalism", () => {
   });
 
   test("follows the light or dark theme where the header is neutral", async () => {
-    const { app, headerColors, turnTheme } = startApp({}, inNeoBrutalism);
+    const { app, headerColors, turnTheme } = startApp({}, inNeoBrutalism());
 
     app.home.navigation.openProfile();
     await settle();
@@ -86,7 +88,7 @@ describe("Telegram's header in Neo-brutalism", () => {
   test("is the page's colour on a screen with no section", async () => {
     const { headerColors } = startApp(
       { "POST /api/session": () => ({ status: "stranger", familyRequest: "none" }) },
-      inNeoBrutalism,
+      inNeoBrutalism(),
     );
 
     await settle();
@@ -95,7 +97,7 @@ describe("Telegram's header in Neo-brutalism", () => {
   });
 
   test("is black over the photo viewer and the section's again after it", async () => {
-    const { app, headerColors } = startApp({}, inNeoBrutalism);
+    const { app, headerColors } = startApp({}, inNeoBrutalism());
 
     app.home.navigation.openModule("feed");
     app.home.feed.viewer.open([parkPhoto], parkPhoto.id);
@@ -108,16 +110,27 @@ describe("Telegram's header in Neo-brutalism", () => {
   });
 
   test("is Telegram's own again once the Member returns to the Telegram look", async () => {
-    const { app, headerColors } = startApp({}, inNeoBrutalism);
+    const { app, headerColors } = startApp({}, inNeoBrutalism());
 
     await settle();
-    app.home.appearance.set("telegram");
+    app.home.appearance.choose("telegram");
     await settle();
     app.home.navigation.openModule("tasks");
     await settle();
 
     expect(headerColors.at(-1)).toBe("bg_color");
   });
+});
+
+test("wears the section's colour as soon as the Member chooses Neo-brutalism", async () => {
+  const { app, headerColors } = startApp({});
+
+  app.home.navigation.openModule("tasks");
+  await settle();
+  app.home.appearance.choose("neo-brutalism");
+  await settle();
+
+  expect(headerColors).toEqual(["#5fd98a"]);
 });
 
 test("the Telegram look never touches Telegram's header", async () => {
