@@ -1,7 +1,6 @@
 import { reatomComponent } from "@reatom/react";
-import { Circle, CircleCheck } from "lucide-react";
 
-import { Section, SectionItem } from "@/modules/ui";
+import { CheckIcon, Section, SectionItem } from "@/modules/ui";
 
 import type { RecipesScreenModel } from "../vm/recipes.vm.ts";
 
@@ -16,7 +15,7 @@ export const RecipeIngredients = reatomComponent(
           // Two lines of a recipe may read the same, so the position is the identity.
           // oxlint-disable-next-line react/no-array-index-key
           key={index}
-          icon={checked.includes(index) ? CircleCheck : Circle}
+          leading={<CheckIcon isTicked={checked.includes(index)} />}
           title={ingredient}
           isPressed={checked.includes(index)}
           onClick={() => {

@@ -18,13 +18,14 @@ A View names the role; `global/styles.css` holds the value on `:root`, with the 
 | `shadow-card`, `-control`, `-chip`, `-tile`, `-action`, `-bar`, `-toast`, `-dialog`, `-knob` | the element of that name; `tile` is quick add's, `action` the «Добавить» buttons                                  |
 | `glass`                                                                                      | the background and blur of the tab bar and the sidebar                                                            |
 | `photo-edge`                                                                                 | the hairline inside a photo                                                                                       |
+| `text-photo-note`                                                                            | why a photo did not upload, inside its own tile                                                                   |
 | `font-display` with `text-title`, `text-value` or `text-figure`                              | screen titles and figures; the size token carries the weight, `tracking-display` the spacing                      |
 | `press`                                                                                      | the pressed state: `--press-scale`, `--press-shift` and, when set, `--press-shadow` in place of the element's own |
 
 - `border-t-row` and `border-t-row-inset` are the two lines between a section's rows, across the card and starting after the icon; an Appearance shows one of them.
 - `link` is an action written as text («Вся лента»), `alert-figure` a number that needs attention (Overdue on a tile).
 - `check-round` and `check-square` are the two outlines of the `CheckButton`, of which an Appearance shows one; `check-fill` and `check-tick` paint the ticked one.
-- `title-done` is the title of a completed Task or Subtask (`SectionItem`'s `isDone`), struck through where an Appearance says so. `CheckIcon` is the checkbox as a plain row icon.
+- `title-done` is the title of a completed Task or Subtask (`SectionItem`'s `isDone`), struck through where an Appearance says so. `CheckIcon` is the checkbox as a plain row icon, for a row that is itself the toggle.
 - The calendar's day: `size-day`, `shadow-day-today`, `bg-day-selected` with `text-day-selected-foreground`, `shadow-day-today-selected` for both at once, `size-day-dot` and `bg-day-dot` under a day with Tasks.
 - Spacing that differs: `gap-(--switch-gap)` between the chips of one switch, `gap-(--row-actions-gap)` between a row's icon buttons, `max-w-(--marks-width)` with `--marks-wrap` for a Task's marks, which take a second line past that width.
 - `press-effect` is `press` without its transition, for an element that lists its own. `press-flat` marks what has no shadow to sink into (a row, a tab, a ghost button), so `--press-shift` skips it. `[--press-scale:none]` marks what does not shrink.
@@ -35,7 +36,7 @@ A View names the role; `global/styles.css` holds the value on `:root`, with the 
 
 ## Colour tokens
 
-Beyond shadcn's: `bg-page` (behind the cards; `bg-background` is a sheet), `bg-field`, `bg-chip`, `bg-switch`, `bg-checked`, `text-check`, `bg-danger` (the destructive button), `text-badge-foreground` (the icon on a `bg-badge-*`), `text-person-foreground`, `bg-photo-control` (a button over a photo), `--chart-line`, `--chart-grid`, `--chart-label`, `--skeleton`. `bg-foreground` with focusable things on it sets `[--ring:var(--ring-inverse)]`.
+Beyond shadcn's: `bg-page` (behind the cards; `bg-background` is a sheet), `bg-field`, `bg-chip`, `bg-switch`, `bg-checked`, `text-check`, `bg-danger` (the destructive button), `text-badge-foreground` (the icon on a `bg-badge-*`), `text-person-foreground`, `bg-photo-control` (a button over a photo), `--chart-line`, `--chart-grid`, `--chart-label`, `--skeleton`. `bg-photo-scrim` lies under text on a photo; a remove button on a photo sets `[--secondary:var(--photo-action)]`, `[--secondary-foreground:var(--photo-action-foreground)]` and `[--ring:var(--photo-ring)]`, which hold on any picture. `bg-foreground` with focusable things on it sets `[--ring:var(--ring-inverse)]`.
 
 A section's colour comes by name. `data-section` (a `NavigationTab`) on an element sets the tokens under it, and the nearest one wins:
 

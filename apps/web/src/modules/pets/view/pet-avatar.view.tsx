@@ -59,7 +59,7 @@ const AvatarPlaceholder = reatomComponent(({ model }: Pick<PetAvatarProps, "mode
 
   if (model.isAvatarSaving()) {
     return (
-      <div className="flex aspect-square w-full items-center justify-center rounded-card border-control border-dashed text-muted-foreground">
+      <div className="flex aspect-square w-full items-center justify-center rounded-card border-control border-dashed border-input text-muted-foreground">
         <LoaderCircle className="animate-spin" aria-label="Загружаем" />
       </div>
     );
@@ -67,7 +67,7 @@ const AvatarPlaceholder = reatomComponent(({ model }: Pick<PetAvatarProps, "mode
 
   return (
     <FilePick
-      className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-card border-control border-dashed text-muted-foreground"
+      className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-card border-control border-dashed border-input text-muted-foreground"
       onPick={model.uploadAvatar}
     >
       <ImagePlus aria-hidden />
