@@ -50,7 +50,7 @@ A section's colour comes by name. `data-section` (a `NavigationTab`) on an eleme
 
 The shell sets it once for the whole screen, from `navigation.section()`, so `ScreenTitle` and a module's inner screens need nothing.
 
-The bar above the app takes a hex value, not a variable, so `neoBrutalismColors` in `modules/sections/sections.config.ts` repeats Neo-brutalism's `--primary` (Today), `--section-*`, `--card` («Разделы», the Profile) and `--background` (a screen with no section). The head script of `apps/web/index.html` repeats `--background` once more, for the first paint outside Telegram. Change a value in every place.
+The bar above the app takes a hex value, not a variable, so `neoBrutalismColors` in `modules/sections/sections.config.ts` repeats Neo-brutalism's `--primary` (Today), `--section-*`, `--card` («Разделы», the Profile) and `--background` (a screen with no section). The head script of `apps/web/index.html` repeats `--background` once more, for the first paint outside Telegram. `apps/web/test/repeated-values.test.ts` fails when one of them parts from `styles.css`.
 
 ## Sheets and forms
 
