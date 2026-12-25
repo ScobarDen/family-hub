@@ -8,7 +8,7 @@ export function AppearancePreview({ appearance }: { appearance: Appearance }) {
   return (
     <span
       data-appearance={appearance}
-      className="flex flex-col gap-3 overflow-hidden rounded-card border-control border-border bg-page pb-4 [zoom:0.5]"
+      className="flex h-66 flex-col gap-3 overflow-hidden rounded-card border-control border-border bg-page pb-4 [zoom:0.5]"
     >
       <span
         data-section="today"
@@ -16,12 +16,12 @@ export function AppearancePreview({ appearance }: { appearance: Appearance }) {
       >
         <span className="h-4 w-1/2 rounded-pill bg-header-foreground" />
       </span>
-      <span className="grid grid-cols-2 gap-3 px-4">
+      <span className="grid flex-1 grid-cols-2 gap-3 px-4">
         {tiles.map((section) => (
           <span
             key={section}
             data-section={section}
-            className="flex h-14 flex-col justify-between rounded-card border-frame border-border bg-section-fill p-3 shadow-tile"
+            className="flex flex-col justify-between rounded-card border-frame border-border bg-section-fill p-3 shadow-tile"
           >
             <span className="size-3.5 rounded-pill bg-section-icon" />
             <span className="h-1.5 w-2/3 rounded-pill bg-section-foreground" />
