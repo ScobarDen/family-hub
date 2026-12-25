@@ -23,7 +23,7 @@ const AvatarImage = reatomComponent(({ src, card, model }: PetAvatarProps & { sr
         className="aspect-square w-full rounded-card object-cover photo-edge"
       />
       {change !== undefined && (
-        <div className="absolute top-2 right-2 flex gap-2 [&_svg]:size-4">
+        <div className="absolute top-2 right-2 flex gap-2 [--ring:var(--photo-ring)] [&_svg]:size-4">
           {isSaving && (
             <span className={cn(overlayButton, "border-frame")}>
               <LoaderCircle className="animate-spin" aria-label="Сохраняем" />
