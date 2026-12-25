@@ -218,7 +218,6 @@ export function fakeWebApp({
   return {
     webApp,
     calls,
-    // Every colour the app asked Telegram's header to take, in order.
     headerColors,
     turnTheme: (colorScheme: ColorScheme) => {
       webApp.colorScheme = colorScheme;

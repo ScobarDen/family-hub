@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/tes
 
 import { memoryStorage } from "@/modules/session";
 
-import { startApp, storageWearing } from "../app.fixtures.ts";
+import { settle, startApp, storageWearing } from "../app.fixtures.ts";
 import type { AppDependencies } from "../app.model.ts";
 
 const deviceKey = "family-hub:device";
@@ -17,10 +17,6 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
 });
-
-async function settle(): Promise<void> {
-  await vi.advanceTimersByTimeAsync(0);
-}
 
 function refuse(): never {
   throw new DOMException("The operation is insecure.", "SecurityError");

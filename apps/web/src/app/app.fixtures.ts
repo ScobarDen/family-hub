@@ -1,4 +1,5 @@
 import { noop, atom } from "@reatom/core";
+import { vi } from "vite-plus/test";
 
 import type { LiveMessage } from "@family-hub/contract";
 
@@ -105,6 +106,10 @@ type Launch = {
   storage?: AppDependencies["storage"];
 };
 
+export async function settle(): Promise<void> {
+  await vi.advanceTimersByTimeAsync(0);
+}
+
 export function storageWearing(appearance: string): ReturnType<typeof memoryStorage> {
   const storage = memoryStorage();
 
@@ -146,7 +151,6 @@ export function startApp(
     setWide: (isWideNow: boolean) => {
       wide.set(isWideNow);
     },
-    // Every colour Telegram's header was given, in order.
     headerColors,
     turnTheme,
     wornAppearance: () => page.documentElement.dataset["appearance"],

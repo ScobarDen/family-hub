@@ -44,8 +44,6 @@ function dropOldLayout(storage: Storage): void {
   storage.setItem(layoutKey, layout);
 }
 
-// Where storage is blocked, `window.localStorage` itself throws: it is read inside each call, which
-// then answers with the error, as a client whose DeviceStorage fails does.
 export function browserStorageOf(window: Pick<Window, "localStorage">): DeviceStorage {
   try {
     dropOldLayout(window.localStorage);

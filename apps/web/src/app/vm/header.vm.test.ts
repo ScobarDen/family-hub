@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/tes
 
 import type { Pet, Photo } from "@family-hub/contract";
 
-import { startApp, storageWearing } from "../app.fixtures.ts";
+import { settle, startApp, storageWearing } from "../app.fixtures.ts";
 
 const buick: Pet = {
   id: "pet-1",
@@ -39,10 +39,6 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
 });
-
-async function settle(): Promise<void> {
-  await vi.advanceTimersByTimeAsync(0);
-}
 
 describe("Telegram's header in Neo-brutalism", () => {
   test("wears the colour of the section on screen", async () => {
