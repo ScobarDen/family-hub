@@ -18,7 +18,7 @@ function isWide(value: string): boolean {
 export function PetHeader({ card, avatar, onEdit }: PetHeaderProps) {
   return (
     <section className="px-4 pb-7">
-      <div className="overflow-hidden rounded-[2rem] bg-card">
+      <div className="overflow-hidden rounded-hero border-frame shadow-card bg-card">
         {avatar}
         <div className="flex items-start gap-3 px-4 pt-4 pb-3">
           {/* The screen's title already names the Pet, so the card opens with what it is. */}
@@ -30,7 +30,7 @@ export function PetHeader({ card, avatar, onEdit }: PetHeaderProps) {
           )}
         </div>
         {card.facts.length > 0 && (
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-border px-4 pt-3 pb-4">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t-divider border-border px-4 pt-3 pb-4">
             {card.facts.map((fact) => (
               <div
                 key={fact.label}

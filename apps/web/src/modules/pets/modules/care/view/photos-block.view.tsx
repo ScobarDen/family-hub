@@ -21,7 +21,7 @@ export const PhotosBlock = reatomComponent(({ model }: { model: CareModel }) => 
           <div className="pt-3">
             <PhotoThumbs
               className="flex flex-wrap gap-1 px-4 pb-2"
-              thumbClassName="size-16 rounded-md"
+              thumbClassName="size-16 rounded-detail"
               photos={photos}
               onOpen={(photoId) => {
                 model.viewer.open(photos, photoId);

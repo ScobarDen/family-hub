@@ -1,26 +1,46 @@
 import { reatomComponent } from "@reatom/react";
 
-import { sectionColors, sectionIcons } from "@/modules/sections";
-import { cn, RoundPicture } from "@/modules/ui";
+import { sectionIcons } from "@/modules/sections";
+import { cn, RoundPicture, tileGridClass } from "@/modules/ui";
 
+import type { Tile } from "../today.lib.ts";
 import type { TodayModel } from "../vm/today.vm.ts";
 
-// The section's colour sits on its icon only, over the neutral card of either theme. The tile is
-// square and holds no note (that goes to «Разделы»); an Overdue Task turns its number red.
+function TileValue({ value, valueLabel, isAlert }: Pick<Tile, "value" | "valueLabel" | "isAlert">) {
+  if (value === null) {
+    return null;
+  }
+
+  return (
+    <>
+      {valueLabel !== undefined && <span className="sr-only">{valueLabel}</span>}
+      <span
+        aria-hidden={value === undefined || valueLabel !== undefined}
+        className={cn(
+          "font-display text-value leading-none",
+          isAlert ? "alert-figure" : value === undefined && "text-section-muted",
+        )}
+      >
+        {value ?? "—"}
+      </span>
+    </>
+  );
+}
+
+// The tile is square and holds no note (that goes to «Разделы»); an Overdue Task marks its number.
 export const Tiles = reatomComponent(
   ({ model }: { model: TodayModel }) => (
-    <section aria-label="Разделы" className="grid grid-cols-3 gap-2 px-4 pb-7">
+    <section aria-label="Разделы" className={tileGridClass}>
       {model.tiles().map(({ module, title, value, valueLabel, isAlert, picture }) => {
         const Icon = sectionIcons[module];
-        const icon = (
-          <Icon className={cn("size-5", sectionColors[module])} strokeWidth={1.75} aria-hidden />
-        );
+        const icon = <Icon className="size-5 text-section-icon" strokeWidth={1.75} aria-hidden />;
 
         return (
           <button
             key={module}
             type="button"
-            className="flex aspect-square min-w-0 flex-col items-start gap-1 rounded-2xl bg-card p-3 text-left text-card-foreground active:bg-muted press"
+            data-section={module}
+            className="flex aspect-square min-w-0 flex-col items-start gap-1 rounded-card border-frame shadow-card bg-section-fill p-[calc(0.75rem-var(--frame-width))] text-left text-section-foreground active:bg-section-pressed press"
             onClick={() => {
               model.openTile(module);
             }}
@@ -30,18 +50,7 @@ export const Tiles = reatomComponent(
               <span className="w-full text-footnote font-medium break-words hyphens-auto">
                 {title}
               </span>
-              {valueLabel !== undefined && <span className="sr-only">{valueLabel}</span>}
-              <span
-                aria-hidden={value === undefined || valueLabel !== undefined}
-                className={cn(
-                  "text-value leading-none font-semibold",
-                  isAlert
-                    ? "text-destructive-text"
-                    : value === undefined && "text-muted-foreground",
-                )}
-              >
-                {value ?? "—"}
-              </span>
+              <TileValue value={value} valueLabel={valueLabel} isAlert={isAlert} />
             </span>
           </button>
         );

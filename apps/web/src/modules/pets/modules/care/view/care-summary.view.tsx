@@ -14,11 +14,11 @@ export const CareSummary = reatomComponent(({ model, nextVisit }: CareSummaryPro
   ];
 
   return (
-    <dl className="mx-4 mb-5 flex flex-wrap gap-2 rounded-2xl bg-card p-3 text-card-foreground">
+    <dl className="mx-4 mb-5 flex flex-wrap gap-(--fact-gap) rounded-card border-frame shadow-card bg-card p-3 text-card-foreground">
       {facts.map(({ label, value }) => (
         <div key={label} className="flex flex-1 basis-24 flex-col gap-0.5">
           <dt className="text-footnote text-muted-foreground">{label}</dt>
-          <dd className="mt-auto text-value font-semibold whitespace-nowrap tabular-nums">
+          <dd className="mt-auto font-display text-value whitespace-nowrap tabular-nums">
             {value}
           </dd>
         </div>

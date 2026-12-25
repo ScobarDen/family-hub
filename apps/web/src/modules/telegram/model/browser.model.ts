@@ -4,111 +4,37 @@ import { shareOrCopy } from "@/modules/browser-platform";
 
 import type {
   ColorScheme,
-  DeviceStorage,
   PopupParams,
   TelegramButton,
   TelegramWebApp,
 } from "../telegram.types.ts";
+import { browserStorageOf } from "./browser-storage.model.ts";
+import { systemBarOf, type SystemBarWindow } from "./system-bar.model.ts";
 import { browserStandInVersions } from "./telegram.model.ts";
 
 // The URL parameter a Push or a link opens a record with, in place of `start_param`.
 const deepLinkParameter = "open";
 
-// The cache has a prefix of its own: «family-hub:» also holds the Device, which clear() must keep.
-const storagePrefix = "family-hub:cache:";
-const appPrefix = "family-hub:";
-const layoutKey = "family-hub:storage-layout";
-const layout = "2";
-const keptAcrossLayouts = new Set(["family-hub:device", layoutKey]);
 const darkScheme = "(prefers-color-scheme: dark)";
 const telegramShare = "https://t.me/share/url";
 
-export type BrowserWindow = Pick<
-  Window,
-  "alert" | "confirm" | "open" | "localStorage" | "addEventListener" | "removeEventListener"
-> & {
-  history: Pick<History, "pushState" | "back">;
-  location: Pick<Location, "search">;
-  matchMedia: (
-    query: string,
-  ) => Pick<MediaQueryList, "matches" | "addEventListener" | "removeEventListener">;
-  navigator: Pick<Navigator, "userAgent"> & {
-    share?: (data: ShareData) => Promise<void>;
-    clipboard?: Pick<Clipboard, "writeText">;
+export type BrowserWindow = SystemBarWindow &
+  Pick<
+    Window,
+    "alert" | "confirm" | "open" | "localStorage" | "addEventListener" | "removeEventListener"
+  > & {
+    history: Pick<History, "pushState" | "back">;
+    location: Pick<Location, "search">;
+    matchMedia: (
+      query: string,
+    ) => Pick<MediaQueryList, "matches" | "addEventListener" | "removeEventListener">;
+    navigator: Pick<Navigator, "userAgent"> & {
+      share?: (data: ShareData) => Promise<void>;
+      clipboard?: Pick<Clipboard, "writeText">;
+    };
   };
-};
 
 const hiddenButton: TelegramButton = { show: noop, hide: noop, onClick: noop, offClick: noop };
-
-// Telegram's DeviceStorage answers later, never inside the call; so does this one.
-function answerLater<Result>(
-  callback: ((error: string | null, result?: Result) => void) | undefined,
-  read: () => Result,
-): void {
-  queueMicrotask(() => {
-    try {
-      callback?.(null, read());
-    } catch (error) {
-      callback?.(String(error));
-    }
-  });
-}
-
-function keysOf(storage: Storage): string[] {
-  return Array.from({ length: storage.length }, (_, index) => storage.key(index) ?? "");
-}
-
-// Before layout 2 the cache wrote straight under «family-hub:»; those copies go once.
-function dropOldLayout(storage: Storage): void {
-  if (storage.getItem(layoutKey) === layout) {
-    return;
-  }
-
-  for (const key of keysOf(storage)) {
-    if (
-      key.startsWith(appPrefix) &&
-      !key.startsWith(storagePrefix) &&
-      !keptAcrossLayouts.has(key)
-    ) {
-      storage.removeItem(key);
-    }
-  }
-
-  storage.setItem(layoutKey, layout);
-}
-
-function storageOver(storage: Storage): DeviceStorage {
-  dropOldLayout(storage);
-
-  return {
-    setItem: (key, value, callback) => {
-      answerLater(callback, () => {
-        storage.setItem(storagePrefix + key, value);
-
-        return true;
-      });
-    },
-    getItem: (key, callback) => {
-      answerLater(callback, () => storage.getItem(storagePrefix + key));
-    },
-    removeItem: (key, callback) => {
-      answerLater(callback, () => {
-        storage.removeItem(storagePrefix + key);
-
-        return true;
-      });
-    },
-    clear: (callback) => {
-      answerLater(callback, () => {
-        for (const key of keysOf(storage).filter((name) => name.startsWith(storagePrefix))) {
-          storage.removeItem(key);
-        }
-
-        return true;
-      });
-    },
-  };
-}
 
 const edgeWidthPx = 24;
 const swipeDistancePx = 70;
@@ -197,28 +123,6 @@ function reatomBrowserBack(window: BrowserWindow) {
   };
 
   return { button, goBack: () => entry.hasEntry && window.history.back() };
-}
-
-function syncThemeColor(document: Document): void {
-  const color = getComputedStyle(document.documentElement)
-    .getPropertyValue("--tg-theme-secondary-bg-color")
-    .trim();
-
-  for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-    meta.content = color;
-  }
-}
-
-// Outside Telegram the page colours itself from the Installed App's palette (see styles.css), and
-// the system bar above it takes the page's own colour, which the screens start on.
-export function followInstalledApp(document: Document): void {
-  const root = document.documentElement;
-
-  root.dataset.shell = "installed";
-  new MutationObserver(() => {
-    syncThemeColor(document);
-  }).observe(root, { attributes: true, attributeFilter: ["class", "data-platform"] });
-  syncThemeColor(document);
 }
 
 function openLinkOf(window: BrowserWindow) {
@@ -318,6 +222,7 @@ export function reatomBrowserWebApp(window: BrowserWindow) {
   }
 
   const theme = themeOf(window);
+  const systemBar = systemBarOf(window);
   const openLink = openLinkOf(window);
   const startParameter = new URLSearchParams(window.location.search).get(deepLinkParameter);
   const webApp: TelegramWebApp = {
@@ -329,14 +234,16 @@ export function reatomBrowserWebApp(window: BrowserWindow) {
     get colorScheme() {
       return theme.colorScheme;
     },
+    themeParams: {},
+    setHeaderColor: systemBar.setHeaderColor,
     isVersionAtLeast: (version) => browserStandInVersions.has(version),
     openTelegramLink: openLink,
     openLink,
-    DeviceStorage: storageOver(window.localStorage),
+    DeviceStorage: browserStorageOf(window),
     BackButton: back.button,
     onEvent: theme.onEvent,
     offEvent: theme.offEvent,
   };
 
-  return { webApp };
+  return { webApp, followInstalledApp: systemBar.followInstalledApp };
 }

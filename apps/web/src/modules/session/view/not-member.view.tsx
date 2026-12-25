@@ -14,6 +14,7 @@ export function NotMember({ botUrl, onSignOut }: NotMemberProps) {
         <Button
           size="lg"
           nativeButton={false}
+          className="[--press-scale:none]"
           render={<a href={botUrl} target="_blank" rel="noreferrer" />}
         >
           <Send data-icon="inline-start" />

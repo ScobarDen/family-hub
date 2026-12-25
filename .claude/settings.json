@@ -19,6 +19,33 @@
       "Bash(gh pr checks:*)"
     ]
   },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/scripts/report-stale-rules.ts"],
+            "timeout": 20
+          }
+        ],
+        "matcher": "startup|resume|clear"
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/scripts/restore-git-hooks.ts"],
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  },
   "skillOverrides": {
     "vue": "off",
     "pinia": "off",

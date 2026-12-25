@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/tes
 
 import type { CareEntry, Goal, Pet, Recipe, Task } from "@family-hub/contract";
 
-import { startApp } from "../app.fixtures.ts";
+import { settle, startApp } from "../app.fixtures.ts";
 
 const buick: Pet = {
   id: "pet-1",
@@ -99,10 +99,6 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-async function settle(): Promise<void> {
-  await vi.advanceTimersByTimeAsync(0);
-}
-
 describe("a deep link the app was launched with", () => {
   test.each([
     { startParameter: "pet_pet-1", module: "pet" },
@@ -120,8 +116,6 @@ describe("a deep link the app was launched with", () => {
   test("of a Recipe opens it", async () => {
     const { app } = startApp(recipeBook, { startParameter: "recipe_recipe-1" });
     const { recipes } = app.home;
-
-    recipes.screen.subscribe(noop);
 
     await vi.waitFor(() => {
       expect(recipes.screen()).toMatchObject({ kind: "recipe", recipe: { title: "Лазанья" } });
@@ -155,10 +149,7 @@ describe("a deep link the app was launched with", () => {
       },
       { startParameter: `rec_${vetVisit.id}_2026-01-05` },
     );
-    const { navigation, pet, tasks } = app.home;
-
-    tasks.screen.subscribe(noop);
-    pet.pets.screen.subscribe(noop);
+    const { navigation, pet } = app.home;
 
     await vi.waitFor(() => {
       expect(pet.care.isFormOpen()).toBe(true);
@@ -185,7 +176,6 @@ describe("a quick-add", () => {
     const { app } = startApp({ "GET /api/goals": goalBook });
     const { navigation, quickAdd, goals } = app.home;
 
-    goals.screen.subscribe(noop);
     quickAdd.add({ kind: "new-contribution", goalId: "goal-1" });
 
     await vi.waitFor(() => {
@@ -198,7 +188,6 @@ describe("a quick-add", () => {
     const { app } = startApp({ "GET /api/goals": goalBook });
     const { quickAdd, goals } = app.home;
 
-    goals.screen.subscribe(noop);
     quickAdd.add({ kind: "new-contribution", goalId: "goal-gone" });
     await vi.waitFor(() => {
       expect(goals.openedGoalState()).toBe("missing");
@@ -255,7 +244,6 @@ describe("a quick-add", () => {
     });
     const { navigation, quickAdd, pet, goals } = app.home;
 
-    goals.screen.subscribe(noop);
     quickAdd.add({ kind: "new-care-entry" });
     quickAdd.add({ kind: "new-contribution", goalId: "goal-1" });
     await vi.waitFor(() => {
@@ -277,4 +265,31 @@ test("«+ Фото» uploads to the Family's photos in the albums module", () =>
 
   expect(navigation.shownModule()).toBe("albums");
   expect(albums.batch.isActive()).toBe(true);
+});
+
+describe("on a wide window", () => {
+  test("a deep link to a Recipe opens it with the Recipes active", async () => {
+    const { app } = startApp(recipeBook, { startParameter: "recipe_recipe-1", isWide: true });
+    const { navigation, recipes } = app.home;
+
+    recipes.screen.subscribe(noop);
+
+    await vi.waitFor(() => {
+      expect(recipes.screen()).toMatchObject({ kind: "recipe", recipe: { title: "Лазанья" } });
+    });
+    expect(navigation.activeTab()).toBe("recipes");
+  });
+
+  test("a quick-add of a contribution opens its Goal's form with the Goals active", async () => {
+    const { app } = startApp({ "GET /api/goals": goalBook }, { isWide: true });
+    const { navigation, quickAdd, goals } = app.home;
+
+    goals.screen.subscribe(noop);
+    quickAdd.add({ kind: "new-contribution", goalId: "goal-1" });
+
+    await vi.waitFor(() => {
+      expect(goals.openForm()).toBe("movement");
+    });
+    expect(navigation.activeTab()).toBe("goals");
+  });
 });

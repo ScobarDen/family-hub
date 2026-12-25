@@ -10,6 +10,7 @@ Telegram Mini App for one family: feed, tasks, pet, savings goals, recipes and a
 | `apps/api`            | Cloudflare Worker (Hono + Drizzle on D1): `/api/*`, `/bot/webhook`, cron |
 | `packages/contract`   | what travels over the wire, shared by web and api                        |
 | `packages/recurrence` | Temporal-based Task Occurrence and Reminder math                         |
+| `tools/screens`       | screenshots of every Mini App screen, pixel diff and contrast            |
 
 Internal packages are TypeScript sources without a build step.
 
@@ -26,6 +27,7 @@ vp run @family-hub/web#dev
 vp run @family-hub/api#dev     # wrangler dev; secrets in apps/api/.dev.vars (see .dev.vars.example)
 vp run @family-hub/api#db:generate
 vp run @family-hub/api#cf-typegen
+vp run screens list            # screenshots of the Mini App: tools/screens/README.md
 vp run ready                   # everything CI runs
 ```
 

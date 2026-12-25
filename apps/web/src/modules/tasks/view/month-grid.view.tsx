@@ -21,7 +21,7 @@ export const MonthGrid = reatomComponent(({ model }: { model: TasksScreenModel }
 
   return (
     <section className="px-4 pb-4">
-      <div className="flex flex-col gap-1 rounded-2xl bg-card px-2 pt-1 pb-2">
+      <div className="flex flex-col gap-1 rounded-card border-frame shadow-card bg-card px-2 pt-1 pb-2">
         <MonthHeader
           title={model.monthTitle()}
           onPrevious={model.previousMonth}

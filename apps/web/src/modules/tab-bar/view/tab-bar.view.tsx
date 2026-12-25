@@ -13,11 +13,8 @@ export const TabBar = reatomComponent(({ model, center }: TabBarProps) => {
   const { start, end } = model.tabs();
 
   return (
-    <nav
-      aria-label="Разделы"
-      className="fixed inset-x-0 bottom-0 z-40 android:px-4 android:pb-[calc(var(--safe-area-bottom)+0.75rem)] ios:px-4 ios:pb-[max(0.75rem,calc(var(--safe-area-bottom)-0.5rem))]"
-    >
-      <div className="mx-auto flex max-w-lg items-center android:rounded-full android:bg-card android:p-1 android:shadow-lg android:border android:border-transparent android:ring-1 android:ring-border ios:rounded-full ios:bg-card/70 ios:p-1 ios:shadow-lg ios:ring-1 ios:ring-border ios:backdrop-blur-xl ios:backdrop-saturate-150">
+    <nav aria-label="Разделы" className="fixed inset-x-0 bottom-0 z-40 px-4 pb-(--bar-bottom)">
+      <div className="glass mx-auto flex max-w-lg items-center rounded-bar border-bar border-edge p-1 shadow-bar">
         {start.map((tab) => (
           <TabButton key={tab.id} tab={tab} onOpen={model.open} />
         ))}

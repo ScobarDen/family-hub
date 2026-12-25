@@ -1,29 +1,13 @@
 import { reatomComponent } from "@reatom/react";
-import {
-  BellRing,
-  CalendarX,
-  Circle,
-  CircleCheck,
-  Lock,
-  Pencil,
-  Plus,
-  Repeat,
-  Trash2,
-} from "lucide-react";
+import { BellRing, CalendarX, Lock, Pencil, Plus, Repeat, Trash2 } from "lucide-react";
 
-import { Button, CheckButton, Section, SectionItem } from "@/modules/ui";
+import { Button, CheckButton, CheckIcon, Section, SectionItem } from "@/modules/ui";
 
 import type { SubtaskRow, TaskDetails as Details } from "../task-details.lib.ts";
 import type { TasksScreenModel } from "../vm/tasks.vm.ts";
 import { TaskAlbum } from "./task-album.view.tsx";
 
 type DetailsProps = { task: Details; model: TasksScreenModel };
-
-function completionItemOf(completed: string | undefined) {
-  return completed === undefined
-    ? { icon: Circle, title: "Отметить выполненным" }
-    : { icon: CircleCheck, title: "Вернуть в работу" };
-}
 
 const TaskHeader = reatomComponent(
   ({ task, model }: DetailsProps) => (
@@ -42,7 +26,8 @@ const TaskHeader = reatomComponent(
       {task.reminders !== undefined && <SectionItem icon={BellRing} title={task.reminders} />}
       {task.note !== undefined && <SectionItem title={task.note} />}
       <SectionItem
-        {...completionItemOf(task.completed)}
+        leading={<CheckIcon isTicked={task.completed !== undefined} />}
+        title={task.completed === undefined ? "Отметить выполненным" : "Вернуть в работу"}
         subtitle={task.completed}
         onClick={model.toggleOpened}
       />
@@ -75,20 +60,25 @@ const SubtaskItem = reatomComponent(({ subtask, model }: SubtaskProps) => {
         />
       }
       title={subtask.title}
+      isDone={subtask.status === "completed"}
       subtitle={subtask.subtitle}
-      after={buttons.map(({ label, icon, onClick }) => (
-        <Button
-          key={label}
-          size="icon"
-          variant="ghost"
-          aria-label={`${label}: ${subtask.title}`}
-          onClick={() => {
-            onClick(subtask.id);
-          }}
-        >
-          {icon}
-        </Button>
-      ))}
+      after={
+        <span className="flex shrink-0 gap-(--row-actions-gap)">
+          {buttons.map(({ label, icon, onClick }) => (
+            <Button
+              key={label}
+              size="icon"
+              variant="ghost"
+              aria-label={`${label}: ${subtask.title}`}
+              onClick={() => {
+                onClick(subtask.id);
+              }}
+            >
+              {icon}
+            </Button>
+          ))}
+        </span>
+      }
     />
   );
 }, "SubtaskItem");

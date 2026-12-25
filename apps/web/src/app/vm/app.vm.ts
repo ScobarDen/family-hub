@@ -12,7 +12,8 @@ import { reatomSession } from "@/modules/session";
 import { createTabBarApi, reatomTabBarModules } from "@/modules/tab-bar";
 
 import { reatomTransport, type AppDependencies, type AppTransport } from "../app.model.ts";
-import type { NavigationModel } from "../app.route.ts";
+import type { NavigationModel } from "../route/app.route.ts";
+import { reatomHeader } from "./header.vm.ts";
 import type { OpenTarget } from "./opener.vm.ts";
 import { reatomRouting, type AppRouting } from "./routing.vm.ts";
 import { reatomScreens, type Screens } from "./screens.vm.ts";
@@ -140,17 +141,19 @@ export type Parts = {
 type Launched = {
   joinFamily: { load: () => void };
   routes: AppRouting;
+  header: { follow: () => void };
   settings: ReturnType<typeof reatomSettings>;
   today: Screens["today"];
 };
 
 function launcherOf(
   { dependencies, transport, session, clock }: Parts,
-  { joinFamily, routes, settings, today }: Launched,
+  { joinFamily, routes, header, settings, today }: Launched,
 ) {
   return () => {
     dependencies.telegram.launch(transport.deviceCache.whenRead([session.member, today.header]));
     routes.navigation.start();
+    header.follow();
     settings.homeScreen.load().catch(noop);
     settings.push?.load().catch(noop);
     routes.opener.launch();
@@ -175,6 +178,11 @@ export function reatomApp(dependencies: AppDependencies) {
   const screens = reatomScreens(parts);
   const routes = reatomRouting(parts, screens);
   const settings = reatomSettings(parts, memberSettingsApi);
+  const header = reatomHeader({
+    telegram: dependencies.telegram,
+    appearance: settings.appearance,
+    section: () => (session.screen().kind === "member" ? routes.navigation.section() : undefined),
+  });
 
   routing.bind(routes.navigation, routes.opener.open);
 
@@ -190,7 +198,7 @@ export function reatomApp(dependencies: AppDependencies) {
     home,
     familyRequest,
     joinFamily,
-    launch: launcherOf(parts, { joinFamily, routes, settings, today: screens.today }),
+    launch: launcherOf(parts, { joinFamily, routes, header, settings, today: screens.today }),
   };
 }
 

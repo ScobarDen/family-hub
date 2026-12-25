@@ -20,15 +20,15 @@ function SigningIn() {
   return (
     <main
       aria-busy
-      className="flex min-h-svh flex-col gap-4 bg-secondary px-4 pt-safe-top pb-safe-bottom"
+      className="flex min-h-svh flex-col gap-4 bg-page px-4 pt-safe-top pb-safe-bottom"
     >
       <h1 className="sr-only">Входим</h1>
       <Skeleton className="mt-6 h-8 w-40" />
-      <Skeleton className="h-32 rounded-2xl" />
-      <div className="grid grid-cols-3 gap-2">
-        <Skeleton className="aspect-square rounded-2xl" />
-        <Skeleton className="aspect-square rounded-2xl" />
-        <Skeleton className="aspect-square rounded-2xl" />
+      <Skeleton className="h-32 rounded-card border-frame shadow-card" />
+      <div className="grid grid-cols-3 gap-(--tile-gap)">
+        <Skeleton className="aspect-square rounded-card border-frame shadow-card" />
+        <Skeleton className="aspect-square rounded-card border-frame shadow-card" />
+        <Skeleton className="aspect-square rounded-card border-frame shadow-card" />
       </div>
     </main>
   );

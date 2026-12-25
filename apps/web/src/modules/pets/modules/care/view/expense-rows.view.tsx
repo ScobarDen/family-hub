@@ -10,7 +10,7 @@ export function ExpenseRows({ rows }: { rows: ExpenseRow[] }) {
       {rows.map((row) => (
         <li
           key={row.title}
-          className="flex min-h-10 items-center justify-between gap-3 border-t border-border/60 text-subhead"
+          className="flex min-h-10 items-center justify-between gap-3 border-t-divider border-border/60 text-subhead"
         >
           <span>{row.title}</span>
           <span className="text-right">{row.amount}</span>

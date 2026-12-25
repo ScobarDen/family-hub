@@ -1,11 +1,12 @@
-import { noop } from "@reatom/core";
+import { noop, reatomMediaQuery } from "@reatom/core";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { deviceTimeZone } from "@/common/format-date.lib.ts";
+import { localStorageOf } from "@/common/local-storage.lib.ts";
 import { reatomBrowserPlatform } from "@/modules/browser-platform";
 import { openLiveSocket } from "@/modules/live-updates";
-import { followInstalledApp, reatomBrowserWebApp, reatomTelegram } from "@/modules/telegram";
+import { reatomBrowserWebApp, reatomTelegram } from "@/modules/telegram";
 import { slideScreens } from "@/modules/ui";
 
 import { App } from "./view/app.view.tsx";
@@ -29,7 +30,8 @@ const app = reatomApp({
   apiUrl,
   fetch: async (input, init) => fetch(input, init),
   page: document,
-  storage: window.localStorage,
+  document,
+  storage: localStorageOf(window),
   liveClientId: crypto.randomUUID(),
   openSocket: openLiveSocket,
   wait: async (ms) =>
@@ -37,6 +39,7 @@ const app = reatomApp({
       setTimeout(resolve, ms);
     }),
   slide: slideScreens,
+  isWide: reatomMediaQuery("(min-width: 1024px)"),
   base: import.meta.env.BASE_URL,
   botUsername: import.meta.env.VITE_BOT_USERNAME,
   installUrl: new URL(`${import.meta.env.BASE_URL}install.html`, window.location.origin).href,
@@ -47,9 +50,7 @@ const app = reatomApp({
 telegram.followColorScheme(document.documentElement);
 telegram.followPlatform(document.documentElement);
 
-if (browser) {
-  followInstalledApp(document);
-}
+browser?.followInstalledApp();
 
 app.launch();
 

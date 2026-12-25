@@ -1,7 +1,7 @@
 import { type FeedUpcoming, type SlotModule, type TodayTiles } from "@family-hub/contract";
 
 import { formatCount, formatShortCount, type CountWords } from "@/common/format-count.lib.ts";
-import { formatFullAge, formatNearDate, formatShortAge } from "@/common/format-date.lib.ts";
+import { formatNearDate } from "@/common/format-date.lib.ts";
 import { sectionTitles } from "@/modules/sections";
 
 export type DueRow = {
@@ -22,7 +22,8 @@ export type NextRow = { key: string; title: string; when: string };
 export type Tile = {
   module: SlotModule;
   title: string;
-  value: string | undefined;
+  // Undefined shows a dash; null is a tile whose title says it all, such as the only Pet's name.
+  value: string | null | undefined;
   // What a screen reader says instead of a value shortened to fit the tile.
   valueLabel: string | undefined;
   note: string | undefined;
@@ -92,12 +93,11 @@ function tile(module: SlotModule, fields: Partial<Omit<Tile, "module">> = {}): T
 
 type Tiles = TodayTiles;
 
-function petTile({ activeCount, only }: NonNullable<Tiles["pet"]>, today: string): Tile {
+function petTile({ activeCount, only }: NonNullable<Tiles["pet"]>): Tile {
   if (only !== null) {
     return tile("pet", {
       title: only.name,
-      value: only.birthDate === null ? undefined : formatShortAge(only.birthDate, today),
-      valueLabel: only.birthDate === null ? undefined : formatFullAge(only.birthDate, today),
+      value: null,
       picture: only.picture ?? undefined,
     });
   }
@@ -122,7 +122,7 @@ function tasksNoteOf({ overdue, week }: { overdue: number; week: number }): stri
 
 // A section the server could not read keeps its place with only its caption.
 const tileOf: {
-  [Section in SlotModule]: (read: NonNullable<Tiles[Section]>, today: string) => Tile;
+  [Section in SlotModule]: (read: NonNullable<Tiles[Section]>) => Tile;
 } = {
   tasks: ({ open, overdue, week }) =>
     tile("tasks", {
@@ -130,7 +130,7 @@ const tileOf: {
       note: tasksNoteOf({ overdue, week }),
       isAlert: overdue > 0,
     }),
-  pet: (read, today) => petTile(read, today),
+  pet: petTile,
   goals: ({ nearest }) =>
     tile("goals", {
       value: nearest === null ? undefined : `${nearest.percent}%`,
@@ -152,12 +152,12 @@ function readOrBare<Read>(
   return read === null ? tile(section) : make(read);
 }
 
-export function tilesOf(tiles: Tiles, today: string): Tile[] {
+export function tilesOf(tiles: Tiles): Tile[] {
   return [
-    readOrBare("tasks", tiles.tasks, (read) => tileOf.tasks(read, today)),
-    readOrBare("pet", tiles.pet, (read) => tileOf.pet(read, today)),
-    readOrBare("goals", tiles.goals, (read) => tileOf.goals(read, today)),
-    readOrBare("albums", tiles.albums, (read) => tileOf.albums(read, today)),
-    readOrBare("recipes", tiles.recipes, (read) => tileOf.recipes(read, today)),
+    readOrBare("tasks", tiles.tasks, tileOf.tasks),
+    readOrBare("pet", tiles.pet, tileOf.pet),
+    readOrBare("goals", tiles.goals, tileOf.goals),
+    readOrBare("albums", tiles.albums, tileOf.albums),
+    readOrBare("recipes", tiles.recipes, tileOf.recipes),
   ];
 }

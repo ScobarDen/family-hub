@@ -10,7 +10,7 @@ export const ReminderChannelSetting = reatomComponent(({ model }: ReminderChanne
   const channel = model.channel();
 
   return (
-    <div className="flex flex-col gap-2 border-t border-border px-4 py-3">
+    <div className="flex flex-col gap-2 border-t-divider border-border px-4 py-3">
       <ChipGroup label="Куда слать напоминания" hint={model.hint()} role="radiogroup">
         {model.choices.map(({ value, label }) => (
           <Chip

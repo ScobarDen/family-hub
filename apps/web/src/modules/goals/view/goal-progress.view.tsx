@@ -17,7 +17,7 @@ export function GoalProgress({ goal }: { goal: GoalDetails }) {
     <div className="flex flex-col gap-2 px-4 py-3">
       <div className="flex items-center gap-3">
         <IconBadge icon={goalIcons[goal.icon]} tone={goal.color} />
-        <span className="text-value font-semibold">{goal.subtitle}</span>
+        <span className="font-display text-value">{goal.subtitle}</span>
       </div>
       <div
         role="progressbar"
@@ -25,10 +25,10 @@ export function GoalProgress({ goal }: { goal: GoalDetails }) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={goal.percent}
-        className="h-2 overflow-hidden rounded-full bg-muted"
+        className="h-(--progress-height) overflow-hidden rounded-pill border-frame border-input bg-muted"
       >
         <div
-          className="h-full w-(--progress) rounded-full bg-primary motion-safe:transition-[width] motion-safe:duration-500 motion-safe:ease-out motion-safe:starting:w-0"
+          className="h-full w-(--progress) rounded-pill border-r-frame bg-primary motion-safe:transition-[width] motion-safe:duration-500 motion-safe:ease-out motion-safe:starting:w-0"
           style={progressOf(goal) satisfies CSSProperties}
         />
       </div>

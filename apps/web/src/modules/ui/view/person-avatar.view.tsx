@@ -24,7 +24,7 @@ export function PersonAvatar({ member, className }: { member: AvatarMember; clas
     <span
       aria-hidden
       className={cn(
-        "flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-semibold text-foreground",
+        "flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full border-frame text-xs font-semibold text-person-foreground",
         tintOf(member.name),
         className,
       )}

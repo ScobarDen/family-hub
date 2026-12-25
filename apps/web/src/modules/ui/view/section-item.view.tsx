@@ -14,6 +14,7 @@ type SectionItemProps = {
   isAlert?: boolean;
   // A row that destroys something reads red as a whole, not only its icon.
   isDestructive?: boolean;
+  isDone?: boolean;
   leading?: ReactNode;
   // A photo in place of the icon, such as a Pet Avatar; the icon comes back if it fails to load.
   picture?: string;
@@ -31,7 +32,7 @@ type SectionItemProps = {
 };
 
 export const sectionRowClass =
-  "flex min-h-12 w-full items-center gap-3 pl-4 text-left [&+&>[data-slot=item-body]]:border-t";
+  "flex min-h-12 w-full items-center gap-3 pl-4 text-left [&+&]:border-t-row [&+&>[data-slot=item-body]]:border-t-row-inset";
 
 function collapseClass(isCollapsed: boolean | undefined): string | undefined {
   if (isCollapsed === undefined) {
@@ -41,7 +42,7 @@ function collapseClass(isCollapsed: boolean | undefined): string | undefined {
   return cn(
     "max-h-60 overflow-hidden transition-[max-height,min-height,opacity] duration-300 ease-out",
     isCollapsed &&
-      "max-h-0 min-h-0 opacity-0 delay-200 motion-reduce:[transition:opacity_150ms_ease-out_200ms,max-height_0s_350ms,min-height_0s_350ms]",
+      "max-h-0 min-h-0 border-t-0! opacity-0 delay-200 motion-reduce:[transition:opacity_150ms_ease-out_200ms,max-height_0s_350ms,min-height_0s_350ms]",
   );
 }
 
@@ -72,7 +73,7 @@ function leadingOf({
 }
 
 function bodyOf(
-  { title, subtitle, after, isDestructive = false }: SectionItemProps,
+  { title, subtitle, after, isDestructive = false, isDone = false }: SectionItemProps,
   isSlot = true,
 ): ReactNode {
   return (
@@ -81,7 +82,13 @@ function bodyOf(
       className="flex min-h-12 flex-1 items-center gap-3 border-border py-2.5 pr-4"
     >
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className={cn("leading-snug break-words", isDestructive && "text-destructive-text")}>
+        <span
+          className={cn(
+            "leading-snug break-words",
+            isDestructive && "text-destructive-text",
+            isDone && "title-done",
+          )}
+        >
           {title}
         </span>
         {subtitle !== undefined && (
@@ -107,7 +114,7 @@ function withControl(props: SectionItemProps, control: ReactNode): ReactNode {
         <button
           type="button"
           data-slot="item-body"
-          className="flex min-w-0 flex-1 self-stretch border-border text-left focus-visible:-outline-offset-2 active:bg-muted press"
+          className="flex min-w-0 flex-1 self-stretch border-border text-left focus-visible:-outline-offset-2 active:bg-muted press press-flat"
           onClick={onClick}
         >
           {bodyOf(props, false)}
@@ -142,7 +149,7 @@ function plainRowOf(props: SectionItemProps): ReactNode {
       type="button"
       className={cn(
         sectionRowClass,
-        "focus-visible:-outline-offset-2 active:bg-muted aria-disabled:opacity-50 press",
+        "focus-visible:-outline-offset-2 active:bg-muted aria-disabled:opacity-50 press press-flat",
       )}
       aria-disabled={disabled || undefined}
       aria-expanded={isExpanded}
