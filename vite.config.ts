@@ -101,6 +101,8 @@ function apiSource(glob: string): string {
 
 const generated = ["apps/api/worker-configuration.d.ts", "apps/api/migrations/**"];
 const vendoredSkills = [".claude/skills/**", "skills-lock.json"];
+// Plain scripts that ship nowhere: formatted, but not held to the rules of the apps.
+const screenHarness = ["tools/screens/**"];
 
 function isVendoredSkill(file: string): boolean {
   const path = file.replaceAll("\\", "/");
@@ -222,7 +224,7 @@ export default defineConfig({
     "*.{js,mjs,cjs,ts,tsx,json,jsonc,md,yaml,yml}": checkStagedFiles,
   },
   lint: {
-    ignorePatterns: [...generated, ...vendoredSkills],
+    ignorePatterns: [...generated, ...vendoredSkills, ...screenHarness],
     plugins: ["eslint", "typescript", "unicorn", "oxc", "import"],
     categories: { correctness: "error", suspicious: "error" },
     jsPlugins: [
