@@ -19,6 +19,10 @@ dist
 .idea
 .DS_Store
 
+# Builds and shots of tools/screens
+tools/screens/.cache/
+tools/screens/shots/
+
 # Local scratch tests, never committed
 *.debug.test.ts
 

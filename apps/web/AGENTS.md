@@ -43,3 +43,7 @@ Modules too small for a README: `photo` (Exif date and shrinking before upload, 
 ## Tests
 
 ViewModels and models are unit-tested with Vitest, isolated per test through the Reatom context (`reatom-testing` skill), with a fake transport and a fake `modules/telegram`: the real `common/http-client.api.ts` and module `.api` run over a fake `fetch` that answers with shapes typed by `@family-hub/contract`, so the token, schema parsing and 401 handling are covered too. Wait for an async outcome with `vi.waitFor` on what the View reads, not with sleeps. Assert what the View receives: screen state, optimistic updates and rollbacks, 401 handling. What crosses modules (a write refreshing another screen, how often a screen loads) is tested on the whole app: `startApp` in `app/app.fixtures.ts` builds `reatomApp` over a fake Worker, a fake socket and a fake Telegram. Component tests and Storybook are out of scope for now.
+
+A change of looks is checked by eye and by pixel instead, with no phone and no Worker: `tools/screens` shoots every screen in both Appearances, schemes and shells, and compares two checkouts ([README](../../tools/screens/README.md)).
+
+Colours and the storage key that `index.html` and `sections.config.ts` repeat are held to `styles.css` and `appearance.vm.ts` by `test/repeated-values.test.ts`, which also runs the inline scripts of `index.html`.
