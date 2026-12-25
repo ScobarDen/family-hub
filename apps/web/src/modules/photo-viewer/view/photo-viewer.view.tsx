@@ -164,7 +164,8 @@ function useArrowSteps(model: PhotoViewerModel, isOpen: boolean) {
   }, [model, isOpen]);
 }
 
-// Full screen over everything, as Telegram's own photo viewer is.
+// Full screen over everything, as Telegram's own photo viewer is, so it wears Telegram's tokens in
+// every Appearance.
 export const PhotoViewer = reatomComponent(({ model, pickAction }: ViewerProps) => {
   const current = model.current();
   const photo = current?.photo;
@@ -176,7 +177,8 @@ export const PhotoViewer = reatomComponent(({ model, pickAction }: ViewerProps) 
       isOpen={photo !== undefined}
       onClose={model.close}
       aria-label="Фото"
-      className="flex-col bg-black [--content-start:0px] pt-safe-top pr-[var(--tg-safe-area-inset-right,0px)] pb-safe-bottom pl-[var(--tg-safe-area-inset-left,0px)] text-white open:flex"
+      data-appearance="telegram"
+      className="flex-col bg-black font-sans [--content-start:0px] pt-safe-top pr-[var(--tg-safe-area-inset-right,0px)] pb-safe-bottom pl-[var(--tg-safe-area-inset-left,0px)] text-white open:flex"
     >
       {current !== undefined && photo !== undefined && (
         <>

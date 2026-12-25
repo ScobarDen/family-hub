@@ -61,8 +61,8 @@ export const JournalBlock = reatomComponent(
               }
             />
             <PhotoThumbs
-              className="flex flex-wrap gap-1 px-4 pb-2"
-              thumbClassName="size-16 rounded-md"
+              className="flex flex-wrap gap-1 px-4 pb-2 not-last:border-b-row"
+              thumbClassName="size-16 rounded-detail"
               photos={item.photos}
               onOpen={(photoId) => {
                 model.viewer.open(item.photos, photoId);

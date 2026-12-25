@@ -21,12 +21,12 @@ export function SkeletonSectionLayout({
     <>
       {summary}
       <div className="px-4 pb-5">
-        <Skeleton className="h-11 rounded-lg" />
+        <Skeleton className="h-11 rounded-control border-frame shadow-control" />
       </div>
       {tabs > 1 && (
         <div className="flex gap-1.5 px-4 pb-4">
           {Array.from({ length: tabs }, (_, index) => (
-            <Skeleton key={index} className="h-8 w-20 rounded-full" />
+            <Skeleton key={index} className="h-8 w-20 rounded-pill border-frame shadow-chip" />
           ))}
         </div>
       )}

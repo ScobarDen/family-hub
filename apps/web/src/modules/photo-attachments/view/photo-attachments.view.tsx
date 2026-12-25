@@ -17,18 +17,20 @@ function Tile({
   onRemove: () => void;
 }) {
   return (
-    <div className="relative size-20 overflow-hidden rounded-lg bg-muted">
+    <div className="relative size-20 overflow-hidden rounded-photo bg-muted">
       {item.status === "ready" && (
         <FallbackImage
           src={item.photo.urls.thumb}
-          className="size-full rounded-[inherit] object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+          className="size-full rounded-[inherit] object-cover photo-edge"
         />
       )}
       {item.status === "uploading" && (
-        <LoaderCircle className="absolute inset-0 m-auto animate-spin text-muted-foreground" />
+        <span className="absolute inset-0 flex items-center justify-center rounded-[inherit] border-frame border-input">
+          <LoaderCircle className="animate-spin text-muted-foreground" />
+        </span>
       )}
       {item.status === "failed" && (
-        <span className="absolute inset-0 flex items-center p-1 text-center text-xs text-destructive-text">
+        <span className="absolute inset-0 flex [align-items:var(--photo-note-align)] justify-center rounded-[inherit] border-frame border-invalid p-1 text-center text-photo-note text-destructive-text">
           {item.reason}
         </span>
       )}
@@ -36,7 +38,7 @@ function Tile({
         type="button"
         size="icon-sm"
         variant="secondary"
-        className="absolute top-1 right-1 size-6 rounded-full"
+        className="absolute top-1 right-1 size-6 rounded-pill [--ring:var(--photo-ring)] [--secondary-foreground:var(--photo-action-foreground)] [--secondary:var(--photo-action)]"
         aria-label={label}
         onClick={onRemove}
       >
@@ -62,7 +64,7 @@ export const PhotoAttachments = reatomComponent(
         ))}
         {model.canAdd() && (
           <FilePick
-            className="flex size-20 items-center justify-center rounded-lg border border-dashed text-muted-foreground"
+            className="flex size-20 items-center justify-center rounded-photo border-control border-dashed border-input text-muted-foreground"
             onPick={model.add}
           >
             <ImagePlus aria-hidden />

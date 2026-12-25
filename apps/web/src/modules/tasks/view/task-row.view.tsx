@@ -23,6 +23,7 @@ export function TaskRow({ row, onToggle, onOpen }: TaskRowProps) {
         />
       }
       title={row.title}
+      isDone={row.status === "completed"}
       subtitle={row.subtitle}
       after={<TaskMarks row={row} />}
       onClick={() => {

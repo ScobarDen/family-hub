@@ -11,7 +11,7 @@ export const NextBlock = reatomComponent(({ model }: { model: TodayModel }) => {
     <Section
       title="Впереди"
       aside={
-        <button type="button" className="text-link-text" onClick={model.openFeed}>
+        <button type="button" className="link" onClick={model.openFeed}>
           Вся лента
         </button>
       }

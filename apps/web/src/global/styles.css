@@ -1,13 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./fonts.css";
 
 @custom-variant dark (&:is(.dark *));
-/* data-platform comes from common/telegram: the tab bar floats as a solid pill on Android and as glass on iOS. */
-@custom-variant ios (&:is([data-platform="ios"] *));
-@custom-variant android (&:is([data-platform="android"] *));
 
-/* telegram-web-app.js keeps the --tg-* variables in sync with themeParams; fallbacks cover older clients and a plain browser. */
-:root {
+/* telegram-web-app.js keeps the --tg-* variables in sync with themeParams; fallbacks cover older clients and a plain browser.
+   A part of the page with a data-appearance of its own starts from them again, whatever the page wears. */
+:root,
+[data-appearance] {
   color-scheme: light;
   --radius: 0.75rem;
   --background: var(--tg-theme-bg-color, #ffffff);
@@ -30,21 +30,63 @@
   --accent: var(--secondary);
   --accent-foreground: var(--tg-theme-accent-text-color, var(--primary));
   --destructive: var(--tg-theme-destructive-text-color, #e53935);
+  --invalid: var(--destructive);
+  --danger: color-mix(in oklab, var(--destructive) 10%, transparent);
+  --danger-hover: color-mix(in oklab, var(--destructive) 20%, transparent);
+  --danger-foreground: var(--destructive-text);
+  --danger-ring: var(--destructive);
   --border: var(
     --tg-theme-section-separator-color,
     color-mix(in oklch, var(--muted-foreground) 30%, transparent)
   );
   --input: var(--border);
+  --field: transparent;
+  --field-disabled: color-mix(in oklab, var(--input) 50%, transparent);
+  --page: var(--secondary);
+  --chip: color-mix(in oklch, var(--foreground) 7%, transparent);
+  --switch: var(--input);
+  --checked: var(--primary);
+  --check: var(--muted-foreground);
+  --check-ticked: var(--primary);
+  --check-fill: transparent;
+  --check-tick: currentColor;
+  --check-round: inline;
+  --check-square: none;
+  --check-stroke: 1.75px;
+  --done-foreground: currentColor;
+  --done-line: none;
+  --day-size: 2.25rem;
+  --day-selected: var(--primary);
+  --day-selected-foreground: var(--primary-foreground);
+  --day-today-shadow: inset 0 0 0 1px var(--primary);
+  --day-today-selected-shadow: 0 0 #0000;
+  --day-dot: var(--muted-foreground);
+  --day-dot-size: 0.25rem;
+  --skeleton: var(--muted);
+  --skeleton-shine: color-mix(in oklch, var(--muted) 40%, var(--card));
+  --chart-line: var(--primary);
+  --chart-line-width: 2px;
+  --chart-grid: color-mix(in oklab, var(--border) 50%, transparent);
+  --chart-label: #666666;
+  --chart-label-drop: 0px;
   --ring: var(--primary);
+  /* The ring on a bar filled with the text's colour. */
+  --ring-inverse: var(--ring);
   --link: var(--tg-theme-link-color, var(--primary));
   /* Telegram's accent colours reach 3:1 for icons but not 4.5:1 for small text; pulled toward the text they do. */
   --destructive-text: color-mix(in oklch, var(--destructive) 80%, var(--foreground));
   --link-text: color-mix(in oklch, var(--link) 80%, var(--foreground));
   --primary-text: color-mix(in oklch, var(--primary) 80%, var(--foreground));
+  --person-foreground: var(--foreground);
   --person-1: color-mix(in oklch, oklch(0.72 0.12 250) 34%, var(--card));
   --person-2: color-mix(in oklch, oklch(0.72 0.12 20) 34%, var(--card));
   --person-3: color-mix(in oklch, oklch(0.72 0.12 140) 34%, var(--card));
   --person-4: color-mix(in oklch, oklch(0.72 0.12 75) 34%, var(--card));
+  --alert-figure: transparent;
+  --alert-figure-foreground: var(--destructive-text);
+  --alert-figure-padding: 0px;
+  --link-line: none;
+  --link-weight: 400;
   /* A section's own icon colour on a neutral tile: at least 3:1 on the card in either scheme. */
   --section-feed: oklch(0.52 0.13 250);
   --section-tasks: oklch(0.52 0.13 150);
@@ -53,6 +95,7 @@
   --section-albums: oklch(0.52 0.085 200);
   --section-recipes: oklch(0.52 0.1 85);
   /* Tailwind's 600 step: the step at which a white icon keeps 3:1 on every hue (orange and green fail at 500). */
+  --badge-foreground: #ffffff;
   --badge-blue: oklch(0.588 0.158 241.966);
   --badge-green: oklch(0.627 0.194 149.214);
   --badge-orange: oklch(0.646 0.222 41.116);
@@ -61,6 +104,81 @@
   --badge-teal: oklch(0.6 0.118 184.704);
   --badge-pink: oklch(0.592 0.249 0.584);
   --badge-gray: oklch(0.446 0.03 256.802);
+  --body-font: -apple-system, system-ui, "Roboto", "Segoe UI", sans-serif;
+  --display-font: var(--body-font);
+  --display-tracking: -0.025em;
+  --title-size: 1.625rem;
+  --title-weight: 600;
+  --sheet-title-weight: 400;
+  --value-size: 1.25rem;
+  --value-weight: 600;
+  --figure-size: 1.75rem;
+  --figure-weight: 400;
+  --control-radius: var(--radius);
+  --card-radius: 1rem;
+  --hero-radius: 2rem;
+  --sheet-radius: 1rem;
+  --photo-radius: 0.75rem;
+  --detail-radius: 0.625rem;
+  --badge-radius: 0.75rem;
+  --pill-radius: calc(infinity * 1px);
+  --bar-radius: calc(infinity * 1px);
+  --nav-item-radius: 0.75rem;
+  --nav-action-radius: 1rem;
+  --frame-width: 0px;
+  --control-border-width: 1px;
+  --divider-width: 1px;
+  /* Between rows runs either a line across the card or one that starts after the icon. */
+  --row-width: 0px;
+  --row-inset-width: 1px;
+  --bar-border-width: 0px;
+  /* Unseen until forced colours paint it, so a filled control keeps an edge there. */
+  --edge: transparent;
+  --photo-edge-width: 1px;
+  --photo-edge: color-mix(in oklab, var(--color-black) 10%, transparent);
+  --photo-control: color-mix(in oklab, var(--background) 80%, transparent);
+  --photo-scrim: color-mix(in oklab, var(--color-black) 50%, transparent);
+  --photo-action: var(--secondary);
+  --photo-action-foreground: var(--secondary-foreground);
+  --photo-ring: var(--ring);
+  --photo-note-size: 0.75rem;
+  --photo-note-leading: calc(1 / 0.75);
+  --photo-note-align: center;
+  --card-shadow: 0 0 #0000;
+  --control-shadow: 0 0 #0000;
+  --chip-shadow: 0 0 #0000;
+  --chip-press-shift: none;
+  --tile-shadow:
+    0 0 0 1px var(--border), 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --action-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --bar-shadow:
+    0 0 0 1px var(--border), 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --toast-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --dialog-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --knob-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --glass-background: color-mix(in oklab, var(--card) 70%, transparent);
+  --glass-filter: blur(24px) saturate(150%);
+  --nav-active: color-mix(in oklab, var(--primary) 10%, transparent);
+  --nav-active-foreground: var(--primary-text);
+  --nav-active-icon: var(--primary);
+  --nav-active-tint: color-mix(in oklab, var(--primary) 30%, transparent);
+  --nav-active-shadow: 0 0 #0000;
+  --nav-active-weight: 500;
+  --nav-focus-room: 0px;
+  --tab-active: transparent;
+  --header-gap: 0px;
+  --tile-gap: 0.5rem;
+  --switch-gap: 0.25rem;
+  --row-actions-gap: 0.75rem;
+  /* How wide a Task's marks may run beside its title before they take a second line. */
+  --marks-width: none;
+  --marks-wrap: nowrap;
+  --fact-gap: 0.5rem;
+  --progress-height: 0.5rem;
+  --section-badge-size: 1.75rem;
+  --bar-bottom: max(0.75rem, calc(var(--safe-area-bottom) - 0.5rem));
+  --press-scale: 0.96;
+  --press-shift: none;
   /* Outside Telegram the Installed App takes the system's own insets. */
   --safe-area-top: calc(
     var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) +
@@ -72,9 +190,29 @@
   );
 }
 
+/* data-platform comes from modules/telegram; without it (the install page) the iOS values above stand. */
+[data-platform="android"],
+[data-platform="android"] [data-appearance="telegram"] {
+  --badge-radius: calc(infinity * 1px);
+  --nav-item-radius: calc(infinity * 1px);
+  --nav-action-radius: calc(infinity * 1px);
+  --bar-border-width: 1px;
+  --glass-background: var(--card);
+  --glass-filter: none;
+  --nav-active: color-mix(in oklab, var(--primary) 15%, transparent);
+  --bar-bottom: calc(var(--safe-area-bottom) + 0.75rem);
+}
+
 /* Telegram sets its theme inline on <html>, which wins; this colours the Installed App's dark scheme. */
-.dark {
+.dark,
+.dark [data-appearance="telegram"] {
   color-scheme: dark;
+  --invalid: color-mix(in oklab, var(--destructive) 50%, transparent);
+  --danger: color-mix(in oklab, var(--destructive) 20%, transparent);
+  --danger-hover: color-mix(in oklab, var(--destructive) 30%, transparent);
+  --field: color-mix(in oklab, var(--input) 30%, transparent);
+  --field-disabled: color-mix(in oklab, var(--input) 80%, transparent);
+  --photo-edge: color-mix(in oklab, var(--color-white) 10%, transparent);
   --section-feed: oklch(0.78 0.11 250);
   --section-tasks: oklch(0.78 0.13 150);
   --section-pet: oklch(0.78 0.13 55);
@@ -113,11 +251,299 @@
   --tg-theme-section-separator-color: #0f1a24;
 }
 
+/* data-section names a section on whatever wears its colour: a screen, a tile, a tab, a badge. The
+   tokens below follow the nearest one, so a View passes the name and never a colour. */
+[data-section="today"] {
+  --section: var(--primary);
+}
+
+[data-section="feed"] {
+  --section: var(--section-feed);
+}
+
+[data-section="tasks"] {
+  --section: var(--section-tasks);
+}
+
+[data-section="pet"] {
+  --section: var(--section-pet);
+}
+
+[data-section="goals"] {
+  --section: var(--section-goals);
+}
+
+[data-section="albums"] {
+  --section: var(--section-albums);
+}
+
+[data-section="recipes"] {
+  --section: var(--section-recipes);
+}
+
+[data-section="sections"],
+[data-section="profile"] {
+  --section: var(--card);
+}
+
+[data-section] {
+  --header: transparent;
+  --header-bleed: none;
+  --header-foreground: var(--foreground);
+  --header-muted: var(--muted-foreground);
+  --section-fill: var(--card);
+  --section-foreground: var(--card-foreground);
+  --section-muted: var(--muted-foreground);
+  --section-pressed: var(--muted);
+  --section-badge: transparent;
+  --section-icon: var(--section);
+}
+
+[data-section="sections"],
+[data-section="profile"] {
+  --section-icon: var(--muted-foreground);
+}
+
+/* Neo-brutalism: the same tokens, never --tg-theme-*, which Telegram writes inline (ADR 0024). It
+   stands after the platform and scheme blocks, which weigh the same. */
+[data-appearance="neo-brutalism"] {
+  --hard-shadow: 4px 4px 0 0 #000000;
+  --radius: 0rem;
+  --background: #e9e7f8;
+  --foreground: #000000;
+  --card: #ffffff;
+  --primary: #ff6bb0;
+  --primary-foreground: #000000;
+  --secondary: var(--card);
+  --muted: #e9e7f8;
+  --muted-foreground: #474553;
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --destructive: #d3122b;
+  --destructive-text: #b00020;
+  --invalid: var(--destructive);
+  --danger: #ff5a4f;
+  --danger-hover: #ff7a70;
+  --danger-foreground: #000000;
+  --danger-ring: var(--ring);
+  --border: #000000;
+  --input: #000000;
+  --field: var(--card);
+  --field-disabled: var(--muted);
+  --page: var(--background);
+  --chip: var(--card);
+  --switch: var(--card);
+  --checked: var(--section-tasks);
+  --check: var(--input);
+  --check-ticked: var(--input);
+  --check-fill: var(--checked);
+  --check-tick: #000000;
+  --check-round: none;
+  --check-square: inline;
+  --check-stroke: 2.5px;
+  --done-foreground: var(--muted-foreground);
+  --done-line: line-through;
+  --day-size: 2rem;
+  --day-selected: var(--foreground);
+  --day-selected-foreground: var(--background);
+  --day-today-shadow: inset 0 0 0 2.5px var(--foreground);
+  --day-today-selected-shadow: inset 0 0 0 2px var(--foreground), inset 0 0 0 4px var(--card);
+  --day-dot: var(--foreground);
+  --day-dot-size: 0.375rem;
+  --skeleton: #cbc7e4;
+  --skeleton-shine: #e9e7f8;
+  --chart-line: var(--foreground);
+  --chart-line-width: 3px;
+  --chart-grid: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+  --chart-label: var(--muted-foreground);
+  --chart-label-drop: 0.25rem;
+  --ring: #1f4bff;
+  --ring-inverse: #ffffff;
+  --link: var(--foreground);
+  --link-text: var(--foreground);
+  --link-line: underline;
+  --link-weight: 700;
+  --primary-text: var(--foreground);
+  --person-foreground: #000000;
+  --person-1: #bfd8ff;
+  --person-2: #ffc2dd;
+  --person-3: #b9efcd;
+  --person-4: #ffe08a;
+  --alert-figure: #000000;
+  --alert-figure-foreground: #ffffff;
+  --alert-figure-padding: 0.25rem;
+  --section-feed: #7db2ff;
+  --section-tasks: #5fd98a;
+  --section-pet: #ff9f4a;
+  --section-goals: #b79bff;
+  --section-albums: #35d0d6;
+  --section-recipes: #ffd43b;
+  --badge-foreground: #000000;
+  --badge-blue: var(--section-feed);
+  --badge-green: var(--section-tasks);
+  --badge-orange: var(--section-pet);
+  --badge-red: var(--danger);
+  /* Deeper than the Goals section's own violet, which red-green colour blindness merges with the blue. */
+  --badge-violet: #a874ff;
+  --badge-teal: var(--section-albums);
+  --badge-pink: var(--primary);
+  --badge-gray: #c9c5d6;
+  --body-font: "Golos Text", system-ui, "Roboto", "Segoe UI", sans-serif;
+  --display-font: "Dela Gothic One", var(--body-font);
+  --display-tracking: 0em;
+  --title-size: clamp(1.625rem, 8.7vw, 2.125rem);
+  --title-weight: 400;
+  --sheet-title-weight: 800;
+  --value-size: clamp(1.125rem, calc(10vw - 0.875rem), 1.5625rem);
+  --value-weight: 400;
+  --card-radius: 0px;
+  --hero-radius: 0px;
+  --sheet-radius: 0px;
+  --photo-radius: 0px;
+  --detail-radius: 0px;
+  --badge-radius: 0px;
+  --pill-radius: 0px;
+  --bar-radius: 0px;
+  --nav-item-radius: 0px;
+  --nav-action-radius: 0px;
+  --frame-width: 2.5px;
+  --control-border-width: 2.5px;
+  --divider-width: 2.5px;
+  --row-width: 2.5px;
+  --row-inset-width: 0px;
+  --bar-border-width: 2.5px;
+  --edge: #000000;
+  --photo-edge-width: 2.5px;
+  --photo-edge: #000000;
+  --photo-control: var(--card);
+  --photo-scrim: color-mix(in oklab, var(--color-black) 75%, transparent);
+  /* The same in both schemes, as a picture lies under them; the ring keeps 3:1 on white, on black and
+     on the page around a tile. */
+  --photo-action: #ffffff;
+  --photo-action-foreground: #000000;
+  --photo-ring: #4d74ff;
+  /* Four lines have to fit under the button in the tile's corner. */
+  --photo-note-size: 0.625rem;
+  --photo-note-leading: 1.15;
+  --photo-note-align: end;
+  --card-shadow: var(--hard-shadow);
+  --control-shadow: var(--hard-shadow);
+  --chip-shadow: 3px 3px 0 0 #000000;
+  --chip-press-shift: 3px 3px;
+  --tile-shadow: var(--hard-shadow);
+  --action-shadow: var(--hard-shadow);
+  --bar-shadow: var(--hard-shadow);
+  --toast-shadow: 0 0 #0000;
+  --dialog-shadow: var(--hard-shadow);
+  --knob-shadow: 0 0 #0000;
+  --glass-background: var(--card);
+  --glass-filter: none;
+  --nav-focus-room: 0.375rem;
+  --header-gap: 1.25rem;
+  --tile-gap: clamp(0.5rem, 3vw, 0.75rem);
+  --switch-gap: 0.5rem;
+  --row-actions-gap: 0px;
+  --marks-width: max(4.75rem, calc(100vw - 26rem));
+  --marks-wrap: wrap;
+  --fact-gap: 1rem;
+  --progress-height: 1.25rem;
+  --section-badge-size: 2.125rem;
+  --press-scale: none;
+  --press-shift: 4px 4px;
+  --press-shadow: 0 0 #0000;
+}
+
+.dark[data-appearance="neo-brutalism"],
+.dark [data-appearance="neo-brutalism"] {
+  --background: #2e2a3d;
+  --foreground: #ffffff;
+  --card: #413c55;
+  --muted: #2e2a3d;
+  --muted-foreground: #d3cfe2;
+  --destructive: #ff8a8a;
+  --destructive-text: #ffa3a3;
+  /* Black disappears on the dark card, so what shows a control's state or place is outlined white. */
+  --input: #ffffff;
+  --skeleton: #5a5474;
+  --skeleton-shine: #413c55;
+  --ring: #ffffff;
+  --ring-inverse: #1f4bff;
+  --toast-shadow: var(--hard-shadow);
+}
+
+[data-appearance="neo-brutalism"] [data-section]:not([data-appearance="telegram"] *) {
+  --header: var(--section);
+  --header-bleed: linear-gradient(to top, var(--border) var(--frame-width), var(--header) 0) fill
+    0 / 0 / 0 100vw;
+  --header-foreground: #000000;
+  --header-muted: #000000;
+  --section-fill: var(--section);
+  --section-foreground: #000000;
+  --section-muted: #000000;
+  --section-pressed: var(--section);
+  --section-badge: var(--section);
+  --section-icon: #000000;
+  --nav-active: var(--section);
+  --tab-active: var(--section);
+  --nav-active-foreground: #000000;
+  --nav-active-icon: #000000;
+  --nav-active-tint: transparent;
+  --nav-active-shadow: inset 0 0 0 2.5px #000000;
+  --nav-active-weight: 700;
+}
+
+[data-appearance="neo-brutalism"]
+  :is([data-section="sections"], [data-section="profile"]):not([data-appearance="telegram"] *) {
+  --header-foreground: var(--foreground);
+  --header-muted: var(--muted-foreground);
+  --section-badge: #ffffff;
+}
+
+/* The primary action is pink too, so a tab with no section's colour is inverted instead. */
+[data-appearance="neo-brutalism"]
+  :is([data-section="today"], [data-section="sections"], [data-section="profile"]):not(
+    [data-appearance="telegram"] *
+  ) {
+  --nav-active: var(--foreground);
+  --tab-active: var(--foreground);
+  --nav-active-foreground: var(--background);
+  --nav-active-icon: var(--background);
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-control: var(--control-radius);
+  --radius-card: var(--card-radius);
+  --radius-hero: var(--hero-radius);
+  --radius-sheet: var(--sheet-radius);
+  --radius-photo: var(--photo-radius);
+  --radius-detail: var(--detail-radius);
+  --radius-badge: var(--badge-radius);
+  --radius-pill: var(--pill-radius);
+  --radius-bar: var(--bar-radius);
+  --radius-nav-item: var(--nav-item-radius);
+  --radius-nav-action: var(--nav-action-radius);
+  --border-width-frame: var(--frame-width);
+  --border-width-control: var(--control-border-width);
+  --border-width-divider: var(--divider-width);
+  --border-width-row: var(--row-width);
+  --border-width-row-inset: var(--row-inset-width);
+  --border-width-bar: var(--bar-border-width);
+  --shadow-card: var(--card-shadow);
+  --shadow-control: var(--control-shadow);
+  --shadow-chip: var(--chip-shadow);
+  --shadow-tile: var(--tile-shadow);
+  --shadow-action: var(--action-shadow);
+  --shadow-bar: var(--bar-shadow);
+  --shadow-toast: var(--toast-shadow);
+  --shadow-dialog: var(--dialog-shadow);
+  --shadow-knob: var(--knob-shadow);
+  --shadow-nav-active: var(--nav-active-shadow);
+  --shadow-day-today: var(--day-today-shadow);
+  --shadow-day-today-selected: var(--day-today-selected-shadow);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -136,20 +562,48 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-link: var(--link);
+  --color-edge: var(--edge);
+  --color-nav-active: var(--nav-active);
+  --color-nav-active-foreground: var(--nav-active-foreground);
+  --color-nav-active-icon: var(--nav-active-icon);
+  --color-nav-active-tint: var(--nav-active-tint);
+  --color-tab-active: var(--tab-active);
+  --color-page: var(--page);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-header-muted: var(--header-muted);
+  --color-photo-control: var(--photo-control);
+  --color-chart-grid: var(--chart-grid);
+  --color-invalid: var(--invalid);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-ring: var(--danger-ring);
+  --color-field: var(--field);
+  --color-field-disabled: var(--field-disabled);
+  --color-chip: var(--chip);
+  --color-switch: var(--switch);
+  --color-checked: var(--checked);
+  --color-check: var(--check);
+  --color-check-ticked: var(--check-ticked);
+  --color-photo-scrim: var(--photo-scrim);
+  --color-day-selected: var(--day-selected);
+  --color-day-selected-foreground: var(--day-selected-foreground);
+  --color-day-dot: var(--day-dot);
   --color-destructive-text: var(--destructive-text);
-  --color-link-text: var(--link-text);
   --color-primary-text: var(--primary-text);
+  --color-person-foreground: var(--person-foreground);
   --color-person-1: var(--person-1);
   --color-person-2: var(--person-2);
   --color-person-3: var(--person-3);
   --color-person-4: var(--person-4);
-  --color-section-feed: var(--section-feed);
-  --color-section-tasks: var(--section-tasks);
-  --color-section-pet: var(--section-pet);
-  --color-section-goals: var(--section-goals);
-  --color-section-albums: var(--section-albums);
-  --color-section-recipes: var(--section-recipes);
+  --color-section-fill: var(--section-fill);
+  --color-section-foreground: var(--section-foreground);
+  --color-section-muted: var(--section-muted);
+  --color-section-pressed: var(--section-pressed);
+  --color-section-badge: var(--section-badge);
+  --color-section-icon: var(--section-icon);
+  --color-badge-foreground: var(--badge-foreground);
   --color-badge-blue: var(--badge-blue);
   --color-badge-green: var(--badge-green);
   --color-badge-orange: var(--badge-orange);
@@ -158,23 +612,34 @@
   --color-badge-teal: var(--badge-teal);
   --color-badge-pink: var(--badge-pink);
   --color-badge-gray: var(--badge-gray);
+  --spacing-section-badge: var(--section-badge-size);
+  --spacing-day: var(--day-size);
+  --spacing-day-dot: var(--day-dot-size);
   --spacing-safe-top: var(--safe-area-top);
   --spacing-safe-bottom: var(--safe-area-bottom);
-  --font-sans: -apple-system, system-ui, "Roboto", "Segoe UI", sans-serif;
+  --font-sans: var(--body-font);
+  --font-display: var(--display-font);
+  --tracking-display: var(--display-tracking);
   --text-tab-label: 0.625rem;
   --text-tab-label--line-height: 1.25;
+  --text-photo-note: var(--photo-note-size);
+  --text-photo-note--line-height: var(--photo-note-leading);
   --text-footnote: 0.8125rem;
   --text-footnote--line-height: 1.5;
   --text-subhead: 0.9375rem;
   --text-subhead--line-height: 1.5;
   --text-headline: 1.0625rem;
   --text-headline--line-height: 1.3;
-  --text-value: 1.25rem;
+  --font-weight-sheet-title: var(--sheet-title-weight);
+  --text-value: var(--value-size);
   --text-value--line-height: 1.25;
-  --text-title: 1.625rem;
+  --text-value--font-weight: var(--value-weight);
+  --text-title: var(--title-size);
   --text-title--line-height: 1.25;
-  --text-figure: 1.75rem;
+  --text-title--font-weight: var(--title-weight);
+  --text-figure: var(--figure-size);
   --text-figure--line-height: 1;
+  --text-figure--font-weight: var(--figure-weight);
   --animate-shimmer: shimmer 1.5s linear infinite;
   --animate-fade-in: fade-in 150ms ease-out both;
   --animate-rise-in: rise-in 300ms ease-out both;
@@ -204,16 +669,87 @@
   }
 }
 
+@utility glass {
+  background-color: var(--glass-background);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+
+@utility photo-edge {
+  outline: var(--photo-edge-width) solid var(--photo-edge);
+  outline-offset: calc(var(--photo-edge-width) * -1);
+}
+
+/* The header's fill and its bottom frame reach past the screen's column to both edges of the window. */
+@utility header-bleed {
+  border-image: var(--header-bleed);
+}
+
+@utility link {
+  color: var(--link-text);
+  font-weight: var(--link-weight);
+  text-decoration-line: var(--link-line);
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.25rem;
+}
+
+@utility alert-figure {
+  background-color: var(--alert-figure);
+  color: var(--alert-figure-foreground);
+  padding: var(--alert-figure-padding);
+  margin-block: calc(var(--alert-figure-padding) * -1);
+}
+
+@utility check-round {
+  display: var(--check-round);
+  stroke-width: var(--check-stroke);
+}
+
+@utility check-square {
+  display: var(--check-square);
+  stroke-width: var(--check-stroke);
+}
+
+@utility check-fill {
+  fill: var(--check-fill);
+}
+
+@utility check-tick {
+  stroke: var(--check-tick);
+  stroke-width: var(--check-stroke);
+}
+
+@utility title-done {
+  color: var(--done-foreground);
+  text-decoration-line: var(--done-line);
+  text-decoration-thickness: 0.125rem;
+}
+
 @utility press {
-  transition-property: scale;
+  @apply press-effect;
+  transition-property: scale, translate, box-shadow;
   transition-duration: 150ms;
   transition-timing-function: ease-out;
+}
 
+/* The pressed state alone, for an element that lists its own transitions. An Appearance that sets
+   --press-shadow swaps the element's shadow for it; unset, the shadow stays. */
+@utility press-effect {
   @media (prefers-reduced-motion: no-preference) {
     &:active:not(:disabled, [aria-disabled="true"]) {
-      scale: 0.96;
+      scale: var(--press-scale);
+      translate: var(--press-shift);
+      box-shadow:
+        var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+        var(--tw-ring-shadow), var(--press-shadow, var(--tw-shadow));
     }
   }
+}
+
+/* A row or a tab casts no shadow of its own, so it has nothing to sink into. */
+@utility press-flat {
+  --press-shadow: var(--tw-shadow);
+  --press-shift: none;
 }
 
 @theme {
@@ -237,6 +773,15 @@
 @layer base {
   * {
     @apply border-border outline-ring;
+  }
+
+  [data-appearance="neo-brutalism"]
+    :is(:focus-visible, label:has(> input[type="file"]:focus-visible)):not(
+      [data-appearance="telegram"] *
+    ) {
+    outline-style: solid;
+    outline-width: 3px;
+    outline-offset: 2px;
   }
 
   /* Keeps a focused row above the fixed tab bar and the failure / undo bar, the room home.view.tsx pads for. */

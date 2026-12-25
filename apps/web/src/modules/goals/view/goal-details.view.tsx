@@ -44,7 +44,7 @@ export const GoalDetails = reatomComponent((props: DetailsProps) => {
     <>
       <LiveRegion>
         {isCelebrating && (
-          <p className="animate-in px-4 py-2 text-center text-2xl leading-tight font-semibold tracking-tight duration-300 ease-out fade-in motion-safe:zoom-in-75">
+          <p className="animate-in px-4 py-2 text-center font-display text-2xl leading-tight font-(weight:--title-weight) tracking-display duration-300 ease-out fade-in motion-safe:zoom-in-75">
             Цель достигнута!
           </p>
         )}

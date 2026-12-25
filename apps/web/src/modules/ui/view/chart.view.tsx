@@ -17,7 +17,7 @@ export function ChartContainer({ config, className, children }: ChartContainerPr
     <div
       data-slot="chart"
       className={cn(
-        "aspect-video w-full text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line]:stroke-border/50",
+        "aspect-video w-full text-xs [&_.recharts-cartesian-grid_line]:stroke-chart-grid [&_.recharts-line-curve]:[stroke-width:var(--chart-line-width)] [&_.recharts-xAxis-tick-labels]:translate-y-(--chart-label-drop)",
         className,
       )}
       style={style satisfies CSSProperties}

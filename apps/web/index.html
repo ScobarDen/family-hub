@@ -9,23 +9,73 @@
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
     <script>
-      // Outside Telegram the first paint already wears the page's colour, so iOS shows no white
-      // flash at launch; in dark the iOS status bar turns see-through over that page.
-      if (!location.hash.includes("tgWebAppData")) {
-        const isDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      // The Appearance goes on before the first paint, so a launch never flashes the other look. The
+      // key and value are written by modules/member-settings/vm/appearance.vm.ts: change both.
+      let isNeoBrutalism = false;
 
-        document.documentElement.style.background = isDark ? "#0e1621" : "#efeff3";
+      try {
+        isNeoBrutalism = localStorage.getItem("family-hub:appearance") === "neo-brutalism";
+      } catch {}
+
+      if (isNeoBrutalism) {
+        document.documentElement.dataset.appearance = "neo-brutalism";
+      }
+
+      let undoInstalledAppPaint = () => {};
+
+      // Outside Telegram the first paint already wears the page's colour, so iOS shows no white
+      // flash at launch; in dark the iOS status bar turns see-through over that page. A reload inside
+      // Telegram gets here too, as the router drops the hash: the script after Telegram's undoes it.
+      if (!location.hash.includes("tgWebAppData")) {
+        const root = document.documentElement;
+        const bars = [...document.querySelectorAll('meta[name="theme-color"]')];
+        const barColors = bars.map((bar) => bar.content);
+        const statusBar = document.createElement("meta");
+        const isDark = matchMedia("(prefers-color-scheme: dark)").matches;
+        // --page of global/styles.css, which is not here yet.
+        const [light, dark] = isNeoBrutalism ? ["#e9e7f8", "#2e2a3d"] : ["#efeff3", "#0e1621"];
+
+        root.style.background = isDark ? dark : light;
+
+        if (isNeoBrutalism) {
+          for (const bar of bars) {
+            bar.content = isDark ? dark : light;
+          }
+        }
 
         if (isDark) {
-          const statusBar = document.createElement("meta");
-
           statusBar.name = "apple-mobile-web-app-status-bar-style";
           statusBar.content = "black-translucent";
           document.head.append(statusBar);
         }
+
+        undoInstalledAppPaint = () => {
+          root.style.background = "";
+          statusBar.remove();
+
+          for (const [index, bar] of bars.entries()) {
+            bar.content = barColors[index];
+          }
+        };
       }
     </script>
     <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+    <script>
+      // Neo-brutalism's dark values hang on this class, which the app itself sets only once it runs.
+      // Telegram's script has just read the theme, from the hash or, on a reload, from its own copy.
+      {
+        const webApp = window.Telegram?.WebApp;
+        const isDark = webApp?.initData
+          ? webApp.colorScheme === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches;
+
+        document.documentElement.classList.toggle("dark", isDark);
+
+        if (webApp?.initData) {
+          undoInstalledAppPaint();
+        }
+      }
+    </script>
     <link rel="stylesheet" href="/src/global/styles.css" />
   </head>
   <body>

@@ -2,7 +2,10 @@ import { noop } from "@reatom/core";
 
 import type { ClosingConfirmation, Fullscreen, Haptics, HomeScreen } from "./telegram.lib.ts";
 import type {
+  ColorScheme,
   DeviceStorage,
+  HapticImpact,
+  HapticNotification,
   HomeScreenStatus,
   TelegramButton,
   TelegramWebApp,
@@ -127,6 +130,8 @@ export function fakeWindow({
 
 const button: TelegramButton = { show: noop, hide: noop, onClick: noop, offClick: noop };
 
+const telegramBackground = "#ffffff";
+
 const silentStorage: DeviceStorage = {
   setItem: noop,
   getItem: noop,
@@ -134,43 +139,89 @@ const silentStorage: DeviceStorage = {
   clear: noop,
 };
 
-export function fakeWebApp({
-  version = "9.0",
-  initData = "",
-  deviceStorage = silentStorage,
-}: { version?: string; initData?: string; deviceStorage?: DeviceStorage } = {}) {
-  const calls: string[] = [];
-  const webApp: TelegramWebApp = {
-    initData,
-    initDataUnsafe: {},
-    platform: "ios",
-    colorScheme: "light",
+function fakeThemeEvents() {
+  const handlers = new Set<() => void>();
+
+  return {
+    onEvent: (_event: string, handler: () => void) => handlers.add(handler),
+    offEvent: (_event: string, handler: () => void) => handlers.delete(handler),
+    emit: () => {
+      for (const handler of handlers) {
+        handler();
+      }
+    },
+  };
+}
+
+function recordedInto(calls: string[]) {
+  return {
     ready: () => calls.push("ready"),
     expand: () => calls.push("expand"),
-    showAlert: noop,
-    showPopup: noop,
-    isVersionAtLeast: (wanted) => Number.parseFloat(version) >= Number.parseFloat(wanted),
-    requestWriteAccess: noop,
-    shareMessage: noop,
-    openTelegramLink: noop,
-    openLink: noop,
     addToHomeScreen: () => calls.push("addToHomeScreen"),
-    checkHomeScreenStatus: (callback) => callback?.("missed"),
     requestFullscreen: () => calls.push("requestFullscreen"),
     exitFullscreen: () => calls.push("exitFullscreen"),
     enableClosingConfirmation: () => calls.push("enableClosingConfirmation"),
     disableClosingConfirmation: () => calls.push("disableClosingConfirmation"),
     HapticFeedback: {
-      impactOccurred: (style) => calls.push(`impact ${style}`),
-      notificationOccurred: (type) => calls.push(type),
+      impactOccurred: (style: HapticImpact) => calls.push(`impact ${style}`),
+      notificationOccurred: (type: HapticNotification) => calls.push(type),
       selectionChanged: () => calls.push("select"),
     },
+  };
+}
+
+type FakeClient = {
+  version?: string;
+  initData?: string;
+  deviceStorage?: DeviceStorage;
+  // Another colour than the theme's background is one set for the bot in BotFather.
+  headerColor?: string;
+};
+
+const unanswered = {
+  showAlert: noop,
+  showPopup: noop,
+  requestWriteAccess: noop,
+  shareMessage: noop,
+  openTelegramLink: noop,
+  openLink: noop,
+};
+
+export function fakeWebApp({
+  version = "9.0",
+  initData = "",
+  deviceStorage = silentStorage,
+  headerColor = telegramBackground,
+}: FakeClient = {}) {
+  const calls: string[] = [];
+  const headerColors: string[] = [];
+  const themeEvents = fakeThemeEvents();
+  const webApp: TelegramWebApp = {
+    initData,
+    initDataUnsafe: {},
+    platform: "ios",
+    colorScheme: "light",
+    themeParams: { bg_color: telegramBackground },
+    headerColor,
+    setHeaderColor: (color) => headerColors.push(color),
+    ...recordedInto(calls),
+    ...unanswered,
+    isVersionAtLeast: (wanted) => Number.parseFloat(version) >= Number.parseFloat(wanted),
+    checkHomeScreenStatus: (callback) => callback?.("missed"),
     DeviceStorage: deviceStorage,
     BackButton: button,
     SettingsButton: button,
-    onEvent: noop,
-    offEvent: noop,
+    onEvent: themeEvents.onEvent,
+    offEvent: themeEvents.offEvent,
   };
 
-  return { webApp, calls };
+  return {
+    webApp,
+    calls,
+    headerColors,
+    turnTheme: (colorScheme: ColorScheme) => {
+      webApp.colorScheme = colorScheme;
+      themeEvents.emit();
+    },
+  };
 }

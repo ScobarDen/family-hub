@@ -4,10 +4,66 @@ import { useEffect, useRef, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { extendTailwindMerge } from "tailwind-merge";
 
-// Without the scale tailwind-merge takes `text-footnote` for a colour and drops `text-foreground` beside it.
-const twMerge = extendTailwindMerge({
+const frameWidths = ["frame", "control", "divider", "row", "row-inset", "bar"];
+
+// Without the names of `global/styles.css` tailwind-merge takes `text-footnote` or `border-control`
+// for a colour, drops `text-foreground` beside it, and lets both `rounded-control` and `rounded-pill` through.
+const twMerge = extendTailwindMerge<"photo-edge">({
   extend: {
-    theme: { text: ["tab-label", "footnote", "subhead", "headline", "value", "title", "figure"] },
+    theme: {
+      text: [
+        "tab-label",
+        "photo-note",
+        "footnote",
+        "subhead",
+        "headline",
+        "value",
+        "title",
+        "figure",
+      ],
+      tracking: ["display"],
+      "font-weight": ["sheet-title"],
+      radius: [
+        "control",
+        "card",
+        "hero",
+        "sheet",
+        "photo",
+        "detail",
+        "badge",
+        "pill",
+        "bar",
+        "nav-item",
+        "nav-action",
+      ],
+      shadow: [
+        "card",
+        "control",
+        "chip",
+        "tile",
+        "action",
+        "bar",
+        "toast",
+        "dialog",
+        "knob",
+        "nav-active",
+        "day-today",
+        "day-today-selected",
+      ],
+    },
+    classGroups: {
+      "border-w": [{ border: frameWidths }],
+      "border-w-t": [{ "border-t": frameWidths }],
+      "border-w-r": [{ "border-r": frameWidths }],
+      "border-w-b": [{ "border-b": frameWidths }],
+      "border-w-l": [{ "border-l": frameWidths }],
+      "photo-edge": ["photo-edge"],
+    },
+    conflictingClassGroups: {
+      "photo-edge": ["outline-style", "outline-w", "outline-offset", "outline-color"],
+      "outline-style": ["photo-edge"],
+      "outline-w": ["photo-edge"],
+    },
   },
 });
 

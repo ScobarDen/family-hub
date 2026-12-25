@@ -34,7 +34,7 @@ const scopes = [
 const Switches = reatomComponent(
   ({ model }: TasksProps) => (
     <div className="flex flex-wrap items-center gap-2 px-4 pb-4">
-      <div role="group" aria-label="Вид" className="flex gap-1">
+      <div role="group" aria-label="Вид" className="flex gap-(--switch-gap)">
         {views.map(({ value, title }) => (
           <Chip
             key={value}
@@ -47,7 +47,7 @@ const Switches = reatomComponent(
           </Chip>
         ))}
       </div>
-      <div role="group" aria-label="Чьи дела" className="ml-auto flex gap-1">
+      <div role="group" aria-label="Чьи дела" className="ml-auto flex gap-(--switch-gap)">
         {scopes.map(({ value, title }) => (
           <Chip
             key={value}

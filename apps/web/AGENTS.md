@@ -25,7 +25,7 @@ Read the README before using or changing:
 - `form` — create/edit forms, unsaved-changes confirmation, `NestedBack`: `src/modules/form/README.md`.
 - `browser-platform`, `photo-viewer`, `photo-attachments`, `sidebar`, `tab-bar` and every feature module: the `README.md` in its folder.
 
-Modules too small for a README: `photo` (Exif date and shrinking before upload, signed photo links), `sections` (each section's title, icon and icon colour, the «Разделы» order the sidebar follows too, and `NavigationTab`), `visibility` (the «Для всей семьи» / «Только я» choices of a record's form).
+Modules too small for a README: `photo` (Exif date and shrinking before upload, signed photo links), `sections` (each section's title and icon, `neoBrutalismColors` for the bar above the app, `SectionBadge`, the «Разделы» order the sidebar follows too, and `NavigationTab`), `visibility` (the «Для всей семьи» / «Только я» choices of a record's form).
 
 ## Rules
 
@@ -33,7 +33,8 @@ Modules too small for a README: `photo` (Exif date and shrinking before upload, 
 - **reactuse** holds only ephemeral DOM state that lives and dies with one View, so it is imported only in `*.view.tsx`. Anything a ViewModel reads, anything that outlives an unmount or touches async, validation, the URL or storage is Reatom.
 - **Server calls** go through `common/http-client.api.ts`: every response is parsed with its Zod schema from `@family-hub/contract`, which is the only type link to `apps/api` (the Worker's app type cannot be imported: both apps alias `@/` and the Worker leans on Cloudflare globals).
 - **Telegram** is reached only through `modules/telegram`.
-- **UI**: shadcn on Base UI — custom triggers use `render`, not `asChild`. Components land in `modules/ui/view` (aliases in `components.json`). Theme colours come from Telegram `themeParams`: `telegram-web-app.js` keeps the `--tg-theme-*` and safe-area variables current, and `global/styles.css` maps them onto the shadcn variables with fallbacks. Charts are shadcn charts.
+- **UI**: shadcn on Base UI — custom triggers use `render`, not `asChild`. Components land in `modules/ui/view` (aliases in `components.json`). Theme colours come from Telegram `themeParams`: `telegram-web-app.js` keeps the `--tg-theme-*` and safe-area variables current, and `global/styles.css` maps them onto the shadcn variables with fallbacks; Neo-brutalism sets the shadcn variables itself. Charts are shadcn charts.
+- **An Appearance changes token values, not markup** ([ADR 0024](../../docs/adr/0024-appearance-changes-token-values-not-markup.md)). Corners, frames, shadows, glass, the title and figure typeface and the press come from the role-named tokens of `global/styles.css` (`rounded-card`, `border-frame`, `shadow-card`), listed in `src/modules/ui/README.md`; so do the differences between iOS and Android. A section's colour comes from `data-section`, never from a class per section. A View never reads the Appearance or the platform to choose what to render: a difference is a new token.
 - **Icons** are lucide only, imported one by one; the curated set for Savings Goal covers lives in the goals module's `goals.config.ts`. Emoji appear only in user text and bot messages.
 - **tsconfig** keeps `paths` without `baseUrl`, whatever the shadcn guide says: `baseUrl` switches off the type-aware lint and type-check in Vite+.
 - **React Compiler** stays off until its compatibility with `reatomComponent` is verified.

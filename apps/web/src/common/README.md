@@ -5,6 +5,7 @@ Neutral single files, imported by their path; there is no `index.ts`.
 - `http-client.api.ts` — every server call, with the session handling below.
 - `http-error.lib.ts` — the client's errors.
 - `format-date.lib.ts`, `format-money.lib.ts`, `format-count.lib.ts` — dates, money, and a number with its Russian plural.
+- `local-storage.lib.ts` — `localStorageOf`: the window's `localStorage`, read on each call, so blocked storage fails the caller and not the launch.
 - `records.lib.ts` — replacing or dropping a record by id in a loaded list, and `rolledBack` / `rolledBackById`: a rollback that undoes only the records its change touched, so a change made meanwhile stays.
 
 ## Session in the HTTP client

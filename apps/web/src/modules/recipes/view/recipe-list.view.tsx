@@ -25,7 +25,7 @@ function recipesOf({ model, recipes, tags, empty }: RecipeListProps) {
         {empty !== undefined && (
           <SectionItem
             title={empty}
-            after={<span className="text-link-text">Сбросить фильтры</span>}
+            after={<span className="link">Сбросить фильтры</span>}
             onClick={model.resetFilters}
           />
         )}

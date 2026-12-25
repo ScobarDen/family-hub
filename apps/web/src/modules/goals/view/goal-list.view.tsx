@@ -39,7 +39,7 @@ export const GoalList = reatomComponent(
     <SectionLayout
       summary={
         <div className="flex flex-col gap-0.5 px-5 pb-4">
-          <span className="text-figure tracking-tight">{screen.total}</span>
+          <span className="font-display text-figure tracking-display">{screen.total}</span>
           <span className="text-subhead text-muted-foreground">
             Накоплено в общих целях и ваших личных, без закрытых
           </span>

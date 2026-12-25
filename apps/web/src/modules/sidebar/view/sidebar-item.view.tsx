@@ -18,14 +18,15 @@ export function SidebarItem({ item, onOpen }: SidebarItemProps) {
   return (
     <button
       type="button"
+      data-section={item.id}
       aria-current={item.isActive ? "page" : undefined}
-      className="group press flex w-full min-w-0 items-center gap-3 px-3 py-2 text-left text-subhead font-medium text-foreground hover:bg-accent aria-[current=page]:text-primary-text android:rounded-full android:aria-[current=page]:bg-primary/15 ios:rounded-lg ios:aria-[current=page]:bg-primary/10"
+      className="group press press-flat flex w-full min-w-0 items-center gap-3 rounded-nav-item px-3 py-2 text-left text-subhead font-medium text-foreground hover:bg-accent aria-[current=page]:bg-nav-active aria-[current=page]:text-nav-active-foreground aria-[current=page]:shadow-nav-active aria-[current=page]:font-(weight:--nav-active-weight)"
       onClick={() => {
         onOpen(item.id);
       }}
     >
       <Icon
-        className="size-5 shrink-0 fill-transparent text-muted-foreground group-aria-[current=page]:fill-primary/30 group-aria-[current=page]:text-primary"
+        className="size-5 shrink-0 fill-transparent text-muted-foreground group-aria-[current=page]:fill-nav-active-tint group-aria-[current=page]:text-nav-active-icon"
         strokeWidth={1.75}
         aria-hidden
       />
